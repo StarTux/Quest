@@ -3,16 +3,25 @@ package com.cavetale.quest.command;
 import com.cavetale.core.command.AbstractCommand;
 import com.cavetale.core.command.CommandArgCompleter;
 import com.cavetale.core.command.CommandWarn;
+import com.cavetale.core.playercache.PlayerCache;
 import com.cavetale.quest.QuestPlugin;
 import com.cavetale.quest.config.SpeechBubbleConfig;
+import com.cavetale.quest.database.SQLFinishedQuest;
+import com.cavetale.quest.database.SQLPlayerQuest;
 import com.cavetale.quest.quest.Quest;
 import com.cavetale.quest.script.SpeechBubble;
 import com.cavetale.quest.script.speaker.FixedSpeaker;
 import com.cavetale.quest.session.PlayerQuest;
+import com.cavetale.quest.session.QuestOutcome;
 import com.cavetale.quest.session.Session;
+import com.cavetale.quest.session.SessionData;
 import com.cavetale.quest.util.Text;
 import com.cavetale.quest.viewer.GlobalViewer;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.logging.Level;
+import java.util.stream.Collectors;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -29,6 +38,10 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
 
     @Override
     public void onEnable() {
+        rootNode.addChild("info").arguments("<player>")
+            .description("Show active quests and quest history")
+            .completers(CommandArgCompleter.PLAYER_CACHE)
+            .senderCaller(this::info);
         rootNode.addChild("test").denyTabCompletion()
             .description("Test Speech Bubble")
             .senderCaller(this::test);
@@ -51,6 +64,36 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
         rootNode.addChild("progress").arguments("<player> <quest> [amount]")
             .description("Progress the current objective")
             .senderCaller(this::progress);
+    }
+
+    private boolean info(final CommandSender sender, final String[] args) {
+        if (args.length != 1) return false;
+        final PlayerCache target = CommandArgCompleter.requirePlayerCache(args[0]);
+        SessionData.load(plugin, target.getUniqueId()).whenCompleteAsync((data, error) -> {
+            if (error != null) {
+                plugin.getLogger().log(Level.SEVERE, "Could not load quest info for " + target.name, error);
+                sender.sendMessage(text("Could not load quest info for " + target.name, RED));
+                return;
+            }
+            sender.sendMessage(text("Quests for " + target.name, GOLD));
+            final String active = data.playerQuests().stream()
+                .map(SQLPlayerQuest::getQuestId)
+                .distinct()
+                .sorted()
+                .collect(Collectors.joining(", "));
+            sender.sendMessage(text("Active: " + (active.isEmpty() ? "none" : active)));
+            for (final QuestOutcome outcome : QuestOutcome.values()) {
+                final Map<String, Integer> counts = new TreeMap<>();
+                for (final SQLFinishedQuest row : data.finishedQuests()) {
+                    if (row.getOutcome() == outcome) counts.merge(row.getQuestId(), 1, Integer::sum);
+                }
+                final String quests = counts.entrySet().stream()
+                    .map(entry -> entry.getValue() == 1 ? entry.getKey() : entry.getKey() + " ×" + entry.getValue())
+                    .collect(Collectors.joining(", "));
+                sender.sendMessage(text(outcome.name() + ": " + (quests.isEmpty() ? "none" : quests)));
+            }
+        }, Bukkit.getScheduler().getMainThreadExecutor(plugin));
+        return true;
     }
 
     public boolean test(CommandSender sender, String[] args) {

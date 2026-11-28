@@ -4,7 +4,13 @@ import com.cavetale.quest.command.QuestAdminCommand;
 import com.cavetale.quest.command.QuestCommand;
 import com.cavetale.quest.database.Database;
 import com.cavetale.quest.entity.Entities;
+import com.cavetale.quest.objective.BreakBlockObjective;
+import com.cavetale.quest.objective.CatchFishObjective;
+import com.cavetale.quest.objective.ClickBlockObjective;
+import com.cavetale.quest.objective.ConsumeItemObjective;
+import com.cavetale.quest.objective.KillMobObjective;
 import com.cavetale.quest.objective.ObjectiveListener;
+import com.cavetale.quest.quest.Quest;
 import com.cavetale.quest.quest.Quests;
 import com.cavetale.quest.script.Scripts;
 import com.cavetale.quest.session.Sessions;
@@ -34,9 +40,17 @@ public final class QuestPlugin extends JavaPlugin {
         database.enable();
         entities.enable();
         scripts.enable();
+        quests.enableQuest(new Quest(
+            "dummy",
+            new BreakBlockObjective(1),
+            new ClickBlockObjective(1),
+            new CatchFishObjective(1),
+            new ConsumeItemObjective(1),
+            new KillMobObjective(1)
+        ));
         sessions.enable();
-        Bukkit.getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
         Bukkit.getPluginManager().registerEvents(new ObjectiveListener(), this);
+        Bukkit.getScheduler().runTaskTimer(this, this::tick, 1L, 1L);
     }
 
     @Override

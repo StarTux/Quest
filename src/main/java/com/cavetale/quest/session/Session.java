@@ -4,6 +4,8 @@ import com.cavetale.quest.QuestPlugin;
 import com.cavetale.quest.database.SQLFinishedQuest;
 import com.cavetale.quest.database.SQLPlayerMemory;
 import com.cavetale.quest.database.SQLPlayerQuest;
+import com.cavetale.quest.filter.QuestFilterInput;
+import com.cavetale.quest.objective.Objective;
 import com.cavetale.quest.quest.Quest;
 import java.time.Duration;
 import java.time.Instant;
@@ -14,7 +16,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.logging.Level;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -50,12 +54,26 @@ public final class Session {
         return true;
     }
 
+    /** Visit matching objectives if the player's session is ready. */
+    public static <T extends Objective> void forEachMatchingObjective(
+        final Player player,
+        final Class<T> type,
+        final QuestFilterInput input,
+        final BiConsumer<T, PlayerQuest> callback
+    ) {
+        applyIfEnabled(player, session -> session.forEachMatchingObjective(type, input, callback));
+    }
+
     public Player getPlayer() {
         return Bukkit.getPlayer(uuid);
     }
 
     public void enable() {
-        plugin.getDatabase().getDatabase().scheduleAsyncTask(this::load);
+        SessionData.load(plugin, uuid).thenAcceptAsync(this::onLoaded, Bukkit.getScheduler().getMainThreadExecutor(plugin))
+            .exceptionally(error -> {
+                plugin.getLogger().log(Level.SEVERE, "Could not load session for " + uuid, error);
+                return null;
+            });
     }
 
     public void disable() {
@@ -87,6 +105,22 @@ public final class Session {
 
     public List<PlayerQuest> getActiveQuests() {
         return playerQuests.values().stream().filter(PlayerQuest::isActive).toList();
+    }
+
+    /** Visit each active run whose current objective has the given type and whose filters match. */
+    public <T extends Objective> void forEachMatchingObjective(
+        final Class<T> type,
+        final QuestFilterInput input,
+        final BiConsumer<T, PlayerQuest> callback
+    ) {
+        for (final PlayerQuest run : getActiveQuests()) {
+            // An earlier callback can end another run in this snapshot.
+            if (!run.isActive()) continue;
+            final Objective objective = run.getCurrentObjective();
+            if (type.isInstance(objective) && run.getQuest().accepts(input) && objective.accepts(input)) {
+                callback.accept(type.cast(objective), run);
+            }
+        }
     }
 
     public PlayerQuest getPlayerQuest(final Quest quest) {
@@ -122,35 +156,16 @@ public final class Session {
         return hasActiveQuest(quest) || hasCompletedQuest(quest);
     }
 
-    /**
-     * Load data asynchronously and send them to onLoaded.
-     */
-    private void load() {
-        final List<SQLPlayerQuest> questList = plugin.getDatabase().getDatabase()
-            .find(SQLPlayerQuest.class)
-            .eq("player", uuid)
-            .findList();
-        final List<SQLFinishedQuest> finishedQuestList = plugin.getDatabase().getDatabase()
-            .find(SQLFinishedQuest.class)
-            .eq("player", uuid)
-            .findList();
-        final List<SQLPlayerMemory> memoryList = plugin.getDatabase().getDatabase()
-            .find(SQLPlayerMemory.class)
-            .eq("player", uuid)
-            .findList();
-        Bukkit.getScheduler().runTask(plugin, () -> onLoaded(questList, finishedQuestList, memoryList));
-    }
-
-    private void onLoaded(final List<SQLPlayerQuest> questRows, final List<SQLFinishedQuest> finishedQuestRows, final List<SQLPlayerMemory> memoryList) {
+    private void onLoaded(final SessionData data) {
         if (disabled) return;
-        for (SQLFinishedQuest row : finishedQuestRows) {
+        for (final SQLFinishedQuest row : data.finishedQuests()) {
             final FinishedQuest finishedQuest = new FinishedQuest(row);
             finishedQuests.add(finishedQuest);
         }
-        for (SQLPlayerMemory row : memoryList) {
+        for (final SQLPlayerMemory row : data.memories()) {
             memories.put(row.getName(), row);
         }
-        for (final SQLPlayerQuest row : questRows) {
+        for (final SQLPlayerQuest row : data.playerQuests()) {
             final Quest quest = plugin.getQuests().getQuest(uuid, row.getQuestId());
             if (quest == null) continue;
             playerQuests.putIfAbsent(quest.getQuestId(), new PlayerQuest(plugin, this, quest, row));
