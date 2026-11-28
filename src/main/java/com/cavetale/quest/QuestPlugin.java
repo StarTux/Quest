@@ -1,5 +1,6 @@
 package com.cavetale.quest;
 
+import com.cavetale.core.connect.NetworkServer;
 import com.cavetale.quest.command.QuestAdminCommand;
 import com.cavetale.quest.command.QuestCommand;
 import com.cavetale.quest.database.Database;
@@ -10,6 +11,7 @@ import com.cavetale.quest.objective.ClickBlockObjective;
 import com.cavetale.quest.objective.ConsumeItemObjective;
 import com.cavetale.quest.objective.KillMobObjective;
 import com.cavetale.quest.objective.ObjectiveListener;
+import com.cavetale.quest.provider.grinch.GrinchProvider;
 import com.cavetale.quest.quest.Quest;
 import com.cavetale.quest.quest.Quests;
 import com.cavetale.quest.script.Scripts;
@@ -48,6 +50,9 @@ public final class QuestPlugin extends JavaPlugin {
             new ConsumeItemObjective(1),
             new KillMobObjective(1)
         ));
+        if (NetworkServer.HUB.isThisServer() || NetworkServer.BETA.isThisServer()) {
+            new GrinchProvider(this).enable();
+        }
         sessions.enable();
         Bukkit.getPluginManager().registerEvents(new ObjectiveListener(), this);
         Bukkit.getScheduler().runTaskTimer(this, this::tick, 1L, 1L);

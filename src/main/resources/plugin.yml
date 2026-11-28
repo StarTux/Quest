@@ -8,8 +8,9 @@ author: StarTux
 website: https://github.com/StarTux/Quest
 description: Quest Plugin
 
-depend: [Core]
-softdepend: []
+depend:
+- Core
+- Mytems
 
 commands:
 

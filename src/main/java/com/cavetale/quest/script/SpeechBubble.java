@@ -302,6 +302,7 @@ public final class SpeechBubble {
     private boolean viewersStillThere() {
         if (viewership.isGlobal()) return true;
         final Location location = speaker.getSpeechBubbleLocation();
+        if (location == null) return false;
         for (Player player : viewership.getPlayers()) {
             if (!player.getWorld().equals(location.getWorld())) continue;
             if (player.getLocation().distanceSquared(location) > 64) {

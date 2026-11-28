@@ -2,6 +2,8 @@ package com.cavetale.quest.objective;
 
 import com.cavetale.quest.filter.QuestFilterInput;
 import com.cavetale.quest.session.PlayerQuest;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Predicate;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -14,6 +16,18 @@ public class Objective {
     private final int amount;
     @Getter(AccessLevel.NONE)
     private final Predicate<QuestFilterInput> filter;
+
+    @Getter(AccessLevel.NONE)
+    private final Map<Class<?>, Object> customData = new HashMap<>();
+
+    /** Provider metadata shared by all runs of this objective. */
+    public final <T> void setCustomData(final Class<T> type, final T value) {
+        customData.put(type, type.cast(value));
+    }
+
+    public final <T> T getCustomData(final Class<T> type) {
+        return type.cast(customData.get(type));
+    }
 
     public Objective(final int amount, final Predicate<QuestFilterInput> filter) {
         if (amount < 1) throw new IllegalArgumentException("Expected positive objective amount");
