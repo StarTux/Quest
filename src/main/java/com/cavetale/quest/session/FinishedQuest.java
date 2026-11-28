@@ -13,7 +13,7 @@ public final class FinishedQuest {
         return row.getQuestId();
     }
 
-    public QuestStatus getStatus() {
-        return QuestStatus.ofValue(row.getStatus());
+    public QuestOutcome getOutcome() {
+        return row.getOutcome();
     }
 }

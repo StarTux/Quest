@@ -16,7 +16,6 @@ public final class SQLPlayerQuest implements SQLRow {
     @Keyed
     private UUID player;
     private String questId;
-    private int status;
     @Text
     private String tag;
     private Date started;

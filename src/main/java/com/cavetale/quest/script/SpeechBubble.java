@@ -2,8 +2,8 @@ package com.cavetale.quest.script;
 
 import com.cavetale.quest.config.SpeechBubbleConfig;
 import com.cavetale.quest.script.speaker.Speaker;
-import com.cavetale.quest.script.viewer.Viewership;
 import com.cavetale.quest.util.Text;
+import com.cavetale.quest.viewer.Viewership;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Data;

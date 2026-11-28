@@ -2,6 +2,7 @@ package com.cavetale.quest.session;
 
 import com.cavetale.quest.QuestPlugin;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import lombok.Getter;
@@ -18,13 +19,21 @@ public final class Sessions {
 
     public void enable() {
         sessionListener.enable();
+        load();
+    }
+
+    public void load() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             enableSession(player);
         }
     }
 
     public void disable() {
-        for (Session session : sessionMap.values()) {
+        unload();
+    }
+
+    public void unload() {
+        for (final Session session : List.copyOf(sessionMap.values())) {
             session.disable();
         }
         sessionMap.clear();
@@ -42,7 +51,7 @@ public final class Sessions {
     }
 
     public void tick() {
-        for (Session session : sessionMap.values()) {
+        for (final Session session : List.copyOf(sessionMap.values())) {
             if (!session.isEnabled()) continue;
             session.tick();
         }

@@ -13,12 +13,10 @@ softdepend: []
 
 commands:
 
-  # quest:
-  #   aliases:
-  #   - q
-  #   description: Quest Command
-  #   permission: quest.quest
-  #   usage: /quest
+  quest:
+    description: Show active quests
+    permission: quest.quest
+    usage: /quest info
 
   questadmin:
     aliases:
@@ -32,7 +30,7 @@ permissions:
 
   quest.quest:
     description: Use /quest
-    default: op
+    default: true
 
   quest.admin:
     description: Use /questadmin

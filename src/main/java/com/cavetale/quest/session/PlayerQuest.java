@@ -1,151 +1,174 @@
 package com.cavetale.quest.session;
 
 import com.cavetale.core.util.Json;
-import com.cavetale.quest.Quest;
 import com.cavetale.quest.QuestPlugin;
 import com.cavetale.quest.database.SQLFinishedQuest;
 import com.cavetale.quest.database.SQLPlayerQuest;
+import com.cavetale.quest.event.QuestCompleteEvent;
+import com.cavetale.quest.objective.Objective;
+import com.cavetale.quest.progress.ObjectiveProgress;
+import com.cavetale.quest.progress.QuestProgress;
+import com.cavetale.quest.quest.Quest;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
+import java.util.logging.Level;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 
-/**
- * Contains one quest the player is currently playing.
- *
- * When a quest is started, call start.
- *
- * After a quest is loaded from storage, call enable.
- */
-@Getter
 @RequiredArgsConstructor
 public final class PlayerQuest {
     private final QuestPlugin plugin;
-    private final Session session;
-    private final Quest quest;
+    @Getter private final Session session;
+    @Getter private final Quest quest;
     private final SQLPlayerQuest row;
-    private Map<Class<?>, Object> customData = new HashMap<>();
-    private boolean dirty;
+    private final Map<Class<?>, Object> customData = new HashMap<>();
+    @Getter private QuestProgress progress;
+    @Getter private boolean active;
     private boolean disabled;
+    private boolean dirty;
+    @Getter private long objectiveVisit;
 
-    /**
-     * Called when a quest is started for the very first time.
-     */
-    public void start() {
-        quest.startPlayerQuest(this);
-        dirty = false;
-        plugin.getDatabase().getDatabase().insertAsync(row, v -> { });
+    void start() {
+        plugin.getDatabase().getDatabase().scheduleAsyncTask(() -> {
+            try {
+                if (plugin.getDatabase().getDatabase().insert(row) != 1 || row.getId() == null) {
+                    throw new IllegalStateException("Missing quest row");
+                }
+            } catch (RuntimeException exception) {
+                plugin.getLogger().log(Level.SEVERE, "Could not start " + quest.getQuestId(), exception);
+                Bukkit.getScheduler().runTask(plugin, () -> session.remove(this));
+                return;
+            }
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!disabled) enable();
+            });
+        });
     }
 
-    public void enable() {
-        quest.enablePlayerQuest(this);
+    void enable() {
+        if (disabled) return;
+        progress = Json.deserialize(row.getTag(), QuestProgress.class, QuestProgress::new);
+        final int index = progress.getCurrentObjectiveIndex();
+        if (index < 0 || index >= quest.getObjectives().size()) {
+            plugin.getLogger().warning("Invalid saved objective " + index + " for " + quest.getQuestId() + " (row " + row.getId() + ")");
+            session.remove(this);
+            return;
+        }
+        progress.onChange(this::saveProgress);
+        active = true;
+        getCurrentObjective().activateForPlayer(this);
     }
 
-    public void disable() {
+    void disable() {
         disabled = true;
-        quest.disablePlayerQuest(this);
-        if (dirty) {
-            dirty = false;
-            row.setUpdated(new Date());
-            plugin.getDatabase().getDatabase().updateAsync(row, v -> { });
-        }
+        if (!active) return;
+        active = false;
+        getCurrentObjective().deactivateForPlayer(this);
+        flush();
     }
 
-    public boolean isActive() {
-        return row.getStatus() == 0;
+    public Player getPlayer() {
+        return session.getPlayer();
     }
 
-    public void tick() {
-        quest.tickPlayerQuest(this);
-        if (dirty) {
-            dirty = false;
-            row.setUpdated(new Date());
-            plugin.getDatabase().getDatabase().updateAsync(row, v -> { });
-        }
+    public Objective getCurrentObjective() {
+        return quest.getObjectives().get(progress.getCurrentObjectiveIndex());
     }
 
-    public QuestStatus getStatus() {
-        return QuestStatus.ofValue(row.getStatus());
+    public ObjectiveProgress getCurrentObjectiveProgress() {
+        return progress.getCurrentObjectiveProgress();
     }
 
-    public void setTag(Object tag) {
-        row.setTag(Json.serialize(tag));
+    private void saveProgress() {
         dirty = true;
     }
 
-    public String getSavedTag() {
-        return row.getTag();
+    public <T> T getCustomData(final Class<T> type, final Supplier<T> factory) {
+        return type.cast(customData.computeIfAbsent(type, unused -> factory.get()));
     }
 
-    public <T extends Object> T getSavedTag(Class<T> type, Supplier<T> dfl) {
-        return Json.deserialize(row.getTag(), type, dfl);
-    }
-
-    public void setCustomData(Object o) {
-        customData.put(o.getClass(), o);
-    }
-
-    public <T extends Object> T getCustomData(Class<T> type, Supplier<T> defaultSupplier) {
-        final Object o = customData.get(type);
-        if (!type.isInstance(o)) {
-            T result = defaultSupplier.get();
-            customData.put(type, result);
-            return result;
-        }
-        return type.cast(o);
-    }
-
-    public <T extends Object> T getCustomData(Class<T> type) {
-        return getCustomData(type, () -> null);
-    }
-
-    public void removeCustomData(Class<?> type) {
+    public void removeCustomData(final Class<?> type) {
         customData.remove(type);
     }
 
-    public void completeQuest() {
-        plugin.getLogger().info("[Session] " + session.getName() + ": Completed Quest: " + quest.getQuestId());
-        row.setStatus(QuestStatus.COMPLETE.getValue());
-        dirty = true;
-        if (!session.hasCompletedQuest(quest)) {
-            quest.onFirstCompletion(this);
+    void tick(final boolean flush) {
+        if (!active) return;
+        getCurrentObjective().tick(this);
+        if (active && flush) flush();
+    }
+
+    private void flush() {
+        if (!dirty) return;
+        dirty = false;
+        final SQLPlayerQuest snapshot = new SQLPlayerQuest(session.getUuid(), quest.getQuestId());
+        snapshot.setId(row.getId());
+        snapshot.setTag(Json.serialize(progress));
+        plugin.getDatabase().getDatabase().updateAsync(snapshot, null, "tag", "updated");
+    }
+
+    public void completeObjective(final long expectedVisit) {
+        if (objectiveVisit == expectedVisit) completeObjective();
+    }
+
+    public void completeObjective() {
+        if (!active) return;
+        if (progress.getCurrentObjectiveIndex() + 1 < quest.getObjectives().size()) {
+            enterObjective(progress.getCurrentObjectiveIndex() + 1);
         } else {
-            quest.onRepeatCompletion(this);
+            finish(QuestOutcome.COMPLETED);
         }
     }
 
-    public void cancelQuest() {
-        row.setStatus(QuestStatus.CANCELLED.getValue());
+    private void enterObjective(final int index) {
+        active = false;
+        getCurrentObjective().deactivateForPlayer(this);
+        if (disabled) return;
+        progress.setCurrentObjectiveIndex(index);
+        objectiveVisit++;
         dirty = true;
+        active = true;
+        getCurrentObjective().activateForPlayer(this);
+    }
+
+    public void cancelQuest() {
+        finish(QuestOutcome.CANCELLED);
     }
 
     public void expireQuest() {
-        row.setStatus(QuestStatus.EXPIRED.getValue());
-        dirty = true;
+        finish(QuestOutcome.EXPIRED);
     }
 
-    public void moveToFinishedQuests() {
-        saveFinishedQuest();
-        deleteRow();
-        disable();
+    public void completeQuest() {
+        finish(QuestOutcome.COMPLETED);
     }
 
-    private void saveFinishedQuest() {
-        final SQLFinishedQuest newRow = new SQLFinishedQuest();
-        newRow.setOldId(row.getId());
-        newRow.setPlayer(session.getUuid());
-        newRow.setQuestId(quest.getQuestId());
-        newRow.setStatus(row.getStatus());
-        newRow.setTag(row.getTag());
-        newRow.setStarted(row.getStarted());
-        newRow.setEnded(new Date());
-        plugin.getDatabase().getDatabase().insertAsync(newRow, v -> { });
-        session.getFinishedQuests().add(new FinishedQuest(newRow));
-    }
-
-    private void deleteRow() {
-        plugin.getDatabase().getDatabase().deleteAsync(row, v -> { });
+    private void finish(final QuestOutcome outcome) {
+        if (!active) return;
+        final SQLFinishedQuest history = new SQLFinishedQuest();
+        history.setOldId(row.getId());
+        history.setPlayer(session.getUuid());
+        history.setQuestId(quest.getQuestId());
+        history.setOutcome(outcome);
+        history.setTag(Json.serialize(progress));
+        history.setStarted(row.getStarted());
+        history.setEnded(new Date());
+        plugin.getDatabase().archive(row, history);
+        active = false;
+        disabled = true;
+        dirty = false;
+        final boolean firstCompletion = outcome == QuestOutcome.COMPLETED && !session.hasCompletedQuest(quest);
+        session.getFinishedQuests().add(new FinishedQuest(history));
+        session.remove(this);
+        try {
+            getCurrentObjective().deactivateForPlayer(this);
+        } finally {
+            if (outcome == QuestOutcome.COMPLETED) {
+                new QuestCompleteEvent(this, firstCompletion).callEvent();
+            }
+        }
     }
 }

@@ -1,8 +1,7 @@
 package com.cavetale.quest.script;
 
 import com.cavetale.quest.config.ScriptConfig;
-import com.cavetale.quest.script.viewer.Viewership;
-import com.cavetale.quest.session.PlayerQuest;
+import com.cavetale.quest.viewer.Viewership;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Data;
@@ -12,8 +11,6 @@ public final class Script {
     // Configuration
     private final ScriptConfig config;
     private final Viewership viewership;
-    // Optional
-    private PlayerQuest playerQuest;
     // Runtime
     private boolean disabled;
     private boolean cancelled;
@@ -55,9 +52,6 @@ public final class Script {
                     worker.jumpToEntry(entryIndex);
                 }
             }
-        }
-        if (playerQuest != null) {
-            playerQuest.getQuest().onConfirmChoice(playerQuest, label);
         }
     }
 

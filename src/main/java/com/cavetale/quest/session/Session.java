@@ -1,10 +1,10 @@
 package com.cavetale.quest.session;
 
-import com.cavetale.quest.Quest;
 import com.cavetale.quest.QuestPlugin;
 import com.cavetale.quest.database.SQLFinishedQuest;
 import com.cavetale.quest.database.SQLPlayerMemory;
 import com.cavetale.quest.database.SQLPlayerQuest;
+import com.cavetale.quest.quest.Quest;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -15,21 +15,22 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
-import lombok.Data;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import static com.cavetale.quest.QuestPlugin.questPlugin;
 
-@Data
+@Getter
 @RequiredArgsConstructor
 public final class Session {
     private final QuestPlugin plugin;
     private final UUID uuid;
     private final String name;
+    private int ticks;
     private boolean enabled;
     private boolean disabled;
-    private final List<PlayerQuest> playerQuests = new ArrayList<>();
+    private final Map<String, PlayerQuest> playerQuests = new HashMap<>();
     private final List<FinishedQuest> finishedQuests = new ArrayList<>();
     private final Map<String, SQLPlayerMemory> memories = new HashMap<>();
 
@@ -38,7 +39,8 @@ public final class Session {
     }
 
     public static boolean isEnabled(Player player) {
-        return Session.of(player).isEnabled();
+        final Session session = of(player);
+        return session != null && session.enabled;
     }
 
     public static boolean applyIfEnabled(Player player, Consumer<Session> callback) {
@@ -59,19 +61,18 @@ public final class Session {
     public void disable() {
         enabled = false;
         disabled = true;
-        for (PlayerQuest playerQuest : playerQuests) {
-            playerQuest.disable();
-        }
+        List.copyOf(playerQuests.values()).forEach(PlayerQuest::disable);
         playerQuests.clear();
         finishedQuests.clear();
     }
 
     public void tick() {
-        playerQuests.removeIf(PlayerQuest::isDisabled);
-        playerQuests.forEach(PlayerQuest::tick);
+        final boolean flush = ++ticks % 20 == 0;
+        for (final PlayerQuest run : List.copyOf(playerQuests.values())) run.tick(flush);
     }
 
-    public void startQuest(Quest quest) {
+    public boolean startQuest(final Quest quest) {
+        if (!enabled || hasActiveQuest(quest)) return false;
         plugin.getLogger().info("[Session] " + name + ": Starting Quest: " + quest.getQuestId());
         final PlayerQuest playerQuest = new PlayerQuest(
             plugin,
@@ -79,47 +80,37 @@ public final class Session {
             quest,
             new SQLPlayerQuest(uuid, quest.getQuestId())
         );
-        playerQuests.add(playerQuest);
+        playerQuests.put(quest.getQuestId(), playerQuest);
         playerQuest.start();
+        return true;
     }
 
     public List<PlayerQuest> getActiveQuests() {
-        final List<PlayerQuest> list = new ArrayList<>();
-        for (PlayerQuest playerQuest : playerQuests) {
-            if (playerQuest.getStatus() == QuestStatus.ACTIVE) {
-                list.add(playerQuest);
-            }
-        }
-        return list;
+        return playerQuests.values().stream().filter(PlayerQuest::isActive).toList();
     }
 
-    public List<PlayerQuest> getActiveQuests(Class<? extends Quest> questClass) {
-        final List<PlayerQuest> list = new ArrayList<>();
-        for (PlayerQuest playerQuest : playerQuests) {
-            if (playerQuest.getStatus() != QuestStatus.ACTIVE) continue;
-            if (!questClass.isInstance(playerQuest.getQuest())) continue;
-            list.add(playerQuest);
-        }
-        return list;
+    public PlayerQuest getPlayerQuest(final Quest quest) {
+        return getPlayerQuest(quest.getQuestId());
     }
 
-    public boolean hasActiveQuest(Quest quest) {
-        for (PlayerQuest playerQuest : playerQuests) {
-            if (
-                Objects.equals(playerQuest.getQuest(), quest)
-                && playerQuest.getStatus() == QuestStatus.ACTIVE
-            ) {
-                return true;
-            }
-        }
-        return false;
+    public PlayerQuest getPlayerQuest(final String questId) {
+        final PlayerQuest run = playerQuests.get(questId);
+        return run != null && run.isActive() ? run : null;
+    }
+
+    public boolean hasActiveQuest(final Quest quest) {
+        return playerQuests.containsKey(quest.getQuestId());
+    }
+
+    void remove(final PlayerQuest run) {
+        playerQuests.remove(run.getQuest().getQuestId(), run);
     }
 
     public boolean hasCompletedQuest(Quest quest) {
         for (FinishedQuest finishedQuest : finishedQuests) {
             if (
                 Objects.equals(finishedQuest.getQuestId(), quest.getQuestId())
-                && finishedQuest.getStatus() == QuestStatus.COMPLETE
+                && finishedQuest.getOutcome() == QuestOutcome.COMPLETED
             ) {
                 return true;
             }
@@ -152,16 +143,6 @@ public final class Session {
 
     private void onLoaded(final List<SQLPlayerQuest> questRows, final List<SQLFinishedQuest> finishedQuestRows, final List<SQLPlayerMemory> memoryList) {
         if (disabled) return;
-        for (SQLPlayerQuest questRow : questRows) {
-            final Quest quest = plugin.getQuests().getQuest(questRow.getQuestId());
-            if (quest == null) {
-                plugin.getLogger().severe("Quest not found: " + questRow);
-                continue;
-            }
-            PlayerQuest playerQuest = new PlayerQuest(plugin, this, quest, questRow);
-            playerQuests.add(playerQuest);
-            playerQuest.enable();
-        }
         for (SQLFinishedQuest row : finishedQuestRows) {
             final FinishedQuest finishedQuest = new FinishedQuest(row);
             finishedQuests.add(finishedQuest);
@@ -169,13 +150,20 @@ public final class Session {
         for (SQLPlayerMemory row : memoryList) {
             memories.put(row.getName(), row);
         }
+        for (final SQLPlayerQuest row : questRows) {
+            final Quest quest = plugin.getQuests().getQuest(uuid, row.getQuestId());
+            if (quest == null) continue;
+            playerQuests.putIfAbsent(quest.getQuestId(), new PlayerQuest(plugin, this, quest, row));
+        }
+        final List<PlayerQuest> restored = List.copyOf(playerQuests.values());
+        enabled = true;
+        restored.forEach(PlayerQuest::enable);
         plugin.getLogger().info(
             "Loaded profile of " + name
             + " quests:" + playerQuests.size()
             + " finished:" + finishedQuests.size()
             + " memories:" + memories.size()
         );
-        enabled = true;
     }
 
     public void storeMemory(String key, String value) {
@@ -191,17 +179,26 @@ public final class Session {
     }
 
     public boolean hasMemory(String key) {
-        return memories.containsKey(key);
+        return getMemoryRow(key) != null;
+    }
+
+    private SQLPlayerMemory getMemoryRow(final String key) {
+        final SQLPlayerMemory row = memories.get(key);
+        if (row != null && row.getExpiry() != null && row.getExpiry().getTime() <= System.currentTimeMillis()) {
+            memories.remove(key);
+            return null;
+        }
+        return row;
     }
 
     public String getMemory(String key) {
-        final SQLPlayerMemory row = memories.get(key);
+        final SQLPlayerMemory row = getMemoryRow(key);
         if (row == null) return null;
         return row.getValue();
     }
 
     public int getMemoryAsInt(String key, int defaultValue) {
-        final SQLPlayerMemory row = memories.get(key);
+        final SQLPlayerMemory row = getMemoryRow(key);
         if (row == null) return defaultValue;
         try {
             return Integer.parseInt(row.getValue());

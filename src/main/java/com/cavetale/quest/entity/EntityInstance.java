@@ -5,7 +5,7 @@ import com.cavetale.quest.config.SpawnLocationConfig;
 import com.cavetale.quest.entity.behavior.EntityBehavior;
 import com.cavetale.quest.entity.data.EntityData;
 import com.cavetale.quest.script.speaker.EntityInstanceSpeaker;
-import com.cavetale.quest.script.viewer.Viewership;
+import com.cavetale.quest.viewer.Viewership;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
