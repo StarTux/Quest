@@ -4,15 +4,14 @@ import com.cavetale.core.struct.Vec3i;
 import com.cavetale.quest.QuestPlugin;
 import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.filter.QuestFilterInput;
+import com.cavetale.quest.session.PlayerQuest;
 import com.cavetale.quest.session.Session;
 import lombok.RequiredArgsConstructor;
-import org.bukkit.Bukkit;
-import org.bukkit.GameEvent;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
-import org.bukkit.block.Jukebox;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
@@ -21,12 +20,11 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.ProjectileHitEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerAnimationEvent;
+import org.bukkit.event.player.PlayerAnimationType;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.world.GenericGameEvent;
 import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.scheduler.BukkitRunnable;
 import static com.cavetale.quest.provider.grinch.GrinchObjective.Action.*;
 
 @RequiredArgsConstructor
@@ -42,27 +40,29 @@ final class GrinchListener implements Listener {
         final Vec3i point = Vec3i.of(block);
         final QuestFilterInput input = new QuestFilterInput().player(player).block(block).itemStack(event.getItem());
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() != BLOCK || !objective.getSite().getPoints().contains(point)) return;
-            if (!objective.getAcceptsItem().test(event.getItem())) return;
-            switch (objective.getSite()) {
-            case TREE_LEVER -> {
-                if (block.getType() != Material.LEVER) return;
-            }
-            case SNOW_LAYERS -> {
-                if (block.getType() != Material.SNOW) return;
-            }
-            case JUKEBOX -> {
-                if (!(block.getState() instanceof Jukebox jukebox) || !jukebox.getRecord().isEmpty()) return;
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (block.getState() instanceof Jukebox playing && playing.getRecord().getType() == Material.MUSIC_DISC_LAVA_CHICKEN) {
-                        objective.credit(run, point);
-                    }
-                });
+            if (objective.getAction() == FISH) {
+                fishAtPier(player, objective, run, block.getLocation());
                 return;
             }
-            default -> { }
+            if (objective.getAction() != BLOCK && objective.getAction() != PICKUP) return;
+            for (final GrinchTarget target : objective.getTargets()) {
+                if (!(target instanceof GrinchSite site) || !site.getPoints().contains(point) || objective.visited(run, site, point)) continue;
+                switch (site) {
+                case TREE_LEVER -> {
+                    if (block.getType() != Material.LEVER) return;
+                }
+                case SNOW_LAYERS -> {
+                    if (block.getType() != Material.SNOW) return;
+                }
+                case JUKEBOX -> {
+                    if (block.getType() != Material.JUKEBOX) return;
+                    player.playSound(block.getLocation(), Sound.MUSIC_DISC_LAVA_CHICKEN, 1f, 1f);
+                }
+                default -> { }
+                }
+                objective.credit(run, site, point);
+                return;
             }
-            objective.credit(run, point);
         });
     }
 
@@ -71,11 +71,12 @@ final class GrinchListener implements Listener {
         if (!(event.getEntity() instanceof Snowball ball) || !(ball.getShooter() instanceof Player player)) return;
         if (!GrinchProvider.inWorld(player) || event.getHitEntity() == null || event.getHitEntity().getWorld() != player.getWorld()) return;
         final EntityInstance npc = plugin.getEntities().getEntityInstance(event.getHitEntity());
-        if (npc == null || npc.getCustomData(GrinchSite.class) != GrinchSite.KIDS) return;
-        final Vec3i point = npc.getSpawnLocationConfig().toVec3i();
+        if (npc == null) return;
+        final GrinchCharacter character = npc.getCustomData(GrinchCharacter.class);
+        if (character == null) return;
         final QuestFilterInput input = new QuestFilterInput().player(player).entity(event.getHitEntity());
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() == SNOWBALL) objective.credit(run, point);
+            if (objective.getAction() == SNOWBALL) objective.credit(run, character, character.getSpawnPoint());
         });
     }
 
@@ -87,56 +88,29 @@ final class GrinchListener implements Listener {
         final QuestFilterInput input = new QuestFilterInput().player(player).entity(item).itemStack(item.getItemStack());
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
             if (objective.getAction() != FISH) return;
-            final Location here = player.getLocation();
-            for (final Vec3i point : objective.getSite().getPoints()) {
-                if (point.toCenterLocation(player.getWorld()).distanceSquared(here) <= 8 * 8) {
+            fishAtPier(player, objective, run, player.getLocation());
+        });
+    }
+
+    private void fishAtPier(final Player player, final GrinchObjective objective, final PlayerQuest run, final Location target) {
+        for (final GrinchTarget pierTarget : objective.getTargets()) {
+            for (final Vec3i point : pierTarget.getPoints()) {
+                final Location pier = point.toCenterLocation(player.getWorld());
+                if (player.getLocation().distanceSquared(pier) <= 64 && target.distanceSquared(pier) <= 64) {
+                    player.playSound(target, Sound.ENTITY_FISHING_BOBBER_SPLASH, 1f, 1f);
                     objective.addProgress(run, 1);
                     return;
                 }
             }
-        });
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    private void onHorn(final GenericGameEvent event) {
-        if (event.getEvent() != GameEvent.INSTRUMENT_PLAY || !(event.getEntity() instanceof Player player)) return;
-        if (!GrinchProvider.inWorld(player)) return;
-        final QuestFilterInput input = new QuestFilterInput().player(player);
-        Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() != HORN) return;
-            // TODO Tune the herd's hearing distance on the finished map.
-            for (final Vec3i point : objective.getSite().getPoints()) {
-                if (point.toCenterLocation(player.getWorld()).distanceSquared(event.getLocation()) <= 16 * 16) {
-                    objective.credit(run, point);
-                }
-            }
-        });
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    private void onDrop(final PlayerDropItemEvent event) {
+    private void onSwing(final PlayerAnimationEvent event) {
         final Player player = event.getPlayer();
-        final Item item = event.getItemDrop();
-        // TODO Confirm the pebble item with the map builder; flint is the provisional item.
-        if (!GrinchProvider.inWorld(player) || item.getItemStack().getType() != Material.FLINT) return;
-        final QuestFilterInput input = new QuestFilterInput().player(player).entity(item).itemStack(item.getItemStack());
-        Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() != DROP) return;
-            new BukkitRunnable() {
-                private int ticks;
-
-                @Override
-                public void run() {
-                    if (!item.isValid() || !run.isActive() || run.getCurrentObjective() != objective
-                        || !GrinchProvider.inWorld(player) || ticks++ >= 100) {
-                        cancel();
-                    } else if (item.isOnGround()) {
-                        final Location ground = item.getLocation().subtract(0, 0.1, 0);
-                        if (ground.getWorld() == player.getWorld()) objective.credit(run, Vec3i.of(ground));
-                        cancel();
-                    }
-                }
-            }.runTaskTimer(plugin, 1L, 1L);
+        if (event.getAnimationType() != PlayerAnimationType.ARM_SWING || !GrinchProvider.inWorld(player)) return;
+        Session.forEachMatchingObjective(player, GrinchObjective.class, new QuestFilterInput().player(player), (objective, run) -> {
+            if (objective.getAction() == SNOWBALL) player.launchProjectile(Snowball.class);
         });
     }
 }

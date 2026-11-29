@@ -1,10 +1,9 @@
 package com.cavetale.quest.provider.grinch;
 
-import com.cavetale.mytems.Mytems;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import org.bukkit.Material;
+import static com.cavetale.quest.provider.grinch.GrinchCharacter.*;
 import static com.cavetale.quest.provider.grinch.GrinchObjective.Action.*;
 import static com.cavetale.quest.provider.grinch.GrinchSite.*;
 
@@ -24,31 +23,37 @@ final class GrinchCalendar {
                  "I couldn't think up any scheme, not a peep, because I did not get a wink of good sleep!",
                  "Those loud little Who-kids kept screaming mid-flight, sledding down Crumpit all through the whole night!",
                  "Would you be a dear, and make them run away in fear?"),
-            action("Hit the sledding Who-kids with snowballs", KIDS, SNOWBALL)
+            action("Collect snowballs from the Grinch", NPC, GRINCH),
+            action("Swing to throw snowballs at the sledding Who-kids", SNOWBALL, KID_1, KID_2, KID_3)
         ));
         days.put(3, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Those snowmen in Whoville, so plump and so jolly, make me want to scream, it's pure holiday folly!",
                  "Each head is a pumpkin, all orange and round, so carve in some scowls, the most horrid around!",
                  "Go give them all fangs and some fury-filled eyes, and watch how the Whos run away with loud cries!"),
-            block("Carve the snowmen's pumpkin heads", PUMPKINS, Material.SHEARS)
+            pickup("Pick up the carving shears", SHEARS_PICKUP),
+            action("Carve the snowmen's pumpkin heads", BLOCK, PUMPKINS)
         ));
         days.put(4, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Those stockings hang stuffed with their candy and toys, all tidy and ready for good girls and boys!",
                  "So swap every sweet for a lump of coal, a banana peel, and a mushroom, that'll teach them how to feel!",
                  "They'll scratch their heads wondering what it could mean, the silliest stockings that Whoville has seen!"),
-            block("Put coal in the stockings", STOCKINGS, Material.COAL),
-            customItem("Add a banana to the stockings", STOCKINGS, Mytems.CAVENDISH_BANANA),
-            customItem("Add a morel mushroom to the stockings", STOCKINGS, Mytems.MOREL_MUSHROOM)
+            pickup("Pick up coal", COAL_PICKUP),
+            action("Put coal in the stockings", BLOCK, STOCKINGS),
+            pickup("Pick up the Cavendish bananas", BANANA_PICKUP),
+            action("Add a banana to the stockings", BLOCK, STOCKINGS),
+            pickup("Gather morel mushrooms", MOREL_PICKUP),
+            action("Add a morel mushroom to the stockings", BLOCK, STOCKINGS)
         ));
         days.put(5, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Their cocoa is sweet and it's warm and it's thick, one sip of the stuff makes me feel rather sick!",
                  "Swap all of their beans for some Ashen Nether Wart, one sip and their smiles will be torn apart!",
                  "Then Max and I'll watch with a grin from the hill, as they gag on the drink that they thought was a thrill!"),
-            customItem("Swap the cocoa beans for Ashen Nether Wart", COCOA, Mytems.ASHEN_NETHER_WART),
-            talk("Talk to the Whos", DRINKERS,
+            pickup("Gather Ashen Nether Wart", WART_PICKUP),
+            action("Swap the cocoa beans for Ashen Nether Wart", BLOCK, COCOA),
+            talk("Talk to the Whos", COCOA_DRINKER,
                  "Mmm, this cocoa is the tastiest we've ever had!",
                  "It's so rich and warm, I'm going back for a second cup!")
         ));
@@ -62,7 +67,8 @@ final class GrinchCalendar {
             talk("Convince the Grinch to descend from the mountain", GRINCH,
                  "Go down into Whoville? Now that's not half-bad, a wickedly wonderful plan to be had!",
                  "We'll tangle their tinsel in terrible knots, and smear all their shiny red baubles with spots!"),
-            block("Tangle the decorations with a mace", DECORATIONS, Material.MACE),
+            pickup("Pick up the mace", MACE_PICKUP),
+            action("Tangle the decorations with the mace", BLOCK, DECORATIONS),
             talk("Return to Mount Crumpit", GRINCH,
                  "Ooh, what a blast, that was wonderful fun, the finest mean prank that I ever have done!",
                  "Though knowing those Whos, they'll just bag it and dump it, right onto my doorstep atop of Mount Crumpit!")
@@ -71,8 +77,9 @@ final class GrinchCalendar {
             talk("Talk to the Grinch", GRINCH,
                  "The ice rink is crowded with skaters in rows, gliding and giggling on their tippy-toes!",
                  "Go throw down some pebbles all over the ice, and wreck their smooth skating, it'll be awfully nice!"),
-            action("Throw pebbles onto the ice rink", ICE, DROP),
-            talk("Talk to the skaters", SKATERS,
+            pickup("Gather a handful of pebbles", PEBBLE_PICKUP),
+            action("Click the rink to scatter the pebbles", BLOCK, ICE),
+            talk("Talk to the skaters", SKATER,
                  "Pebbles on the ice? Perfect, now we've got pucks!",
                  "Grab your sticks, everyone, it's hockey time!")
         ));
@@ -103,7 +110,8 @@ final class GrinchCalendar {
             talk("Talk to the Grinch", GRINCH,
                  "It's time we crushed Who spirits, one by one, and the fisherman's first, so let's have some fun!",
                  "Go fish right beside him and catch twice his haul, then watch as he sulks at the size of it all!"),
-            action("Catch two fish beside the Who fisherman", FISHERMAN, FISH),
+            pickup("Pick up the fishing rod", ROD_PICKUP),
+            action("Click the pier beside the fisherman to catch two fish", FISH, FISHERMAN),
             talk("Talk to the fisherman", FISHERMAN,
                  "Nice day for fishing, isn't it? I haven't seen you down here before.",
                  "My grandfather taught me to fish on this very pier, and I still love every minute of it.",
@@ -119,21 +127,22 @@ final class GrinchCalendar {
             talk("Ask Old Lady 3 about wool", OLD_LADY_3,
                  "I'm all out of wool as well, but the finest wool comes from the goats up in the mountains.",
                  "Would you go shear some for us?"),
-            new GrinchObjective("Shear the mountain goats for wool", GOATS, NPC, item -> item.getType() == Material.SHEARS, List.of())
+            pickup("Pick up the shears", SHEARS_PICKUP),
+            action("Shear the mountain goats for wool", NPC, MOUNTAIN_GOAT)
         ));
         days.put(13, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "I've had it up to here with these Whos and their holiday cheer!",
                  "Today I'll end their light pollution; unplugging that there tree is my solution!",
                  "So sneak to the square where that big tree stands tall, and pull the lever that switches off all!"),
-            action("Flick the Christmas tree lever", TREE_LEVER, BLOCK)
+            action("Flick the Christmas tree lever", BLOCK, TREE_LEVER)
         ));
         days.put(14, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Max won't touch his dinner, he's pouting, it's true, but he's fine, it's all drama, just something to do!",
                  "Go rummage my cupboards, my cellar, my shelf, and find him some food, so I don't have to myself!"),
-            action("Search the lair for food Max will eat", LAIR_FOOD, BLOCK),
-            action("Feed Max the food from the lair", MAX, NPC),
+            action("Search the lair for food Max will eat", BLOCK, LAIR_FOOD),
+            action("Feed Max the food from the lair", NPC, MAX),
             talk("Return to the Grinch", GRINCH,
                  "Well, would you look at that, he's cleaned out his bowl, I'll admit that it warms an old Grinch's cold soul!")
         ));
@@ -142,7 +151,7 @@ final class GrinchCalendar {
                  "I'm making a very special Christmas card for someone who lives way up in the cold, and I need your help!.",
                  "I think about him every Christmas, and I hope he has the best holiday ever.",
                  "Can you collect some snowflakes and maybe some fur for me to glue on?"),
-            action("Collect snowflakes for Cindy's card", SNOW_LAYERS, BLOCK),
+            action("Collect snowflakes for Cindy's card", BLOCK, SNOW_LAYERS),
             talk("Ask Max for a tuft of fur", MAX, "Wroof!")
         ));
         days.put(16, List.of(
@@ -150,22 +159,24 @@ final class GrinchCalendar {
                  "Thank you for helping me with the card. It's finished!",
                  "It's for the Grinch. I don't want him to be lonely at Christmas.",
                  "I'm too small to climb Mount Crumpit. Could you leave it on his doorstep for me?"),
-            action("Leave Cindy's card on the Grinch's doorstep", DOORSTEP, BLOCK)
+            action("Leave Cindy's card on the Grinch's doorstep", BLOCK, DOORSTEP)
         ));
         days.put(17, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "We'll tackle this Christmas plot right from the top, and make the biggest Who-wig drop!",
                  "Head straight into town with a razor so keen, and shave the Mayor's head till it's shiny and clean!",
                  "That terrible trim will destroy all his pride, and stifle the festive Who-joy deep inside!"),
-            new GrinchObjective("Shear the Mayor", MAYOR, NPC, item -> item.getType() == Material.SHEARS, List.of())
+            pickup("Pick up the shears", SHEARS_PICKUP),
+            action("Shear the Mayor", NPC, MAYOR)
         ));
         // TODO Pair the neighbours' gift locations if the final map requires specific exchanges.
         days.put(18, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Whos love their presents, they're greedy and vain, so let's swap them all round and cause them some pain!",
                  "Swap all the gift tags from house unto house, then watch how they squabble like cat and like mouse!"),
-            action("Swap the gift tags between neighbouring houses", GIFTS, BLOCK),
-            talk("Talk to the Whos", NEIGHBOURS,
+            action("Gather the gift tags from the neighbours' houses", BLOCK, GIFTS),
+            action("Swap the gift tags between neighbouring houses", BLOCK, GIFTS),
+            talk("Talk to the Whos", NEIGHBOUR,
                  "Wow, whoever got me this knows me so well!",
                  "This new one is so much better than what I asked for!")
         ));
@@ -173,8 +184,9 @@ final class GrinchCalendar {
             talk("Talk to the Grinch", GRINCH,
                  "Those carolers caterwaul all through the square, with their cheerful off-key songs filling the air!",
                  "Go drown out their singing with sounds of your own, and play it so loud that their voices are blown!"),
-            block("Play Lava Chicken over the carolers", JUKEBOX, Material.MUSIC_DISC_LAVA_CHICKEN),
-            talk("Talk to the carolers", CAROLERS,
+            pickup("Pick up the Lava Chicken record", RECORD_PICKUP),
+            action("Play Lava Chicken over the carolers", BLOCK, JUKEBOX),
+            talk("Talk to the carolers", CAROLER,
                  "Lava Chicken? What a catchy tune!",
                  "Chri-chri-chri-Christmas, sno-sno-sno-snowman! Christmas' snowman, yeah, it's festive as hell!")
         ));
@@ -183,7 +195,8 @@ final class GrinchCalendar {
                  "The post office sorts all the Whos' holiday mail, so let's fill it with dread and make their cheer fail!",
                  "Stuff in jury duty summons, divorce papers too, and custody battles, what a how-do-you-do!",
                  "With courtrooms to visit and papers to sign, they'll have no time for Christmas, and that suits me fine!"),
-            customItem("Slip the notices into the mail", MAIL, Mytems.LOVE_LETTER)
+            pickup("Pick up the fake legal notices", NOTICE_PICKUP),
+            action("Slip the notices into the mail", BLOCK, MAIL)
         ));
         days.put(21, List.of(
             talk("Talk to Cindy Lou Who", CINDY,
@@ -201,7 +214,8 @@ final class GrinchCalendar {
                  "Saint Nick's trusty steeds are out grazing the wood, a whole herd of reindeer, and they look far too good!",
                  "Take this goat horn and blow it with all of your might, and scare them away, far out of his sight!",
                  "If Nick can't find his reindeer, no sleigh will take flight, and he'll have to call off his whole Christmas night!"),
-            action("Blow the goat horn near the reindeer", REINDEER, HORN)
+            action("Collect the goat horn from the Grinch", NPC, GRINCH),
+            action("Click the reindeer to sound the goat horn", NPC, REINDEER)
         ));
         // TODO Bind the sled pickup to the final boat prop once the sledding scene is built.
         days.put(23, List.of(
@@ -209,9 +223,9 @@ final class GrinchCalendar {
                  "Tomorrow's the night, my last solution is theft, so gather up supplies, there's not much time left!",
                  "We need a big sack and a sled built for speed, and for Max a reindeer costume, indeed!",
                  "Though his antlers keep sliding right off of his head, so sew them on tight with a good sturdy thread!"),
-            action("Gather the giant sack in town", SACK, BLOCK),
-            action("Take a sled from the sledding kids", SLED, BLOCK),
-            action("Gather pine needle twine for Max", TWINE, BLOCK)
+            action("Gather the giant sack in town", BLOCK, SACK),
+            action("Take a sled from the sledding kids", BLOCK, SLED),
+            action("Gather pine needle twine for Max", BLOCK, TWINE)
         ));
         // TODO Wire the finished minigames to GrinchProvider.onMinigameWon(player, gamePoint).
         days.put(24, List.of(
@@ -219,7 +233,7 @@ final class GrinchCalendar {
                  "All my previous plots have all come to naught, but now for a plan that's most wicked I've thought!",
                  "I will steal their Christmas, once and for all, every present and tree, every ornament, all!",
                  "Come on, Max, grab the sack, we're off to Whoville tonight, and by morning not a Who will have one thing in sight!"),
-            action("Steal the decorations and presents", MINIGAMES, MINIGAME)
+            action("Steal the decorations and presents", MINIGAME, MINIGAMES)
         ));
         days.put(25, List.of(
             talk("Talk to the Grinch", GRINCH,
@@ -231,19 +245,16 @@ final class GrinchCalendar {
         return days;
     }
 
-    private static GrinchObjective talk(final String title, final GrinchSite site, final String... lines) {
-        return new GrinchObjective(title, site, TALK, item -> true, List.of(lines));
+    private static GrinchObjective talk(final String title, final GrinchCharacter character, final String... lines) {
+        return new GrinchObjective(title, TALK, List.of(lines), character);
     }
 
-    private static GrinchObjective action(final String title, final GrinchSite site, final GrinchObjective.Action action) {
-        return new GrinchObjective(title, site, action, item -> true, List.of());
+    private static GrinchObjective action(final String title, final GrinchObjective.Action action, final GrinchTarget... targets) {
+        return new GrinchObjective(title, action, List.of(), targets);
     }
 
-    private static GrinchObjective block(final String title, final GrinchSite site, final Material material) {
-        return new GrinchObjective(title, site, BLOCK, item -> item != null && item.getType() == material, List.of());
-    }
-
-    private static GrinchObjective customItem(final String title, final GrinchSite site, final Mytems mytems) {
-        return new GrinchObjective(title, site, BLOCK, item -> mytems.isItem(item), List.of());
+    /** Completing the pickup saves possession in this run's ordered progress. */
+    private static GrinchObjective pickup(final String title, final GrinchSite site) {
+        return action(title, PICKUP, site);
     }
 }

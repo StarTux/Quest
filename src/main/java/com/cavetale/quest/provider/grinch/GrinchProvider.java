@@ -33,6 +33,7 @@ import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -61,25 +62,17 @@ public final class GrinchProvider implements Listener {
 
     public void enable() {
         GrinchCalendar.create().forEach((day, objectives) -> {
-            if (objectives.stream().anyMatch(objective -> objective.getSite().getPoints().isEmpty())) return;
+            if (objectives.stream().anyMatch(objective -> !objective.isConfigured())) return;
             final Quest quest = new Quest("grinch_2026_day_" + day,
                                          input -> input.player() != null && inWorld(input.player()),
                                          objectives.toArray(Objective[]::new));
             if (plugin.getQuests().enableQuest(quest)) days.put(day, quest);
         });
-        for (final GrinchSite site : GrinchSite.values()) {
-            if (site.getEntityType() == null) continue;
-            if (site == GrinchSite.KIDS) {
-                for (final GrinchSled.Course course : site.getCourses()) {
-                    final EntityInstance kid = createNpc(site, course.start(), course.downhillYaw());
-                    final GrinchSled sled = new GrinchSled(course, kid);
-                    plugin.getEntities().enableEntityInstance(sled.createBoat());
-                }
-            } else {
-                for (final Vec3i point : site.getPoints()) {
-                    plugin.getEntities().enableEntityInstance(createNpc(site, point, site.getYaw()));
-                }
-            }
+        for (final GrinchCharacter character : GrinchCharacter.values()) {
+            if (character.getSpawnPoint() == null) continue;
+            final EntityInstance npc = createNpc(character);
+            final GrinchSled.Course course = character.getCourse();
+            plugin.getEntities().enableEntityInstance(course == null ? npc : new GrinchSled(course, npc).createBoat());
         }
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getPluginManager().registerEvents(new GrinchListener(plugin), plugin);
@@ -111,15 +104,16 @@ public final class GrinchProvider implements Listener {
         }
     }
 
-    private EntityInstance createNpc(final GrinchSite site, final Vec3i point, final float yaw) {
-        final EntityConfig config = new EntityConfig(site.getEntityType());
-        config.setDisplayName(text(site.getDisplayName()));
+    private EntityInstance createNpc(final GrinchCharacter character) {
+        final Vec3i point = character.getSpawnPoint();
+        final EntityConfig config = new EntityConfig(character.getEntityType());
+        config.setDisplayName(text(character.getDisplayName()));
         config.protectFromDamage();
         config.addEntityData(entity -> {
             if (entity instanceof Mob mob) mob.setAware(false);
             return true;
         });
-        if (site != GrinchSite.KIDS) {
+        if (character.getCourse() == null) {
             config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
             config.addEntityBehavior(new EntityRevertBehavior(2));
         }
@@ -129,40 +123,41 @@ public final class GrinchProvider implements Listener {
                 final QuestFilterInput input = new QuestFilterInput().player(player).entity(npc.getSpawnedEntity())
                     .itemStack(player.getInventory().getItemInMainHand());
                 Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-                    if (objective.getSite() != site) return;
+                    if (!objective.getTargets().contains(character)) return;
                     if (objective.getAction() == GrinchObjective.Action.TALK) {
                         final long visit = run.getObjectiveVisit();
-                        speak(player, npc, objective.getLines(), site.getDefaultDialogue(), () -> {
-                            if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, point);
+                        speak(player, npc, objective.getLines(), character.getDefaultDialogue(), () -> {
+                            if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, character, point);
                         });
                     }
-                    if (objective.getAction() == GrinchObjective.Action.NPC && objective.getAcceptsItem().test(input.itemStack())) {
-                        objective.credit(run, point);
+                    if (objective.getAction() == GrinchObjective.Action.NPC) {
+                        if (character == GrinchCharacter.REINDEER) player.playSound(player, Sound.ITEM_GOAT_HORN_SOUND_0, 1f, 1f);
+                        objective.credit(run, character, point);
                     }
                 });
-                if (site.getDefaultDialogue() != null) {
-                    speak(player, npc, List.of(), site.getDefaultDialogue(), null);
+                if (character.getDefaultDialogue() != null) {
+                    speak(player, npc, List.of(), character.getDefaultDialogue(), null);
                 }
             }
         });
-        if (site.getTexture() != null) {
-            config.addEntityData(new EntityProfileData(site.getTexture(), null));
+        if (character.getTexture() != null) {
+            config.addEntityData(new EntityProfileData(character.getTexture(), null));
         }
-        if (site.getEntityData() != null) {
-            site.getEntityData().forEach(config::addEntityData);
+        if (character.getEntityData() != null) {
+            character.getEntityData().forEach(config::addEntityData);
         }
         final SpawnLocationConfig spawn = new SpawnLocationConfig(
             (NetworkServer) null,
             WORLD,
             point.x + 0.5,
-            point.y + site.getAscent(),
+            point.y + character.getAscent(),
             point.z + 0.5,
-            yaw,
+            character.getYaw(),
             0f
         );
         final EntityInstance npc = new EntityInstance(config, spawn, Viewership.global());
-        npc.setCustomData(site);
-        site.getNpcs().put(point, npc);
+        npc.setCustomData(character);
+        character.setNpc(npc);
         return npc;
     }
 
@@ -184,7 +179,7 @@ public final class GrinchProvider implements Listener {
     public static void onMinigameWon(final Player player, final Vec3i gamePoint) {
         final QuestFilterInput input = new QuestFilterInput().player(player);
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() == GrinchObjective.Action.MINIGAME) objective.credit(run, gamePoint);
+            if (objective.getAction() == GrinchObjective.Action.MINIGAME) objective.credit(run, GrinchSite.MINIGAMES, gamePoint);
         });
     }
 
