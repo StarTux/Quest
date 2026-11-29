@@ -77,19 +77,51 @@ final class GrinchCalendar {
                  "Pebbles on the ice? Perfect, now we've got pucks!",
                  "Grab your sticks, everyone, it's hockey time!")
         ));
-        // TODO Day 9: add the quest when the story is written.
-        // TODO Day 10: add the quest when the story is written.
-        // TODO Pair the neighbours' gift locations if the final map requires specific exchanges.
+        days.put(9, List.of(
+            talk("Talk to the Grinch", GRINCH,
+                 "Every Who loves to wrap up a gift nice and neat, so let's make Christmas morning less than complete!",
+                 "Go buy every roll that you find in this town, from the snowman print stuff to the plain golden brown!"),
+            talk("Buy all the gift shop wrapping paper", GIFT_SHOPKEEPER,
+                 "You want every roll of wrapping paper I have? That's three hundred rolls!",
+                 "Well, it's your money. here you go, and merry Christmas!"),
+            talk("Buy the stationery shop wrapping paper and ribbon", STATIONERY_SHOPKEEPER,
+                 "The whole stock, ribbon and all? The Whos will have nothing left to wrap with.",
+                 "Fine, fine, business is business.")
+        ));
+        days.put(10, List.of(
+            talk("Talk to the Mayor", MAYOR,
+                 "Terrible news, the whole town has run out of wrapping paper, and Christmas is almost here!",
+                 "I hear the old who-ladies in town are wonderful with wool.",
+                 "Could you ask them if they can knit us some new wrapping paper?"),
+            talk("Ask Old Lady 1 to knit wrapping paper", OLD_LADY_1,
+                 "Knitted wrapping paper? Oh, what a lovely idea, dear!"),
+            talk("Ask Old Lady 2 to knit wrapping paper", OLD_LADY_2,
+                 "I'll start on the red and green wool right away."),
+            talk("Ask Old Lady 3 to knit wrapping paper", OLD_LADY_3,
+                 "I'll make mine with extra snowflakes, just you wait.")
+        ));
         days.put(11, List.of(
             talk("Talk to the Grinch", GRINCH,
-                 "Whos love their presents, they're greedy and vain, so let's swap them all round and cause them some pain!",
-                 "Swap all the gift tags from house unto house, then watch how they squabble like cat and like mouse!"),
-            action("Swap the gift tags between neighbouring houses", GIFTS, BLOCK),
-            talk("Talk to the Whos", NEIGHBOURS,
-                 "Wow, whoever got me this knows me so well!",
-                 "This new one is so much better than what I asked for!")
+                 "It's time we crushed Who spirits, one by one, and the fisherman's first, so let's have some fun!",
+                 "Go fish right beside him and catch twice his haul, then watch as he sulks at the size of it all!"),
+            action("Catch two fish beside the Who fisherman", FISHERMAN, FISH),
+            talk("Talk to the fisherman", FISHERMAN,
+                 "Nice day for fishing, isn't it? I haven't seen you down here before.",
+                 "My grandfather taught me to fish on this very pier, and I still love every minute of it.",
+                 "It's good to have company, this is the nicest day on the water I've had in years.")
         ));
-        // TODO Day 12: add the quest when the story is written.
+        days.put(12, List.of(
+            talk("Ask Old Lady 1 about wool", OLD_LADY_1,
+                 "We've run out of wool, dear, and there are still so many gifts left to wrap.",
+                 "Go ask my friend who lives across town, she might have some more."),
+            talk("Ask Old Lady 2 about wool", OLD_LADY_2,
+                 "Oh dear, my wool has run out too.",
+                 "Try my friend who lives in a different part of town."),
+            talk("Ask Old Lady 3 about wool", OLD_LADY_3,
+                 "I'm all out of wool as well, but the finest wool comes from the goats up in the mountains.",
+                 "Would you go shear some for us?"),
+            new GrinchObjective("Shear the mountain goats for wool", GOATS, NPC, item -> item.getType() == Material.SHEARS, List.of())
+        ));
         days.put(13, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "I've had it up to here with these Whos and their holiday cheer!",
@@ -97,7 +129,15 @@ final class GrinchCalendar {
                  "So sneak to the square where that big tree stands tall, and pull the lever that switches off all!"),
             action("Flick the Christmas tree lever", TREE_LEVER, BLOCK)
         ));
-        // TODO Day 14: add the quest when the story is written.
+        days.put(14, List.of(
+            talk("Talk to the Grinch", GRINCH,
+                 "Max won't touch his dinner, he's pouting, it's true, but he's fine, it's all drama, just something to do!",
+                 "Go rummage my cupboards, my cellar, my shelf, and find him some food, so I don't have to myself!"),
+            action("Search the lair for food Max will eat", LAIR_FOOD, BLOCK),
+            action("Feed Max the food from the lair", MAX, NPC),
+            talk("Return to the Grinch", GRINCH,
+                 "Well, would you look at that, he's cleaned out his bowl, I'll admit that it warms an old Grinch's cold soul!")
+        ));
         days.put(15, List.of(
             talk("Talk to Cindy Lou Who", CINDY,
                  "I'm making a very special Christmas card for someone who lives way up in the cold, and I need your help!.",
@@ -120,7 +160,16 @@ final class GrinchCalendar {
                  "That terrible trim will destroy all his pride, and stifle the festive Who-joy deep inside!"),
             new GrinchObjective("Shear the Mayor", MAYOR, NPC, item -> item.getType() == Material.SHEARS, List.of())
         ));
-        // TODO Day 18: add the quest when the story is written.
+        // TODO Pair the neighbours' gift locations if the final map requires specific exchanges.
+        days.put(18, List.of(
+            talk("Talk to the Grinch", GRINCH,
+                 "Whos love their presents, they're greedy and vain, so let's swap them all round and cause them some pain!",
+                 "Swap all the gift tags from house unto house, then watch how they squabble like cat and like mouse!"),
+            action("Swap the gift tags between neighbouring houses", GIFTS, BLOCK),
+            talk("Talk to the Whos", NEIGHBOURS,
+                 "Wow, whoever got me this knows me so well!",
+                 "This new one is so much better than what I asked for!")
+        ));
         days.put(19, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Those carolers caterwaul all through the square, with their cheerful off-key songs filling the air!",
@@ -158,7 +207,7 @@ final class GrinchCalendar {
         // TODO Bind the sled pickup to the final boat prop once the sledding scene is built.
         days.put(23, List.of(
             talk("Talk to the Grinch", GRINCH,
-                 "Tomorrow's the night for my masterful theft, so gather up supplies, there's not much time left!",
+                 "Tomorrow's the night, my last solution is theft, so gather up supplies, there's not much time left!",
                  "We need a big sack and a sled built for speed, and for Max a reindeer costume, indeed!",
                  "Though his antlers keep sliding right off of his head, so sew them on tight with a good sturdy thread!"),
             action("Gather the giant sack in town", SACK, BLOCK),

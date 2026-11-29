@@ -15,6 +15,13 @@ enum GrinchSite {
     KIDS("Sledding Who-kid", EntityType.MANNEQUIN),
     DRINKERS("Who Cocoa Drinker", EntityType.MANNEQUIN),
     SKATERS("Who Skater", EntityType.MANNEQUIN),
+    GIFT_SHOPKEEPER("Gift Shopkeeper", EntityType.MANNEQUIN),
+    STATIONERY_SHOPKEEPER("Stationery Shopkeeper", EntityType.MANNEQUIN),
+    OLD_LADY_1("Old Lady 1", EntityType.MANNEQUIN),
+    OLD_LADY_2("Old Lady 2", EntityType.MANNEQUIN),
+    OLD_LADY_3("Old Lady 3", EntityType.MANNEQUIN),
+    FISHERMAN("Who Fisherman", EntityType.MANNEQUIN),
+    GOATS("Mountain Goat", EntityType.GOAT),
     NEIGHBOURS("Who Neighbour", EntityType.MANNEQUIN),
     MAYOR("Mayor", EntityType.MANNEQUIN),
     CAROLERS("Who Caroler", EntityType.MANNEQUIN),
@@ -24,7 +31,7 @@ enum GrinchSite {
     // ICE points are landing tiles, JUKEBOX is the carolers' record player, and SLED is the kids' pickup spot.
     // MINIGAMES points identify the individual games and double as their HUD destinations.
     PUMPKINS, STOCKINGS, COCOA, DECORATIONS, ICE, GIFTS, TREE_LEVER, SNOW_LAYERS,
-    DOORSTEP, JUKEBOX, MAIL, SACK, SLED, TWINE, MINIGAMES;
+    LAIR_FOOD, DOORSTEP, JUKEBOX, MAIL, SACK, SLED, TWINE, MINIGAMES;
 
     private final String displayName;
     private final EntityType entityType;

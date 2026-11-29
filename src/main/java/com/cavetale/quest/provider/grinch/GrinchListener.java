@@ -10,6 +10,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameEvent;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.Jukebox;
 import org.bukkit.entity.Item;
@@ -21,6 +22,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.GenericGameEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -74,6 +76,24 @@ final class GrinchListener implements Listener {
         final QuestFilterInput input = new QuestFilterInput().player(player).entity(event.getHitEntity());
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
             if (objective.getAction() == SNOWBALL) objective.credit(run, point);
+        });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    private void onFish(final PlayerFishEvent event) {
+        final Player player = event.getPlayer();
+        if (!GrinchProvider.inWorld(player) || event.getState() != PlayerFishEvent.State.CAUGHT_FISH) return;
+        if (!(event.getCaught() instanceof Item item) || !Tag.ITEMS_FISHES.isTagged(item.getItemStack().getType())) return;
+        final QuestFilterInput input = new QuestFilterInput().player(player).entity(item).itemStack(item.getItemStack());
+        Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
+            if (objective.getAction() != FISH) return;
+            final Location here = player.getLocation();
+            for (final Vec3i point : objective.getSite().getPoints()) {
+                if (point.toCenterLocation(player.getWorld()).distanceSquared(here) <= 8 * 8) {
+                    objective.addProgress(run, 1);
+                    return;
+                }
+            }
         });
     }
 

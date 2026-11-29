@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack;
 
 @Getter
 final class GrinchObjective extends Objective {
-    enum Action { TALK, BLOCK, NPC, SNOWBALL, DROP, HORN, MINIGAME }
+    enum Action { TALK, BLOCK, NPC, SNOWBALL, DROP, FISH, HORN, MINIGAME }
 
     @FunctionalInterface
     interface ArrowTarget {
@@ -26,7 +26,11 @@ final class GrinchObjective extends Objective {
 
     GrinchObjective(final String title, final GrinchSite site, final Action action,
                     final Predicate<ItemStack> acceptsItem, final List<String> lines) {
-        super(action == Action.TALK ? 1 : Math.max(1, site.getPoints().size()));
+        super(switch (action) {
+        case TALK -> 1;
+        case FISH -> 2;
+        default -> Math.max(1, site.getPoints().size());
+        });
         this.descriptionTemplate = title;
         this.site = site;
         this.action = action;
