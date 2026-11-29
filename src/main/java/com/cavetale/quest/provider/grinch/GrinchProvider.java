@@ -47,14 +47,14 @@ public final class GrinchProvider implements Listener {
     private static final LocalDate FIRST_DAY = LocalDate.of(2026, 12, 1);
     private static final ZoneOffset SERVER_OFFSET = ZoneOffset.ofHours(-11);
     private static final List<Mytems> ARROWS = List.of(
-        Mytems.ARROW_UP, // "↑",
-        Mytems.TURN_RIGHT, // "↗",
-        Mytems.ARROW_RIGHT, // "→",
-        Mytems.ARROW_DOWN, // "↘",
-        Mytems.ARROW_DOWN, // "↓",
-        Mytems.ARROW_DOWN, // "↙",
-        Mytems.ARROW_LEFT, // "←",
-        Mytems.TURN_LEFT // "↖"
+        Mytems.ARROW_UP,
+        Mytems.TURN_RIGHT,
+        Mytems.ARROW_RIGHT,
+        Mytems.ARROW_DOWN,
+        Mytems.ARROW_DOWN,
+        Mytems.ARROW_DOWN,
+        Mytems.ARROW_LEFT,
+        Mytems.TURN_LEFT
     );
     private final QuestPlugin plugin;
     private final Map<Integer, Quest> days = new TreeMap<>();
@@ -109,7 +109,6 @@ public final class GrinchProvider implements Listener {
             if (entity instanceof Mob mob) mob.setAware(false);
             return true;
         });
-        // TODO Add the final NPC skins, reindeer appearance, and facing directions here.
         config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
         config.addEntityBehavior(new EntityRevertBehavior(2));
         config.addEntityTrigger(new EntityTrigger() {
@@ -129,7 +128,18 @@ public final class GrinchProvider implements Listener {
         if (site.getTexture() != null) {
             config.addEntityData(new EntityProfileData(site.getTexture(), null));
         }
-        final SpawnLocationConfig spawn = new SpawnLocationConfig(null, WORLD, point.x + 0.5, point.y, point.z + 0.5, site.getYaw(), site.getPitch());
+        if (site.getEntityData() != null) {
+            site.getEntityData().forEach(config::addEntityData);
+        }
+        final SpawnLocationConfig spawn = new SpawnLocationConfig(
+            (NetworkServer) null,
+            WORLD,
+            point.x + 0.5,
+            point.y + site.getAscent(),
+            point.z + 0.5,
+            site.getYaw(),
+            site.getPitch()
+        );
         final EntityInstance npc = new EntityInstance(config, spawn, Viewership.global());
         npc.setCustomData(site);
         plugin.getEntities().enableEntityInstance(npc);
