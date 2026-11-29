@@ -38,6 +38,7 @@ enum GrinchSite {
     private final String displayName;
     private final EntityType entityType;
     private final List<Vec3i> points;
+    private String defaultDialogue;
     private String texture;
     private float yaw;
     private float pitch;
@@ -55,6 +56,25 @@ enum GrinchSite {
     }
 
     static {
+        GRINCH.defaultDialogue = "I put up a sign that said KEEP OUT. Someone hung a wreath on it.";
+        MAX.defaultDialogue = "Wroof! Wroof!";
+        CINDY.defaultDialogue = "Do you think the Grinch can see our Christmas lights from his window?";
+        KIDS.defaultDialogue = "Last one down the mountain has to drag the sled back up!";
+        DRINKERS.defaultDialogue = "Hold your mug with both hands. That way the cocoa warms your mittens too.";
+        SKATERS.defaultDialogue = "See that wobbly figure eight? That one's mine.";
+        GIFT_SHOPKEEPER.defaultDialogue = "If it rattles, tuck a little tissue paper in the box. Keep them guessing!";
+        STATIONERY_SHOPKEEPER.defaultDialogue = "Try the silver ink on blue paper. It looks like frost on a window.";
+        OLD_LADY_1.defaultDialogue = "Come sit by the fire, dear. Hold this skein while I wind it?";
+        OLD_LADY_2.defaultDialogue = "One red stitch, one green stitch... oh, bother, I've knit my sleeve into it again.";
+        OLD_LADY_3.defaultDialogue = "Every snowflake on this scarf is different. You can check if you've got all afternoon.";
+        FISHERMAN.defaultDialogue = "There's room on the pier. Mind the loose board by my bucket.";
+        GOATS.defaultDialogue = "Maa-aa!";
+        NEIGHBOURS.defaultDialogue = "We take turns shovelling the path. Whichever of us wakes up first gets the easy half.";
+        MAYOR.defaultDialogue = "Does my hair look all right? They're taking the town portrait today.";
+        CAROLERS.defaultDialogue = "Give us a note to start on. Last time we began so high only Max could hear the last verse.";
+        POSTMASTER.defaultDialogue = "Another letter addressed to 'the house with the wreath'. That narrows it down to all of Whoville.";
+        REINDEER.defaultDialogue = "*snorts and paws at the snow*";
+
         GRINCH.texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzJhYzdjMjhiZDBkMDQyMjM4MzlhN2Q3YzM4MzQ0Y2Y1YTU0NGZhMTY0M2M1YTUxZjllODQ2MDQ2NThjNjcifX19";
         GRINCH.yaw = 116f;
         GRINCH.entityData = List.of(new EntityDataScale(1.25));

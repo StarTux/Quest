@@ -118,11 +118,19 @@ public final class GrinchProvider implements Listener {
                     .itemStack(player.getInventory().getItemInMainHand());
                 Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
                     if (objective.getSite() != site) return;
-                    if (objective.getAction() == GrinchObjective.Action.TALK) talk(objective, run, npc, point);
+                    if (objective.getAction() == GrinchObjective.Action.TALK) {
+                        final long visit = run.getObjectiveVisit();
+                        speak(player, npc, objective.getLines(), site.getDefaultDialogue(), () -> {
+                            if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, point);
+                        });
+                    }
                     if (objective.getAction() == GrinchObjective.Action.NPC && objective.getAcceptsItem().test(input.itemStack())) {
                         objective.credit(run, point);
                     }
                 });
+                if (site.getDefaultDialogue() != null) {
+                    speak(player, npc, List.of(), site.getDefaultDialogue(), null);
+                }
             }
         });
         if (site.getTexture() != null) {
@@ -145,20 +153,17 @@ public final class GrinchProvider implements Listener {
         plugin.getEntities().enableEntityInstance(npc);
     }
 
-    private void talk(final GrinchObjective objective, final PlayerQuest run, final EntityInstance npc, final Vec3i point) {
-        final Player player = run.getPlayer();
+    private void speak(final Player player, final EntityInstance npc, final List<String> questLines,
+                       final String defaultDialogue, final Runnable onFinish) {
         if (plugin.getScripts().getScriptOfPlayer(player) != null) return;
         final ScriptConfig script = new ScriptConfig();
-        final List<String> lines = objective.getLines();
+        final List<String> lines = questLines.isEmpty() && defaultDialogue != null ? List.of(defaultDialogue) : questLines;
         for (int i = 0; i < lines.size(); i++) {
             final SpeechBubbleConfig bubble = SpeechBubbleConfig.ofMiniMessage(lines.get(i));
             if (i + 1 == lines.size()) bubble.setFinalUserPrompt();
             script.addEntry(new ScriptConfig.SpeakEntry(true, bubble, npc.getSpeaker()));
         }
-        final long visit = run.getObjectiveVisit();
-        script.addEntry(new ScriptConfig.RunnableEntry(() -> {
-            if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, point);
-        }));
+        if (onFinish != null) script.addEntry(new ScriptConfig.RunnableEntry(onFinish));
         plugin.getScripts().enableScript(new Script(script, Viewership.single(player)));
     }
 
