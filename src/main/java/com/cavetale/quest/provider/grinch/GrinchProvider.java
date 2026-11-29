@@ -1,5 +1,6 @@
 package com.cavetale.quest.provider.grinch;
 
+import com.cavetale.core.connect.NetworkServer;
 import com.cavetale.core.event.hud.PlayerHudEvent;
 import com.cavetale.core.event.hud.PlayerHudPriority;
 import com.cavetale.core.struct.Vec3i;
@@ -86,7 +87,7 @@ public final class GrinchProvider implements Listener {
     private void serve() {
         final World world = Bukkit.getWorld(WORLD);
         if (world == null || days.isEmpty()) return;
-        final int unlocked = unlockedDay(LocalDate.now(SERVER_OFFSET));
+        final int unlocked = NetworkServer.BETA.isThisServer() ? 25 : unlockedDay(LocalDate.now(SERVER_OFFSET));
         for (final Player player : world.getPlayers()) {
             Session.applyIfEnabled(player, session -> {
                 if (days.values().stream().anyMatch(session::hasActiveQuest)) return;
