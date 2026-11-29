@@ -53,6 +53,7 @@ public final class EntityInstance {
      */
     public void enable() {
         config.prepareForUsage();
+        disabled = false;
         enabled = true;
         spawn();
     }

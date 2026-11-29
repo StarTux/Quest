@@ -69,7 +69,17 @@ public final class GrinchProvider implements Listener {
         });
         for (final GrinchSite site : GrinchSite.values()) {
             if (site.getEntityType() == null) continue;
-            for (final Vec3i point : site.getPoints()) spawnNpc(site, point);
+            if (site == GrinchSite.KIDS) {
+                for (final GrinchSled.Course course : site.getCourses()) {
+                    final EntityInstance kid = createNpc(site, course.start(), course.downhillYaw());
+                    final GrinchSled sled = new GrinchSled(course, kid);
+                    plugin.getEntities().enableEntityInstance(sled.createBoat());
+                }
+            } else {
+                for (final Vec3i point : site.getPoints()) {
+                    plugin.getEntities().enableEntityInstance(createNpc(site, point, site.getYaw()));
+                }
+            }
         }
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getPluginManager().registerEvents(new GrinchListener(plugin), plugin);
@@ -101,7 +111,7 @@ public final class GrinchProvider implements Listener {
         }
     }
 
-    private void spawnNpc(final GrinchSite site, final Vec3i point) {
+    private EntityInstance createNpc(final GrinchSite site, final Vec3i point, final float yaw) {
         final EntityConfig config = new EntityConfig(site.getEntityType());
         config.setDisplayName(text(site.getDisplayName()));
         config.protectFromDamage();
@@ -109,8 +119,10 @@ public final class GrinchProvider implements Listener {
             if (entity instanceof Mob mob) mob.setAware(false);
             return true;
         });
-        config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
-        config.addEntityBehavior(new EntityRevertBehavior(2));
+        if (site != GrinchSite.KIDS) {
+            config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
+            config.addEntityBehavior(new EntityRevertBehavior(2));
+        }
         config.addEntityTrigger(new EntityTrigger() {
             @Override
             public void onPlayerClick(final EntityInstance npc, final Player player) {
@@ -145,12 +157,13 @@ public final class GrinchProvider implements Listener {
             point.x + 0.5,
             point.y + site.getAscent(),
             point.z + 0.5,
-            site.getYaw(),
+            yaw,
             site.getPitch()
         );
         final EntityInstance npc = new EntityInstance(config, spawn, Viewership.global());
         npc.setCustomData(site);
-        plugin.getEntities().enableEntityInstance(npc);
+        site.getNpcs().put(point, npc);
+        return npc;
     }
 
     private void speak(final Player player, final EntityInstance npc, final List<String> questLines,

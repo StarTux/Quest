@@ -1,6 +1,7 @@
 package com.cavetale.quest.provider.grinch;
 
 import com.cavetale.core.struct.Vec3i;
+import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.objective.Objective;
 import com.cavetale.quest.session.PlayerQuest;
 import java.util.List;
@@ -44,7 +45,11 @@ final class GrinchObjective extends Objective {
         Location closest = null;
         for (final Vec3i point : site.getPoints()) {
             if (visited(run, point)) continue;
-            final Location location = point.toCenterLocation(player.getWorld());
+            final EntityInstance npc = site.getNpcs().get(point);
+            final Location location = npc != null && npc.isSpawned()
+                ? npc.getSpawnedEntity().getLocation()
+                : point.toCenterLocation(player.getWorld());
+            if (location.getWorld() != player.getWorld()) continue;
             if (closest == null || player.distanceSquared(location) < player.distanceSquared(closest)) closest = location;
         }
         return closest;

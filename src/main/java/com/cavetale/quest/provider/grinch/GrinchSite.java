@@ -1,9 +1,13 @@
 package com.cavetale.quest.provider.grinch;
 
+import com.cavetale.core.struct.Cuboid;
 import com.cavetale.core.struct.Vec3i;
+import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.entity.data.EntityData;
 import com.cavetale.quest.entity.data.EntityDataScale;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import lombok.Getter;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Wolf;
@@ -14,7 +18,28 @@ enum GrinchSite {
     GRINCH("Grinch", EntityType.MANNEQUIN, Vec3i.of(152, 161, 396)),
     MAX("Max", EntityType.WOLF, Vec3i.of(151, 161, 398)),
     CINDY("Cindy Lou Who", EntityType.MANNEQUIN, Vec3i.of(332, 64, 347)),
-    KIDS("Sledding Who-kid", EntityType.MANNEQUIN),
+    KIDS("Sledding Who-kid", EntityType.MANNEQUIN,
+         List.of(
+             new GrinchSled.Course(
+                 Vec3i.of(199, 139, 445),
+                 -75f,
+                 new Cuboid(182, 96, 391, 258, 156, 481),
+                 EntityType.POPLAR_BOAT
+             ),
+             new GrinchSled.Course(
+                 Vec3i.of(196, 141, 436),
+                 -120f,
+                 new Cuboid(182, 96, 391, 258, 156, 481),
+                 EntityType.CHERRY_BOAT
+             ),
+             new GrinchSled.Course(
+                 Vec3i.of(197, 140, 440),
+                 -88,
+                 new Cuboid(182, 96, 391, 258, 156, 481),
+                 EntityType.ACACIA_BOAT
+             )
+         )
+    ),
     DRINKERS("Who Cocoa Drinker", EntityType.MANNEQUIN),
     SKATERS("Who Skater", EntityType.MANNEQUIN),
     GIFT_SHOPKEEPER("Gift Shopkeeper", EntityType.MANNEQUIN),
@@ -38,6 +63,8 @@ enum GrinchSite {
     private final String displayName;
     private final EntityType entityType;
     private final List<Vec3i> points;
+    private List<GrinchSled.Course> courses = List.of();
+    private final Map<Vec3i, EntityInstance> npcs = new HashMap<>();
     private String defaultDialogue;
     private String texture;
     private float yaw;
@@ -53,6 +80,12 @@ enum GrinchSite {
         this.displayName = displayName;
         this.entityType = entityType;
         this.points = List.of(points);
+    }
+
+    GrinchSite(final String name, final EntityType type, final List<GrinchSled.Course> courses) {
+        this(name, type, courses.stream().map(GrinchSled.Course::start).toArray(Vec3i[]::new));
+        if (points.stream().distinct().count() != points.size()) throw new IllegalArgumentException("Duplicate sled start");
+        this.courses = List.copyOf(courses);
     }
 
     static {
@@ -82,15 +115,18 @@ enum GrinchSite {
         MAX.ascent = 0.5;
         MAX.entityData = List.of(
             (EntityData) entity -> {
-                if (!(entity instanceof Wolf wolf)) return true;
+                if (!(entity instanceof Wolf wolf)) return false;
                 wolf.setSitting(true);
                 wolf.setSilent(true);
                 wolf.setVariant(Wolf.Variant.WOODS);
-                return false;
+                return true;
             }
         );
         CINDY.yaw = 180f;
-        CINDY.texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTliNDA1ODJjNjBiYTU4ZDcwZTI0ZDUxMTQyZjRlZjgxZmI0YmUxYmUwZTk0MmUwNjlkYTRlMmY0ZGE3MDMxNyJ9fX0=";
+        CINDY.texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGU1MGVjMTdhYjg0MTZmODEyMjEyMDk1ZjY4M2JiMzkwZDY5MmIyNTE2OGQ1OTIwYWVkM2Y5MWFkYjgwNGM3YiJ9fX0=";
         CINDY.entityData = List.of(new EntityDataScale(0.85));
+
+        KIDS.texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjA2ZTJhMjcwMmZiMzM1OWY4YTZiYjA3YmE3Yzk5MzFiOTU2Y2ZjODc1MWUyYzc1ODFhZjhkMmE1MmNiZTY3OSJ9fX0=";
+        KIDS.entityData = List.of(new EntityDataScale(0.8));
     }
 }
