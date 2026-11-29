@@ -1,7 +1,6 @@
 package com.cavetale.quest.provider.grinch;
 
 import com.cavetale.core.struct.Cuboid;
-import com.cavetale.core.struct.Vec3i;
 import com.cavetale.quest.config.EntityConfig;
 import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.entity.EntityTrigger;
@@ -15,11 +14,7 @@ import org.bukkit.util.Vector;
 /** The boat owns the passenger. Only the boat is ticked by the entity manager. */
 @RequiredArgsConstructor
 final class GrinchSled implements EntityBehavior, EntityTrigger {
-    record Course(Vec3i start, float downhillYaw, Cuboid bounds, EntityType boatEntityType) {
-        Course {
-            if (!bounds.contains(start)) throw new IllegalArgumentException("Sled start outside course: " + start);
-        }
-    }
+    record Course(Cuboid bounds, EntityType boatEntityType) { }
 
     private static final double SPEED = 0.3; // Horizontal blocks per tick; gravity controls the descent.
     private static final int STALL_TICKS = 20;
@@ -59,7 +54,7 @@ final class GrinchSled implements EntityBehavior, EntityTrigger {
     }
 
     private double forwardPosition(final Location location) {
-        final double heading = Math.toRadians(course.downhillYaw());
+        final double heading = Math.toRadians(kid.getSpawnLocationConfig().getYaw());
         return location.getX() * -Math.sin(heading) + location.getZ() * Math.cos(heading);
     }
 
@@ -78,7 +73,7 @@ final class GrinchSled implements EntityBehavior, EntityTrigger {
         for (final Entity passenger : boat.getPassengers()) {
             if (!passenger.equals(rider)) boat.removePassenger(passenger);
         }
-        final double heading = Math.toRadians(course.downhillYaw());
+        final double heading = Math.toRadians(kid.getSpawnLocationConfig().getYaw());
         final double dx = -Math.sin(heading);
         final double dz = Math.cos(heading);
         // Measure actual travel along the course. A boat pushing a wall still receives velocity every tick.
@@ -102,7 +97,7 @@ final class GrinchSled implements EntityBehavior, EntityTrigger {
             instance.despawn();
             return true;
         }
-        boat.setRotation(course.downhillYaw(), 0f);
+        boat.setRotation(kid.getSpawnLocationConfig().getYaw(), 0f);
         boat.setVelocity(velocity);
         return true;
     }

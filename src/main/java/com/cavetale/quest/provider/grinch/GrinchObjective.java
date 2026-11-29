@@ -9,7 +9,7 @@ import lombok.Getter;
 import org.bukkit.Location;
 
 @Getter
-final class GrinchObjective extends Objective {
+class GrinchObjective extends Objective {
     enum Action { TALK, BLOCK, NPC, SNOWBALL, PICKUP, FISH, MINIGAME }
 
     @FunctionalInterface
@@ -27,7 +27,7 @@ final class GrinchObjective extends Objective {
         super(switch (action) {
         case TALK, PICKUP -> 1;
         case FISH -> 2;
-        default -> Math.max(1, Arrays.stream(targets).mapToInt(target -> target.getPoints().size()).sum());
+        default -> Math.max(1, Arrays.stream(targets).mapToInt(GrinchTarget::targetCount).sum());
         });
         this.descriptionTemplate = title;
         if (targets.length == 0) throw new IllegalArgumentException("Objective needs a target");
@@ -41,9 +41,9 @@ final class GrinchObjective extends Objective {
         final Location player = run.getPlayer().getLocation();
         Location closest = null;
         for (final GrinchTarget target : targets) {
-            for (final Vec3i point : target.getPoints()) {
-                if (visited(run, target, point)) continue;
-                final Location location = target.location(player.getWorld(), point);
+            for (int i = 0; i < target.targetCount(); i++) {
+                if (visited(run, target.progressKey(i))) continue;
+                final Location location = target.location(player.getWorld(), i);
                 if (location.getWorld() != player.getWorld()) continue;
                 if (closest == null || player.distanceSquared(location) < player.distanceSquared(closest)) closest = location;
             }
@@ -51,24 +51,32 @@ final class GrinchObjective extends Objective {
         return closest;
     }
 
-    private static String key(final Vec3i point) {
-        return point.x + "," + point.y + "," + point.z;
-    }
-
     boolean isConfigured() {
-        return targets.stream().noneMatch(target -> target.getPoints().isEmpty());
+        return targets.stream().allMatch(target -> target.targetCount() > 0);
     }
 
-    boolean visited(final PlayerQuest run, final GrinchTarget target, final Vec3i point) {
-        if (run.getCurrentObjectiveProgress().getInteger(key(point)) != 0) return true;
-        return target instanceof GrinchCharacter character
-            && run.getCurrentObjectiveProgress().getInteger(character.name()) != 0;
+    private boolean visited(final PlayerQuest run, final String progressKey) {
+        return run.getCurrentObjectiveProgress().getInteger(progressKey) != 0;
     }
 
-    void credit(final PlayerQuest run, final GrinchTarget target, final Vec3i point) {
+    boolean visited(final PlayerQuest run, final GrinchSite site, final Vec3i point) {
+        final int index = site.getPoints().indexOf(point);
+        return index >= 0 && visited(run, site.progressKey(index));
+    }
+
+    void credit(final PlayerQuest run, final GrinchCharacter character) {
+        credit(run, character, 0);
+    }
+
+    void credit(final PlayerQuest run, final GrinchSite site, final Vec3i point) {
+        credit(run, site, site.getPoints().indexOf(point));
+    }
+
+    private void credit(final PlayerQuest run, final GrinchTarget target, final int index) {
         if (!run.isActive() || run.getCurrentObjective() != this || !GrinchProvider.inWorld(run.getPlayer())) return;
-        if (!targets.contains(target) || !target.getPoints().contains(point) || visited(run, target, point)) return;
-        final String progressKey = target instanceof GrinchCharacter character ? character.name() : key(point);
+        if (!targets.contains(target) || index < 0 || index >= target.targetCount()) return;
+        final String progressKey = target.progressKey(index);
+        if (visited(run, progressKey)) return;
         run.getCurrentObjectiveProgress().setInteger(progressKey, 1);
         addProgress(run, 1);
     }

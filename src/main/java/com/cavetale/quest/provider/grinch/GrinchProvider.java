@@ -69,7 +69,7 @@ public final class GrinchProvider implements Listener {
             if (plugin.getQuests().enableQuest(quest)) days.put(day, quest);
         });
         for (final GrinchCharacter character : GrinchCharacter.values()) {
-            if (character.getSpawnPoint() == null) continue;
+            if (character.targetCount() == 0) continue;
             final EntityInstance npc = createNpc(character);
             final GrinchSled.Course course = character.getCourse();
             plugin.getEntities().enableEntityInstance(course == null ? npc : new GrinchSled(course, npc).createBoat());
@@ -105,7 +105,6 @@ public final class GrinchProvider implements Listener {
     }
 
     private EntityInstance createNpc(final GrinchCharacter character) {
-        final Vec3i point = character.getSpawnPoint();
         final EntityConfig config = new EntityConfig(character.getEntityType());
         config.setDisplayName(text(character.getDisplayName()));
         config.protectFromDamage();
@@ -127,12 +126,12 @@ public final class GrinchProvider implements Listener {
                     if (objective.getAction() == GrinchObjective.Action.TALK) {
                         final long visit = run.getObjectiveVisit();
                         speak(player, npc, objective.getLines(), character.getDefaultDialogue(), () -> {
-                            if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, character, point);
+                            if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, character);
                         });
                     }
                     if (objective.getAction() == GrinchObjective.Action.NPC) {
                         if (character == GrinchCharacter.REINDEER) player.playSound(player, Sound.ITEM_GOAT_HORN_SOUND_0, 1f, 1f);
-                        objective.credit(run, character, point);
+                        objective.credit(run, character);
                     }
                 });
                 if (character.getDefaultDialogue() != null) {
@@ -143,15 +142,13 @@ public final class GrinchProvider implements Listener {
         if (character.getTexture() != null) {
             config.addEntityData(new EntityProfileData(character.getTexture(), null));
         }
-        if (character.getEntityData() != null) {
-            character.getEntityData().forEach(config::addEntityData);
-        }
+        character.getEntityData().forEach(config::addEntityData);
         final SpawnLocationConfig spawn = new SpawnLocationConfig(
             (NetworkServer) null,
             WORLD,
-            point.x + 0.5,
-            point.y + character.getAscent(),
-            point.z + 0.5,
+            character.getX(),
+            character.getY(),
+            character.getZ(),
             character.getYaw(),
             0f
         );

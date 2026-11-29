@@ -44,7 +44,7 @@ final class GrinchListener implements Listener {
                 fishAtPier(player, objective, run, block.getLocation());
                 return;
             }
-            if (objective.getAction() != BLOCK && objective.getAction() != PICKUP) return;
+            if (objective.getAction() != BLOCK) return;
             for (final GrinchTarget target : objective.getTargets()) {
                 if (!(target instanceof GrinchSite site) || !site.getPoints().contains(point) || objective.visited(run, site, point)) continue;
                 switch (site) {
@@ -76,7 +76,7 @@ final class GrinchListener implements Listener {
         if (character == null) return;
         final QuestFilterInput input = new QuestFilterInput().player(player).entity(event.getHitEntity());
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() == SNOWBALL) objective.credit(run, character, character.getSpawnPoint());
+            if (objective.getAction() == SNOWBALL) objective.credit(run, character);
         });
     }
 
@@ -94,8 +94,10 @@ final class GrinchListener implements Listener {
 
     private void fishAtPier(final Player player, final GrinchObjective objective, final PlayerQuest run, final Location target) {
         for (final GrinchTarget pierTarget : objective.getTargets()) {
-            for (final Vec3i point : pierTarget.getPoints()) {
-                final Location pier = point.toCenterLocation(player.getWorld());
+            for (int i = 0; i < pierTarget.targetCount(); i++) {
+                final Location pier = pierTarget instanceof GrinchCharacter character
+                    ? character.spawnLocation(player.getWorld())
+                    : pierTarget.location(player.getWorld(), i);
                 if (player.getLocation().distanceSquared(pier) <= 64 && target.distanceSquared(pier) <= 64) {
                     player.playSound(target, Sound.ENTITY_FISHING_BOBBER_SPLASH, 1f, 1f);
                     objective.addProgress(run, 1);
