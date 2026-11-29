@@ -4,7 +4,6 @@ import com.cavetale.mytems.Mytems;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import static com.cavetale.quest.provider.grinch.GrinchObjective.Action.*;
 import static com.cavetale.quest.provider.grinch.GrinchSite.*;
@@ -40,15 +39,15 @@ final class GrinchCalendar {
                  "So swap every sweet for a lump of coal, a banana peel, and a mushroom, that'll teach them how to feel!",
                  "They'll scratch their heads wondering what it could mean, the silliest stockings that Whoville has seen!"),
             block("Put coal in the stockings", STOCKINGS, Material.COAL),
-            customItem("Add a banana to the stockings", STOCKINGS, "cavendish_banana"),
-            customItem("Add a morel mushroom to the stockings", STOCKINGS, "morel_mushroom")
+            customItem("Add a banana to the stockings", STOCKINGS, Mytems.CAVENDISH_BANANA),
+            customItem("Add a morel mushroom to the stockings", STOCKINGS, Mytems.MOREL_MUSHROOM)
         ));
         days.put(5, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Their cocoa is sweet and it's warm and it's thick, one sip of the stuff makes me feel rather sick!",
                  "Swap all of their beans for some Ashen Nether Wart, one sip and their smiles will be torn apart!",
                  "Then Max and I'll watch with a grin from the hill, as they gag on the drink that they thought was a thrill!"),
-            customItem("Swap the cocoa beans for Ashen Nether Wart", COCOA, "ashen_nether_wart"),
+            customItem("Swap the cocoa beans for Ashen Nether Wart", COCOA, Mytems.ASHEN_NETHER_WART),
             talk("Talk to the Whos", DRINKERS,
                  "Mmm, this cocoa is the tastiest we've ever had!",
                  "It's so rich and warm, I'm going back for a second cup!")
@@ -184,7 +183,7 @@ final class GrinchCalendar {
                  "The post office sorts all the Whos' holiday mail, so let's fill it with dread and make their cheer fail!",
                  "Stuff in jury duty summons, divorce papers too, and custody battles, what a how-do-you-do!",
                  "With courtrooms to visit and papers to sign, they'll have no time for Christmas, and that suits me fine!"),
-            customItem("Slip the notices into the mail", MAIL, "love_letter")
+            customItem("Slip the notices into the mail", MAIL, Mytems.LOVE_LETTER)
         ));
         days.put(21, List.of(
             talk("Talk to Cindy Lou Who", CINDY,
@@ -244,11 +243,7 @@ final class GrinchCalendar {
         return new GrinchObjective(title, site, BLOCK, item -> item != null && item.getType() == material, List.of());
     }
 
-    private static GrinchObjective customItem(final String title, final GrinchSite site, final String id) {
-        return new GrinchObjective(title, site, BLOCK, item -> {
-            if (!Bukkit.getPluginManager().isPluginEnabled("Mytems")) return false;
-            final Mytems mytem = Mytems.forItem(item);
-            return mytem != null && id.equals(mytem.getId());
-        }, List.of());
+    private static GrinchObjective customItem(final String title, final GrinchSite site, final Mytems mytems) {
+        return new GrinchObjective(title, site, BLOCK, item -> mytems.isItem(item), List.of());
     }
 }

@@ -158,7 +158,7 @@ public final class GrinchProvider implements Listener {
             point.y + site.getAscent(),
             point.z + 0.5,
             yaw,
-            site.getPitch()
+            0f
         );
         final EntityInstance npc = new EntityInstance(config, spawn, Viewership.global());
         npc.setCustomData(site);

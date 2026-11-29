@@ -17,7 +17,7 @@ import org.bukkit.entity.Wolf;
 enum GrinchSite {
     GRINCH("Grinch", EntityType.MANNEQUIN, Vec3i.of(152, 161, 396)),
     MAX("Max", EntityType.WOLF, Vec3i.of(151, 161, 398)),
-    CINDY("Cindy Lou Who", EntityType.MANNEQUIN, Vec3i.of(332, 64, 347)),
+    CINDY("Cindy Lou Who", EntityType.MANNEQUIN, Vec3i.of(332, 64, 338)),
     KIDS("Sledding Who-kid", EntityType.MANNEQUIN,
          List.of(
              new GrinchSled.Course(
@@ -40,7 +40,7 @@ enum GrinchSite {
              )
          )
     ),
-    DRINKERS("Who Cocoa Drinker", EntityType.MANNEQUIN),
+    DRINKERS("Who Cocoa Drinker", EntityType.MANNEQUIN, Vec3i.of(211, 99, 267)),
     SKATERS("Who Skater", EntityType.MANNEQUIN),
     GIFT_SHOPKEEPER("Gift Shopkeeper", EntityType.MANNEQUIN),
     STATIONERY_SHOPKEEPER("Stationery Shopkeeper", EntityType.MANNEQUIN),
@@ -68,7 +68,6 @@ enum GrinchSite {
     private String defaultDialogue;
     private String texture;
     private float yaw;
-    private float pitch;
     private double ascent;
     private List<EntityData> entityData;
 
@@ -128,5 +127,8 @@ enum GrinchSite {
 
         KIDS.texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjA2ZTJhMjcwMmZiMzM1OWY4YTZiYjA3YmE3Yzk5MzFiOTU2Y2ZjODc1MWUyYzc1ODFhZjhkMmE1MmNiZTY3OSJ9fX0=";
         KIDS.entityData = List.of(new EntityDataScale(0.8));
+
+        DRINKERS.texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2MxZDZkMjU5NmZmZjEyMDYxOTAwNzVjMTJmMTQ1NDhlMTVmMjVkNjU1YmYwMjRkZTE3N2RiZmM1NDhiNzkzOCJ9fX0=";
+        DRINKERS.yaw = -118f;
     }
 }
