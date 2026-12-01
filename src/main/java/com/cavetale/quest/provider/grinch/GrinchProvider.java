@@ -15,6 +15,7 @@ import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.entity.EntityTrigger;
 import com.cavetale.quest.entity.behavior.EntityLookAtPlayerBehavior;
 import com.cavetale.quest.entity.behavior.EntityRevertBehavior;
+import com.cavetale.quest.entity.data.EntityDataScale;
 import com.cavetale.quest.entity.data.EntityProfileData;
 import com.cavetale.quest.filter.QuestFilterInput;
 import com.cavetale.quest.objective.Objective;
@@ -32,11 +33,13 @@ import java.util.TreeMap;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -78,6 +81,7 @@ public final class GrinchProvider implements Listener {
             final GrinchSled.Course course = character.getCourse();
             plugin.getEntities().enableEntityInstance(course == null ? npc : new GrinchSled(course, npc).createBoat(character));
         }
+        enableVisitor();
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getPluginManager().registerEvents(new GrinchListener(plugin), plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::serve, 1L, 20L);
@@ -106,6 +110,36 @@ public final class GrinchProvider implements Listener {
                 }
             });
         }
+    }
+
+    private void enableVisitor() {
+        // TODO Fill in the visitor's details. An empty world name disables this NPC.
+        final SpawnLocationConfig spawn = new SpawnLocationConfig(
+            NetworkServer.HUB,
+            "spawn",
+            256.78, 62.00, 272.14,
+            0f, 0f
+        );
+        final String texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzRmNGIzYjQ4NzkwNWEwZjA5NjYzMmQxODM1MmNmNGNkNjc3MGI4ZWExMmMwMWZiYTdiMGE2NzQ2MjI0YTE2NCJ9fX0=";
+        final double scale = 1.25;
+        final List<String> dialogue = List.of(
+            "Ho ho ho. Merry Christmas!",
+            "Enter this portal to enter Whoville and find one new adventure every day until Christmas!"
+        );
+        final EntityConfig config = new EntityConfig(EntityType.MANNEQUIN);
+        config.setDisplayName(text("Santa", NamedTextColor.RED));
+        config.protectFromDamage();
+        if (!texture.isBlank()) config.addEntityData(new EntityProfileData(texture, null));
+        config.addEntityData(new EntityDataScale(scale));
+        config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
+        config.addEntityBehavior(new EntityRevertBehavior(2));
+        config.addEntityTrigger(new EntityTrigger() {
+            @Override
+            public void onPlayerClick(final EntityInstance npc, final Player player) {
+                if (!dialogue.isEmpty()) speak(player, npc, dialogue, null, null);
+            }
+        });
+        plugin.getEntities().enableEntityInstance(new EntityInstance(config, spawn, Viewership.global()));
     }
 
     private EntityInstance createNpc(final GrinchCharacter character) {
