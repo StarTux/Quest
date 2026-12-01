@@ -66,7 +66,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         196.5, 141, 436.5, -120f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjA2ZTJhMjcwMmZiMzM1OWY4YTZiYjA3YmE3Yzk5MzFiOTU2Y2ZjODc1MWUyYzc1ODFhZjhkMmE1MmNiZTY3OSJ9fX0=",
-        "Last one down the mountain has to drag the sled back up!",
+        "Did you see how far I went that time? Mark it with your boot!",
         new EntityDataScale(0.8)
     ),
 
@@ -75,7 +75,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         197.5, 140, 440.5, -88f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzI5NDAxMTdjN2EzNWNhZWMyNGVlZjAwZGE3NjFiNWMxMTQ4MWQxNzZkZjU3MTgwMjAzZmI0NGI0ZDMyMWFiMSJ9fX0=",
-        "Last one down the mountain has to drag the sled back up!",
+        "If you find a red mitten at the bottom, it's mine. I waved on the way down.",
         new EntityDataScale(0.8)
     ),
 
@@ -93,7 +93,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         208.52, 99.00, 264.07, -85.81f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzUwZDliYWVhN2VlYjJmYTY2OGQ1NmJmNWQ4ODY0MTQ1ODg5YjgxODJiOGI5OGIyZjA2NGUxNDk1ZDg1YmFhNiJ9fX0=",
-        "Hold your mug with both hands. That way the cocoa warms your mittens too.",
+        "There was a marshmallow in here a second ago. I think it's hiding under my nose.",
         new EntityDataEquipment().offHand(Mytems.CHOCOLATE_MILK.createItemStack())
     ),
 
@@ -102,7 +102,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         211.46, 99.00, 260.98, -7.77f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2I0M2I0ODc0ZDg2M2FmYzcwNjY5NjJmOGNkNjY4MjQxYTVkN2MwMTJmMzRmMjAwYjFjNWUzODMyMzlmZmRjNSJ9fX0=",
-        "Hold your mug with both hands. That way the cocoa warms your mittens too.",
+        "My gran stirs hers with a candy cane. You get a little more peppermint with every sip.",
         new EntityDataEquipment().hand(Mytems.CHOCOLATE_MILK.createItemStack())
     ),
 
@@ -120,7 +120,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         365.11, 66.00, 316.90, -26.44f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGIyMDk3NTJlMTQ3YWY0MThhYTFhYjg1YTA2MWE5YjgzNDg3YzAwNGNhOTVlYjY0MWI0YTFlODkwM2Q5ODc0ZSJ9fX0=",
-        "See that wobbly figure eight? That one's mine.",
+        "I can skate backwards now! Would you tell me when I'm getting close to the bank?",
         new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
     ),
 
@@ -129,7 +129,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         380.55, 66.00, 302.03, 13.98f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTRmOGRmN2IxOWFmMWFiMTYxYzZiNWE4ZjY5ZGFjZjdhMzdiOThmNGUwZmQ4NTYzNzc4YmY0NDgwZWNmNjJiZCJ9fX0=",
-        "See that wobbly figure eight? That one's mine.",
+        "Hear that little hiss when I turn? That's my favorite sound all winter.",
         new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
     ),
 
@@ -194,7 +194,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.GOAT,
         102.83, 227.50, 394.98, -93.80f,
         null,
-        "Maa-aa!"
+        "*gives your coat button an experimental nibble*"
     ),
 
     MOUNTAIN_GOAT_3(
@@ -202,7 +202,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.GOAT,
         81.87, 254.50, 428.28, -130.91f,
         null,
-        "Maa-aa!"
+        "*clacks its hooves on the rock and waits for the echo*"
     ),
 
     NEIGHBOUR(
@@ -235,7 +235,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         348.42, 66.00, 280.45, 0f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
-        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        "You're just in time for the chorus. When I lift my mitten, sing with us!",
         new EntityDataScale(0.75)
     ),
 
@@ -244,7 +244,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         341.49, 64.00, 284.44, 132.74f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
-        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        "I've got the bass part. Put your hand on the railing and feel it hum.",
         new EntityDataScale(0.75)
     ),
 
@@ -253,7 +253,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         338.50, 67.00, 294.50, -178.45f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
-        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        "Would you turn the page for me? My mittens keep taking three verses at once.",
         new EntityDataScale(0.75)
     ),
 
@@ -262,7 +262,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         341.50, 66.00, 293.50, -179.72f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
-        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        "We let the little Whos write the last verse. Now we have to rhyme something with pudding.",
         new EntityDataScale(0.75)
     ),
 
@@ -289,7 +289,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.HORSE,
         440.66, 70.13, 153.60, 67.59f,
         null,
-        "*snorts and paws at the snow*",
+        "*nudges your pocket, then sniffs your fingers for a carrot*",
         new EntityDataHorse().color(Horse.Color.BROWN).style(Horse.Style.NONE),
         new EntityDataScale(0.75)
     ),
@@ -299,7 +299,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.HORSE,
         297.53, 69.37, 458.57, 158.60f,
         null,
-        "*snorts and paws at the snow*",
+        "*swivels one ear toward the sleigh bells in the distance*",
         new EntityDataHorse().color(Horse.Color.BROWN).style(Horse.Style.NONE),
         new EntityDataScale(0.75)
     ),
