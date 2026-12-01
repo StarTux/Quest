@@ -10,6 +10,7 @@ import com.cavetale.quest.entity.data.EntityDataScale;
 import com.cavetale.quest.session.PlayerQuest;
 import com.cavetale.quest.viewer.Viewership;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import org.bukkit.Location;
@@ -66,10 +67,15 @@ final class GrinchPickupObjective extends GrinchObjective {
         if (!GrinchProvider.inWorld(player)) return;
         final BoundingBox reach = player.getBoundingBox().expand(0.25);
         final Displays displays = run.getCustomData(Displays.class, Displays::new);
-        for (final Map.Entry<Vec3i, EntityInstance> entry : displays.byPoint.entrySet()) {
+        final Iterator<Map.Entry<Vec3i, EntityInstance>> iterator = displays.byPoint.entrySet().iterator();
+        while (iterator.hasNext()) {
+            final Map.Entry<Vec3i, EntityInstance> entry = iterator.next();
             if (!entry.getValue().isSpawned()) continue;
             final Vec3i point = entry.getKey();
             if (!reach.contains(point.x + 0.5, point.y + 0.5, point.z + 0.5)) continue;
+            final EntityInstance display = entry.getValue();
+            iterator.remove();
+            questPlugin().getEntities().disableEntityInstance(display);
             final Location location = point.toCenterLocation(player.getWorld());
             player.spawnParticle(Particle.ITEM, location, 12, 0.15, 0.15, 0.15, 0.04, item);
             player.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1f, 1f);

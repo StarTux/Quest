@@ -26,12 +26,14 @@ final class GrinchSled implements EntityBehavior, EntityTrigger {
     private int ticksWithoutProgress;
     private boolean triedHop;
 
-    EntityInstance createBoat() {
+    EntityInstance createBoat(final GrinchCharacter character) {
         final EntityConfig config = new EntityConfig(course.boatEntityType());
         config.protectFromDamage();
         config.addEntityBehavior(this);
         config.addEntityTrigger(this);
-        return new EntityInstance(config, kid.getSpawnLocationConfig(), kid.getViewership());
+        final EntityInstance boat = new EntityInstance(config, kid.getSpawnLocationConfig(), kid.getViewership());
+        boat.setCustomData(character);
+        return boat;
     }
 
     @Override

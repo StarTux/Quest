@@ -25,7 +25,7 @@ class GrinchObjective extends Objective {
     GrinchObjective(final String title, final Action action, final List<String> lines,
                     final GrinchTarget... targets) {
         super(switch (action) {
-        case TALK, PICKUP -> 1;
+        case TALK -> 1;
         case FISH -> 2;
         default -> Math.max(1, Arrays.stream(targets).mapToInt(GrinchTarget::targetCount).sum());
         });

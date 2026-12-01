@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
@@ -29,7 +30,7 @@ import static com.cavetale.quest.provider.grinch.GrinchObjective.Action.*;
 final class GrinchListener implements Listener {
     private final QuestPlugin plugin;
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
     private void onClick(final PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         final Player player = event.getPlayer();
@@ -64,7 +65,7 @@ final class GrinchListener implements Listener {
         });
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
     private void onHit(final ProjectileHitEvent event) {
         if (!(event.getEntity() instanceof Snowball ball) || !(ball.getShooter() instanceof Player player)) return;
         if (!GrinchProvider.inWorld(player) || event.getHitEntity() == null || event.getHitEntity().getWorld() != player.getWorld()) return;
@@ -73,9 +74,15 @@ final class GrinchListener implements Listener {
         final GrinchCharacter character = npc.getCustomData(GrinchCharacter.class);
         if (character == null) return;
         final QuestFilterInput input = new QuestFilterInput().player(player).entity(event.getHitEntity());
-        Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() == SNOWBALL) objective.credit(run, character);
-        });
+        Session.forEachMatchingObjective(
+            player, GrinchObjective.class, input,
+            (objective, run) -> {
+                if (objective.getAction() == SNOWBALL) {
+                    player.playSound(player, Sound.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.MASTER, 1f, 1f);
+                    objective.credit(run, character);
+                }
+            }
+        );
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -97,7 +104,7 @@ final class GrinchListener implements Listener {
                     ? character.spawnLocation(player.getWorld())
                     : pierTarget.location(player.getWorld(), i);
                 if (player.getLocation().distanceSquared(pier) <= 64 && target.distanceSquared(pier) <= 64) {
-                    player.playSound(target, Sound.ENTITY_FISHING_BOBBER_SPLASH, 1f, 1f);
+                    player.playSound(target, Sound.ENTITY_FISHING_BOBBER_SPLASH, SoundCategory.MASTER, 1f, 1f);
                     objective.addProgress(run, 1);
                     return;
                 }

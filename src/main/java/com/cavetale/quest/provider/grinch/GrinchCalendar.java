@@ -26,7 +26,7 @@ final class GrinchCalendar {
                  "I couldn't think up any scheme, not a peep, because I did not get a wink of good sleep!",
                  "Those loud little Who-kids kept screaming mid-flight, sledding down Crumpit all through the whole night!",
                  "Would you be a dear, and make them run away in fear?"),
-            action("Collect snowballs from the Grinch", SNOWBALL_SUPPLY, GRINCH),
+            pickup("Collect some snowballs", SNOWBALL_PICKUP, ItemStack.of(Material.SNOWBALL)),
             action("Hit each sledding Who-kid with a snowball", SNOWBALL, KID_1, KID_2, KID_3)
         ));
         days.put(3, List.of(

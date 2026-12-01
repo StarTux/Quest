@@ -14,7 +14,12 @@ enum GrinchSite implements GrinchTarget {
     // ICE points are clickable rink tiles, JUKEBOX is the carolers' record player, and SLED is the kids' pickup spot.
     // MINIGAMES points identify the individual games and double as their HUD destinations.
 
-    PUMPKINS,
+    PUMPKINS(
+        Vec3i.of(254, 71, 322),
+        Vec3i.of(148, 67, 252),
+        Vec3i.of(391, 67, 243),
+        Vec3i.of(270, 114, 255)
+    ),
     STOCKINGS,
     COCOA,
     DECORATIONS,
@@ -23,9 +28,14 @@ enum GrinchSite implements GrinchTarget {
     TREE_LEVER,
     SNOW_LAYERS,
 
-    // TODO Set the air blocks where quest supplies should float. Each point is an alternative source for the same pickup.
+    // TODO Set the air blocks where quest supplies should float. Players must collect the item at every listed point.
 
-    SHEARS_PICKUP,
+    SNOWBALL_PICKUP(
+        Vec3i.of(179, 152, 423),
+        Vec3i.of(180, 145, 445),
+        Vec3i.of(168, 159, 435)
+    ),
+    SHEARS_PICKUP(Vec3i.of(136, 155, 400)),
     COAL_PICKUP,
     BANANA_PICKUP,
     MOREL_PICKUP,

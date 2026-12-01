@@ -76,7 +76,7 @@ public final class GrinchProvider implements Listener {
             if (character.targetCount() == 0) continue;
             final EntityInstance npc = createNpc(character);
             final GrinchSled.Course course = character.getCourse();
-            plugin.getEntities().enableEntityInstance(course == null ? npc : new GrinchSled(course, npc).createBoat());
+            plugin.getEntities().enableEntityInstance(course == null ? npc : new GrinchSled(course, npc).createBoat(character));
         }
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getPluginManager().registerEvents(new GrinchListener(plugin), plugin);
