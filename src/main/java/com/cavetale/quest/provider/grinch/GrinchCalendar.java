@@ -26,7 +26,7 @@ final class GrinchCalendar {
                  "I couldn't think up any scheme, not a peep, because I did not get a wink of good sleep!",
                  "Those loud little Who-kids kept screaming mid-flight, sledding down Crumpit all through the whole night!",
                  "Would you be a dear, and make them run away in fear?"),
-            pickup("Collect some snowballs", SNOWBALL_PICKUP, ItemStack.of(Material.SNOWBALL)),
+            pickup("Collect some snowballs", SNOWBALL_PICKUP, ItemStack.of(Material.SNOWBALL)).giveItemOnPickup(),
             action("Hit each sledding Who-kid with a snowball", SNOWBALL, KID_1, KID_2, KID_3)
         ));
         days.put(3, List.of(
@@ -34,7 +34,7 @@ final class GrinchCalendar {
                  "Those snowmen in Whoville, so plump and so jolly, make me want to scream, it's pure holiday folly!",
                  "Each head is a pumpkin, all orange and round, so carve in some scowls, the most horrid around!",
                  "Go give them all fangs and some fury-filled eyes, and watch how the Whos run away with loud cries!"),
-            pickup("Pick up the carving shears", SHEARS_PICKUP, ItemStack.of(Material.SHEARS)),
+            pickup("Pick up the carving shears", SHEARS_PICKUP, ItemStack.of(Material.SHEARS)).giveItemOnPickup(),
             action("Carve the snowmen's pumpkin heads", BLOCK, PUMPKINS)
         ));
         days.put(4, List.of(
@@ -262,7 +262,7 @@ final class GrinchCalendar {
     }
 
     /** Completing the pickup saves possession in this run's ordered progress. */
-    private static GrinchObjective pickup(final String title, final GrinchSite site, final ItemStack item) {
+    private static GrinchPickupObjective pickup(final String title, final GrinchSite site, final ItemStack item) {
         return new GrinchPickupObjective(title, site, item);
     }
 }

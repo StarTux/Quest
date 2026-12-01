@@ -7,6 +7,7 @@ import com.cavetale.quest.filter.QuestFilterInput;
 import com.cavetale.quest.session.PlayerQuest;
 import com.cavetale.quest.session.Session;
 import lombok.RequiredArgsConstructor;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -47,15 +48,13 @@ final class GrinchListener implements Listener {
             for (final GrinchTarget target : objective.getTargets()) {
                 if (!(target instanceof GrinchSite site) || !site.getPoints().contains(point) || objective.visited(run, site, point)) continue;
                 switch (site) {
-                case TREE_LEVER -> {
-                    if (block.getType() != Material.LEVER) return;
-                }
-                case SNOW_LAYERS -> {
-                    if (block.getType() != Material.SNOW) return;
-                }
-                case JUKEBOX -> {
-                    if (block.getType() != Material.JUKEBOX) return;
-                    player.playSound(block.getLocation(), Sound.MUSIC_DISC_LAVA_CHICKEN, 1f, 1f);
+                case JUKEBOX -> player.playSound(block.getLocation(), Sound.MUSIC_DISC_LAVA_CHICKEN, 1f, 1f);
+                case PUMPKINS -> {
+                    player.playSound(block.getLocation(), Sound.BLOCK_PUMPKIN_CARVE, 1f, 1f);
+                    Bukkit.getScheduler().runTask(
+                        plugin,
+                        () -> player.sendBlockChange(block.getLocation(), Material.CARVED_PUMPKIN.createBlockData())
+                    );
                 }
                 default -> { }
                 }

@@ -1,5 +1,6 @@
 package com.cavetale.quest.provider.grinch;
 
+import com.cavetale.core.event.item.PlayerReceiveItemsEvent;
 import com.cavetale.core.struct.Vec3i;
 import com.cavetale.quest.config.EntityConfig;
 import com.cavetale.quest.config.SpawnLocationConfig;
@@ -25,6 +26,7 @@ import static com.cavetale.quest.QuestPlugin.questPlugin;
 final class GrinchPickupObjective extends GrinchObjective {
     private final GrinchSite site;
     private final ItemStack item;
+    private boolean giveItem;
 
     private static final class Displays {
         private final Map<Vec3i, EntityInstance> byPoint = new HashMap<>();
@@ -34,6 +36,11 @@ final class GrinchPickupObjective extends GrinchObjective {
         super(title, Action.PICKUP, List.of(), site);
         this.site = site;
         this.item = item;
+    }
+
+    GrinchPickupObjective giveItemOnPickup() {
+        giveItem = true;
+        return this;
     }
 
     @Override
@@ -80,6 +87,7 @@ final class GrinchPickupObjective extends GrinchObjective {
             player.spawnParticle(Particle.ITEM, location, 12, 0.15, 0.15, 0.15, 0.04, item);
             player.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1f, 1f);
             credit(run, site, point);
+            if (giveItem) PlayerReceiveItemsEvent.receiveItems(player, List.of(item.clone()));
             return;
         }
     }
