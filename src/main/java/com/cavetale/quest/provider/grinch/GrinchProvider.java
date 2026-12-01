@@ -34,6 +34,7 @@ import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -246,24 +247,25 @@ public final class GrinchProvider implements Listener {
         final Player player = event.getPlayer();
         if (!inWorld(player)) return;
         Session.applyIfEnabled(player, session -> {
-            for (final PlayerQuest run : session.getActiveQuests()) {
+            for (final Map.Entry<Integer, Quest> day : days.entrySet()) {
+                final PlayerQuest run = session.getPlayerQuest(day.getValue());
+                if (run == null) continue;
                 final Objective objective = run.getCurrentObjective();
                 final GrinchObjective.ArrowTarget arrow = objective.getCustomData(GrinchObjective.ArrowTarget.class);
                 if (arrow == null) continue;
                 final Location target = arrow.resolve(run);
-                final Component title;
+                Component direction = Component.empty();
                 if (target != null && player.getWorld().equals(target.getWorld())) {
                     final Location here = player.getLocation();
                     final double bearing = Math.toDegrees(Math.atan2(here.getX() - target.getX(), target.getZ() - here.getZ()));
                     final int sector = Math.floorMod((int) Math.round((bearing - here.getYaw()) / 45.0), 8);
-                    title = textOfChildren(
-                        ARROWS.get(sector),
-                        Component.space(),
-                        objective.getDescription(run)
-                    );
-                } else {
-                    title = objective.getDescription(run);
+                    direction = textOfChildren(ARROWS.get(sector), Component.space());
                 }
+                final Component title = textOfChildren(
+                    text("Day " + day.getKey() + " ", NamedTextColor.RED, TextDecoration.BOLD),
+                    direction,
+                    objective.getDescription(run)
+                );
                 final float fraction = (float) run.getCurrentObjectiveProgress().getCount() / objective.getAmount();
                 event.bossbar(PlayerHudPriority.HIGH, title, BossBar.Color.GREEN, BossBar.Overlay.PROGRESS, fraction);
                 return;
