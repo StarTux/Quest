@@ -131,7 +131,7 @@ final class GrinchCalendar {
                  "I'm all out of wool as well, but the finest wool comes from the goats up in the mountains.",
                  "Would you go shear some for us?"),
             pickup("Pick up the shears", SHEARS_PICKUP, ItemStack.of(Material.SHEARS)),
-            action("Shear the mountain goats for wool", NPC, MOUNTAIN_GOAT)
+            action("Shear the mountain goats for wool", NPC, MOUNTAIN_GOAT_1, MOUNTAIN_GOAT_2, MOUNTAIN_GOAT_3)
         ));
         days.put(13, List.of(
             talk("Talk to the Grinch", GRINCH,
@@ -189,7 +189,7 @@ final class GrinchCalendar {
                  "Go drown out their singing with sounds of your own, and play it so loud that their voices are blown!"),
             pickup("Pick up the Lava Chicken record", RECORD_PICKUP, ItemStack.of(Material.MUSIC_DISC_LAVA_CHICKEN)),
             action("Play Lava Chicken over the carolers", BLOCK, JUKEBOX),
-            talk("Talk to the carolers", CAROLER,
+            talk("Talk to the carolers", List.of(CAROLER_1, CAROLER_2, CAROLER_3, CAROLER_4, CAROLER_5),
                  "Lava Chicken? What a catchy tune!",
                  "Chri-chri-chri-Christmas, sno-sno-sno-snowman! Christmas' snowman, yeah, it's festive as hell!")
         ));
@@ -218,7 +218,7 @@ final class GrinchCalendar {
                  "Take this goat horn and blow it with all of your might, and scare them away, far out of his sight!",
                  "If Nick can't find his reindeer, no sleigh will take flight, and he'll have to call off his whole Christmas night!"),
             action("Collect the goat horn from the Grinch", NPC, GRINCH),
-            action("Click the reindeer to sound the goat horn", NPC, REINDEER)
+            action("Click the reindeer to sound the goat horn", NPC, REINDEER_1, REINDEER_2, REINDEER_3)
         ));
         // TODO Bind the sled pickup to the final boat prop once the sledding scene is built.
         days.put(23, List.of(

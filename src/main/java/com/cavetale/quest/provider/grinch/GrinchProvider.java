@@ -145,7 +145,19 @@ public final class GrinchProvider implements Listener {
                         objective.credit(run, character);
                     }
                     if (objective.getAction() == GrinchObjective.Action.NPC) {
-                        if (character == GrinchCharacter.REINDEER) player.playSound(player, Sound.ITEM_GOAT_HORN_SOUND_0, 1f, 1f);
+                        switch (character) {
+                        case GrinchCharacter.REINDEER_1:
+                        case GrinchCharacter.REINDEER_2:
+                        case GrinchCharacter.REINDEER_3:
+                            player.playSound(player, Sound.ITEM_GOAT_HORN_SOUND_0, 1f, 1f);
+                            break;
+                        case GrinchCharacter.MOUNTAIN_GOAT_1:
+                        case GrinchCharacter.MOUNTAIN_GOAT_2:
+                        case GrinchCharacter.MOUNTAIN_GOAT_3:
+                            player.playSound(player, Sound.ENTITY_SHEEP_SHEAR, 1f, 1f);
+                            break;
+                        default: break;
+                        }
                         objective.credit(run, character);
                     }
                 });

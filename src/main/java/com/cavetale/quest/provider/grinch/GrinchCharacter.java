@@ -5,6 +5,7 @@ import com.cavetale.mytems.Mytems;
 import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.entity.data.EntityData;
 import com.cavetale.quest.entity.data.EntityDataEquipment;
+import com.cavetale.quest.entity.data.EntityDataHorse;
 import com.cavetale.quest.entity.data.EntityDataScale;
 import java.util.List;
 import lombok.Getter;
@@ -12,6 +13,7 @@ import lombok.Setter;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Horse;
 import org.bukkit.entity.Wolf;
 
 /** Each character has one spawn point. Supply the missing placements as the map is built. */
@@ -23,7 +25,6 @@ enum GrinchCharacter implements GrinchTarget {
         152.5, 161, 396.5, 116f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzJhYzdjMjhiZDBkMDQyMjM4MzlhN2Q3YzM4MzQ0Y2Y1YTU0NGZhMTY0M2M1YTUxZjllODQ2MDQ2NThjNjcifX19",
         "I put up a sign that said KEEP OUT. Someone hung a wreath on it.",
-        null,
         new EntityDataScale(1.25)
     ),
 
@@ -33,7 +34,6 @@ enum GrinchCharacter implements GrinchTarget {
         151.5, 161.5, 398.5, 143f,
         null,
         "Wroof! Wroof!",
-        null,
         entity -> {
             if (!(entity instanceof Wolf wolf)) return false;
             wolf.setSitting(true);
@@ -49,7 +49,6 @@ enum GrinchCharacter implements GrinchTarget {
         332.5, 64, 338.5, 180f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGU1MGVjMTdhYjg0MTZmODEyMjEyMDk1ZjY4M2JiMzkwZDY5MmIyNTE2OGQ1OTIwYWVkM2Y5MWFkYjgwNGM3YiJ9fX0=",
         "Do you think the Grinch can see our Christmas lights from his window?",
-        null,
         new EntityDataScale(0.85)
     ),
 
@@ -59,7 +58,6 @@ enum GrinchCharacter implements GrinchTarget {
         199.5, 139, 445.5, -75f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjVjNTU1NWYwMzRiOWJkMzA5ZDcyOTAzYmU4ODU4YzgwMDM2NmFhZmJjZTg1ODU1MmRlNTQzNWI4ZTk2NjdjNCJ9fX0=",
         "Last one down the mountain has to drag the sled back up!",
-        new GrinchSled.Course(new Cuboid(182, 96, 391, 258, 156, 481), EntityType.POPLAR_BOAT),
         new EntityDataScale(0.8)
     ),
 
@@ -69,7 +67,6 @@ enum GrinchCharacter implements GrinchTarget {
         196.5, 141, 436.5, -120f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjA2ZTJhMjcwMmZiMzM1OWY4YTZiYjA3YmE3Yzk5MzFiOTU2Y2ZjODc1MWUyYzc1ODFhZjhkMmE1MmNiZTY3OSJ9fX0=",
         "Last one down the mountain has to drag the sled back up!",
-        new GrinchSled.Course(new Cuboid(182, 96, 391, 258, 156, 481), EntityType.CHERRY_BOAT),
         new EntityDataScale(0.8)
     ),
 
@@ -79,7 +76,6 @@ enum GrinchCharacter implements GrinchTarget {
         197.5, 140, 440.5, -88f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzI5NDAxMTdjN2EzNWNhZWMyNGVlZjAwZGE3NjFiNWMxMTQ4MWQxNzZkZjU3MTgwMjAzZmI0NGI0ZDMyMWFiMSJ9fX0=",
         "Last one down the mountain has to drag the sled back up!",
-        new GrinchSled.Course(new Cuboid(182, 96, 391, 258, 156, 481), EntityType.ACACIA_BOAT),
         new EntityDataScale(0.8)
     ),
 
@@ -89,7 +85,6 @@ enum GrinchCharacter implements GrinchTarget {
         211.5, 99, 267.5, -118f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2MxZDZkMjU5NmZmZjEyMDYxOTAwNzVjMTJmMTQ1NDhlMTVmMjVkNjU1YmYwMjRkZTE3N2RiZmM1NDhiNzkzOCJ9fX0=",
         "Hold your mug with both hands. That way the cocoa warms your mittens too.",
-        null,
         new EntityDataEquipment().hand(Mytems.CHOCOLATE_MILK.createItemStack())
     ),
 
@@ -99,7 +94,6 @@ enum GrinchCharacter implements GrinchTarget {
         208.52, 99.00, 264.07, -85.81f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzUwZDliYWVhN2VlYjJmYTY2OGQ1NmJmNWQ4ODY0MTQ1ODg5YjgxODJiOGI5OGIyZjA2NGUxNDk1ZDg1YmFhNiJ9fX0=",
         "Hold your mug with both hands. That way the cocoa warms your mittens too.",
-        null,
         new EntityDataEquipment().offHand(Mytems.CHOCOLATE_MILK.createItemStack())
     ),
 
@@ -109,7 +103,6 @@ enum GrinchCharacter implements GrinchTarget {
         211.46, 99.00, 260.98, -7.77f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2I0M2I0ODc0ZDg2M2FmYzcwNjY5NjJmOGNkNjY4MjQxYTVkN2MwMTJmMzRmMjAwYjFjNWUzODMyMzlmZmRjNSJ9fX0=",
         "Hold your mug with both hands. That way the cocoa warms your mittens too.",
-        null,
         new EntityDataEquipment().hand(Mytems.CHOCOLATE_MILK.createItemStack())
     ),
 
@@ -119,7 +112,6 @@ enum GrinchCharacter implements GrinchTarget {
         371.55, 66.00, 314.58, 0.25f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjE2NTU0MWY1MzczMDI2YjgyYjBlYTUwNDU3OTVhM2FhYWE4ZDI2MDMxMGQyYmZlMzA1ZWQ3YjRhNWNiNzg0NiJ9fX0=",
         "See that wobbly figure eight? That one's mine.",
-        null,
         new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
     ),
 
@@ -129,7 +121,6 @@ enum GrinchCharacter implements GrinchTarget {
         365.11, 66.00, 316.90, -26.44f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGIyMDk3NTJlMTQ3YWY0MThhYTFhYjg1YTA2MWE5YjgzNDg3YzAwNGNhOTVlYjY0MWI0YTFlODkwM2Q5ODc0ZSJ9fX0=",
         "See that wobbly figure eight? That one's mine.",
-        null,
         new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
     ),
 
@@ -139,7 +130,6 @@ enum GrinchCharacter implements GrinchTarget {
         380.55, 66.00, 302.03, 13.98f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTRmOGRmN2IxOWFmMWFiMTYxYzZiNWE4ZjY5ZGFjZjdhMzdiOThmNGUwZmQ4NTYzNzc4YmY0NDgwZWNmNjJiZCJ9fX0=",
         "See that wobbly figure eight? That one's mine.",
-        null,
         new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
     ),
 
@@ -148,8 +138,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         228.48, 122.00, 271.48, 46.38f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFjZDg2NTY0ZTMwOGJiOGZjOWJjNzY1MzA4ZTJmZTUxYjYxZTAyYmM0MDM4MDQ0ODYyMDk2ZGIxNDk1OTg5NSJ9fX0=",
-        "If it rattles, tuck a little tissue paper in the box. Keep them guessing!",
-        null
+        "If it rattles, tuck a little tissue paper in the box. Keep them guessing!"
     ),
 
     STATIONERY_SHOPKEEPER(
@@ -157,8 +146,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         228.51, 126.00, 244.52, 92.14f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNlZTE1YTc2ZWJjZDhiOTc1NmY2ZjE1NWVhMWNjMzVkMDlkNjhkMGYzMmMyYzUwMjkwMDY2ZTY3NDhjOGI4YiJ9fX0=",
-        "Try the silver ink on blue paper. It looks like frost on a window.",
-        null
+        "Try the silver ink on blue paper. It looks like frost on a window."
     ),
 
     OLD_LADY_1(
@@ -166,8 +154,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         233.39, 65.00, 195.47, 171.92f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzAyMTJjMDIzYTNlNmViMjAyOTRlOGFhMjhjOGRlOWM0Yjg2ODNhYzRkYTc1ZjEzY2I0Mzg3NTdjYTEzMTkxNyJ9fX0=",
-        "Come sit by the fire, dear. Hold this skein while I wind it?",
-        null
+        "Come sit by the fire, dear. Hold this skein while I wind it?"
     ),
 
     OLD_LADY_2(
@@ -175,8 +162,7 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         278.50, 64.00, 331.50, -22.55f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZlZDNiYWVhNGFhMjlmOTcyMzAwZjEzMmU2MmI2M2I5Y2NhZjFlMGM4OTAyNjcxYjA5ZWQyNTY5NWNlZGY0OSJ9fX0=",
-        "One red stitch, one green stitch... oh, bother, I've knit my sleeve into it again.",
-        null
+        "One red stitch, one green stitch... oh, bother, I've knit my sleeve into it again."
     ),
 
     OLD_LADY_3(
@@ -184,50 +170,138 @@ enum GrinchCharacter implements GrinchTarget {
         EntityType.MANNEQUIN,
         240.59, 104.00, 224.57, 158.70f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjMxMTdkNWZmYzQ2ZDY5OTdkYTgyYWQyOWE1YTU2ZDljZWJiNGYyMTA1NGVkOTc3NDE0NzUwM2E4Njk5NjUyMiJ9fX0=",
-        "Every snowflake on this scarf is different. You can check if you've got all afternoon.",
-        null
+        "Every snowflake on this scarf is different. You can check if you've got all afternoon."
     ),
 
     FISHERMAN(
         "Who Fisherman",
         EntityType.MANNEQUIN,
+        358.54, 64.00, 265.17, 90.54f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjFiZWVjNjMwNjJmNzI1MDU1ZWEyZmZmYThlZjUwYjE1Y2Q1ZDYwMzg5ZWJmYzBiNTU2NzkzYjMyMDk3OTAwZiJ9fX0=",
         "There's room on the pier. Mind the loose board by my bucket."
     ),
 
-    MOUNTAIN_GOAT(
+    MOUNTAIN_GOAT_1(
         "Mountain Goat",
         EntityType.GOAT,
+        164.93, 177.50, 416.48, -62.28f,
+        null,
+        "Maa-aa!"
+    ),
+
+    MOUNTAIN_GOAT_2(
+        "Mountain Goat",
+        EntityType.GOAT,
+        102.83, 227.50, 394.98, -93.80f,
+        null,
+        "Maa-aa!"
+    ),
+
+    MOUNTAIN_GOAT_3(
+        "Mountain Goat",
+        EntityType.GOAT,
+        81.87, 254.50, 428.28, -130.91f,
+        null,
         "Maa-aa!"
     ),
 
     NEIGHBOUR(
         "Who Neighbour",
         EntityType.MANNEQUIN,
+        189.57, 64.00, 288.44, -86.43f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjQxYjhmMzA5Nzc0MGFiNmIzMTU4MjUzNDc5Njk2MDAzMTA1NzNlZWUzODEwOWZlZmUzMDUwNDUxMDc4Zjk4OSJ9fX0=",
         "We take turns shovelling the path. Whichever of us wakes up first gets the easy half."
     ),
 
     MAYOR(
         "Mayor",
         EntityType.MANNEQUIN,
+        251.50, 139.00, 253.50, 0f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM1MWE0N2NlZTEwOTJiYmUwN2M5NDViMmU0NzkyODRkMGI1OTI0NDUwOGNjYjI5YjRiOTc5ZTIzZGQ2NmMxMyJ9fX0=",
         "Does my hair look all right? They're taking the town portrait today."
     ),
 
-    CAROLER(
+    CAROLER_1(
         "Who Caroler",
         EntityType.MANNEQUIN,
-        "Give us a note to start on. Last time we began so high only Max could hear the last verse."
+        345.47, 64.00, 281.44, 0f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
+        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        new EntityDataScale(0.75)
+    ),
+
+    CAROLER_2(
+        "Who Caroler",
+        EntityType.MANNEQUIN,
+        348.42, 66.00, 280.45, 0f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
+        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        new EntityDataScale(0.75)
+    ),
+
+    CAROLER_3(
+        "Who Caroler",
+        EntityType.MANNEQUIN,
+        341.49, 64.00, 284.44, 132.74f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
+        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        new EntityDataScale(0.75)
+    ),
+
+    CAROLER_4(
+        "Who Caroler",
+        EntityType.MANNEQUIN,
+        338.50, 67.00, 294.50, -178.45f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
+        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        new EntityDataScale(0.75)
+    ),
+
+    CAROLER_5(
+        "Who Caroler",
+        EntityType.MANNEQUIN,
+        341.50, 66.00, 293.50, -179.72f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
+        "Give us a note to start on. Last time we began so high only Max could hear the last verse.",
+        new EntityDataScale(0.75)
     ),
 
     POSTMASTER(
         "Postmaster",
         EntityType.MANNEQUIN,
+        309.55, 64.00, 275.49, -90f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTJhNWU5NDJjNjFiNjI0Nzk3MmMwOGY2ZDU1MjYxNGIxOGVlZWE3OWM4MjMwNTBiNWQ4YTNmMGUxMWFiMDNlMyJ9fX0",
         "Another letter addressed to 'the house with the wreath'. That narrows it down to all of Whoville."
     ),
 
-    REINDEER(
+    REINDEER_1(
         "Reindeer",
         EntityType.HORSE,
-        "*snorts and paws at the snow*"
+        450.61, 76.00, 363.01, 141.31f,
+        null,
+        "*snorts and paws at the snow*",
+        new EntityDataHorse().color(Horse.Color.BROWN).style(Horse.Style.NONE),
+        new EntityDataScale(0.75)
+    ),
+
+    REINDEER_2(
+        "Reindeer",
+        EntityType.HORSE,
+        440.66, 70.13, 153.60, 67.59f,
+        null,
+        "*snorts and paws at the snow*",
+        new EntityDataHorse().color(Horse.Color.BROWN).style(Horse.Style.NONE),
+        new EntityDataScale(0.75)
+    ),
+
+    REINDEER_3(
+        "Reindeer",
+        EntityType.HORSE,
+        297.53, 69.37, 458.57, 158.60f,
+        null,
+        "*snorts and paws at the snow*",
+        new EntityDataHorse().color(Horse.Color.BROWN).style(Horse.Style.NONE),
+        new EntityDataScale(0.75)
     ),
 
     ;
@@ -240,18 +314,18 @@ enum GrinchCharacter implements GrinchTarget {
     private final float yaw;
     private final String texture;
     private final String defaultDialogue;
-    private final GrinchSled.Course course;
     private final List<EntityData> entityData;
+    private GrinchSled.Course course;
     @Setter private EntityInstance npc;
 
     /** Unplaced character, pending map coordinates. */
     GrinchCharacter(final String name, final EntityType type, final String dialogue) {
-        this(name, type, Double.NaN, Double.NaN, Double.NaN, 0f, null, dialogue, null);
+        this(name, type, Double.NaN, Double.NaN, Double.NaN, 0f, null, dialogue);
     }
 
     GrinchCharacter(final String name, final EntityType type,
                     final double x, final double y, final double z, final float yaw,
-                    final String texture, final String dialogue, final GrinchSled.Course course,
+                    final String texture, final String dialogue,
                     final EntityData... entityData) {
         this.displayName = name;
         this.entityType = type;
@@ -261,11 +335,14 @@ enum GrinchCharacter implements GrinchTarget {
         this.yaw = yaw;
         this.texture = texture;
         this.defaultDialogue = dialogue;
-        this.course = course;
         this.entityData = List.of(entityData);
-        if (course != null && !course.bounds().contains(spawnLocation(null))) {
-            throw new IllegalArgumentException("Sled start outside course: " + name);
+    }
+
+    private void setCourse(final GrinchSled.Course course) {
+        if (!course.bounds().contains(spawnLocation(null))) {
+            throw new IllegalArgumentException("Sled start outside course: " + name());
         }
+        this.course = course;
     }
 
     @Override
@@ -285,5 +362,12 @@ enum GrinchCharacter implements GrinchTarget {
     @Override
     public String progressKey(final int index) {
         return name();
+    }
+
+    static {
+        final Cuboid bounds = new Cuboid(182, 96, 391, 258, 156, 481);
+        KID_1.setCourse(new GrinchSled.Course(bounds, EntityType.POPLAR_BOAT));
+        KID_2.setCourse(new GrinchSled.Course(bounds, EntityType.CHERRY_BOAT));
+        KID_3.setCourse(new GrinchSled.Course(bounds, EntityType.ACACIA_BOAT));
     }
 }
