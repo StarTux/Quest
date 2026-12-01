@@ -26,8 +26,8 @@ final class GrinchCalendar {
                  "I couldn't think up any scheme, not a peep, because I did not get a wink of good sleep!",
                  "Those loud little Who-kids kept screaming mid-flight, sledding down Crumpit all through the whole night!",
                  "Would you be a dear, and make them run away in fear?"),
-            action("Collect snowballs from the Grinch", NPC, GRINCH),
-            action("Swing to throw snowballs at the sledding Who-kids", SNOWBALL, KID_1, KID_2, KID_3)
+            action("Collect snowballs from the Grinch", SNOWBALL_SUPPLY, GRINCH),
+            action("Hit each sledding Who-kid with a snowball", SNOWBALL, KID_1, KID_2, KID_3)
         ));
         days.put(3, List.of(
             talk("Talk to the Grinch", GRINCH,
@@ -56,7 +56,7 @@ final class GrinchCalendar {
                  "Then Max and I'll watch with a grin from the hill, as they gag on the drink that they thought was a thrill!"),
             pickup("Gather Ashen Nether Wart", WART_PICKUP, Mytems.ASHEN_NETHER_WART.createItemStack()),
             action("Swap the cocoa beans for Ashen Nether Wart", BLOCK, COCOA),
-            talk("Talk to the Whos", COCOA_DRINKER,
+            talk("Talk to the Whos", List.of(COCOA_DRINKER_1, COCOA_DRINKER_2, COCOA_DRINKER_3),
                  "Mmm, this cocoa is the tastiest we've ever had!",
                  "It's so rich and warm, I'm going back for a second cup!")
         ));
@@ -82,7 +82,7 @@ final class GrinchCalendar {
                  "Go throw down some pebbles all over the ice, and wreck their smooth skating, it'll be awfully nice!"),
             pickup("Gather a handful of pebbles", PEBBLE_PICKUP, ItemStack.of(Material.FLINT)),
             action("Click the rink to scatter the pebbles", BLOCK, ICE),
-            talk("Talk to the skaters", SKATER,
+            talk("Talk to the skaters", List.of(SKATER_1, SKATER_2, SKATER_3),
                  "Pebbles on the ice? Perfect, now we've got pucks!",
                  "Grab your sticks, everyone, it's hockey time!")
         ));
@@ -249,7 +249,12 @@ final class GrinchCalendar {
     }
 
     private static GrinchObjective talk(final String title, final GrinchCharacter character, final String... lines) {
-        return new GrinchObjective(title, TALK, List.of(lines), character);
+        return talk(title, List.of(character), lines);
+    }
+
+    /** Speaking with any one of these characters completes the objective. */
+    private static GrinchObjective talk(final String title, final List<GrinchCharacter> characters, final String... lines) {
+        return new GrinchObjective(title, TALK, List.of(lines), characters.toArray(GrinchCharacter[]::new));
     }
 
     private static GrinchObjective action(final String title, final GrinchObjective.Action action, final GrinchTarget... targets) {

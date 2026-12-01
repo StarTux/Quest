@@ -3,6 +3,7 @@ package com.cavetale.quest.provider.grinch;
 import com.cavetale.core.connect.NetworkServer;
 import com.cavetale.core.event.hud.PlayerHudEvent;
 import com.cavetale.core.event.hud.PlayerHudPriority;
+import com.cavetale.core.event.item.PlayerReceiveItemsEvent;
 import com.cavetale.core.struct.Vec3i;
 import com.cavetale.mytems.Mytems;
 import com.cavetale.quest.QuestPlugin;
@@ -33,12 +34,15 @@ import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 import static net.kyori.adventure.text.Component.text;
 import static net.kyori.adventure.text.Component.textOfChildren;
 
@@ -112,7 +116,14 @@ public final class GrinchProvider implements Listener {
             if (entity instanceof Mob mob) mob.setAware(false);
             return true;
         });
-        if (character.getCourse() == null) {
+        if (character == GrinchCharacter.SKATER_1 || character == GrinchCharacter.SKATER_2 || character == GrinchCharacter.SKATER_3) {
+            config.addEntityData(entity -> {
+                if (!(entity instanceof Mannequin skater)) return false;
+                skater.setImmovable(false);
+                return true;
+            });
+            config.addEntityBehavior(new GrinchSkateBehavior());
+        } else if (character.getCourse() == null) {
             config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
             config.addEntityBehavior(new EntityRevertBehavior(2));
         }
@@ -128,6 +139,10 @@ public final class GrinchProvider implements Listener {
                         speak(player, npc, objective.getLines(), character.getDefaultDialogue(), () -> {
                             if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, character);
                         });
+                    }
+                    if (objective.getAction() == GrinchObjective.Action.SNOWBALL_SUPPLY) {
+                        PlayerReceiveItemsEvent.receiveItems(player, List.of(ItemStack.of(Material.SNOWBALL, 3)));
+                        objective.credit(run, character);
                     }
                     if (objective.getAction() == GrinchObjective.Action.NPC) {
                         if (character == GrinchCharacter.REINDEER) player.playSound(player, Sound.ITEM_GOAT_HORN_SOUND_0, 1f, 1f);

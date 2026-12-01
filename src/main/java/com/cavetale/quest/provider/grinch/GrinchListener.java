@@ -20,8 +20,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.ProjectileHitEvent;
-import org.bukkit.event.player.PlayerAnimationEvent;
-import org.bukkit.event.player.PlayerAnimationType;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -105,14 +103,5 @@ final class GrinchListener implements Listener {
                 }
             }
         }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    private void onSwing(final PlayerAnimationEvent event) {
-        final Player player = event.getPlayer();
-        if (event.getAnimationType() != PlayerAnimationType.ARM_SWING || !GrinchProvider.inWorld(player)) return;
-        Session.forEachMatchingObjective(player, GrinchObjective.class, new QuestFilterInput().player(player), (objective, run) -> {
-            if (objective.getAction() == SNOWBALL) player.launchProjectile(Snowball.class);
-        });
     }
 }

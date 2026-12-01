@@ -10,7 +10,7 @@ import org.bukkit.Location;
 
 @Getter
 class GrinchObjective extends Objective {
-    enum Action { TALK, BLOCK, NPC, SNOWBALL, PICKUP, FISH, MINIGAME }
+    enum Action { TALK, BLOCK, NPC, SNOWBALL_SUPPLY, SNOWBALL, PICKUP, FISH, MINIGAME }
 
     @FunctionalInterface
     interface ArrowTarget {

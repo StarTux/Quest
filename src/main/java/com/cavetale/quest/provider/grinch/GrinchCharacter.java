@@ -1,8 +1,10 @@
 package com.cavetale.quest.provider.grinch;
 
 import com.cavetale.core.struct.Cuboid;
+import com.cavetale.mytems.Mytems;
 import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.entity.data.EntityData;
+import com.cavetale.quest.entity.data.EntityDataEquipment;
 import com.cavetale.quest.entity.data.EntityDataScale;
 import java.util.List;
 import lombok.Getter;
@@ -81,49 +83,109 @@ enum GrinchCharacter implements GrinchTarget {
         new EntityDataScale(0.8)
     ),
 
-    COCOA_DRINKER(
+    COCOA_DRINKER_1(
         "Who Cocoa Drinker",
         EntityType.MANNEQUIN,
         211.5, 99, 267.5, -118f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2MxZDZkMjU5NmZmZjEyMDYxOTAwNzVjMTJmMTQ1NDhlMTVmMjVkNjU1YmYwMjRkZTE3N2RiZmM1NDhiNzkzOCJ9fX0=",
         "Hold your mug with both hands. That way the cocoa warms your mittens too.",
-        null
+        null,
+        new EntityDataEquipment().hand(Mytems.CHOCOLATE_MILK.createItemStack())
     ),
 
-    SKATER(
+    COCOA_DRINKER_2(
+        "Who Cocoa Drinker",
+        EntityType.MANNEQUIN,
+        208.52, 99.00, 264.07, -85.81f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzUwZDliYWVhN2VlYjJmYTY2OGQ1NmJmNWQ4ODY0MTQ1ODg5YjgxODJiOGI5OGIyZjA2NGUxNDk1ZDg1YmFhNiJ9fX0=",
+        "Hold your mug with both hands. That way the cocoa warms your mittens too.",
+        null,
+        new EntityDataEquipment().offHand(Mytems.CHOCOLATE_MILK.createItemStack())
+    ),
+
+    COCOA_DRINKER_3(
+        "Who Cocoa Drinker",
+        EntityType.MANNEQUIN,
+        211.46, 99.00, 260.98, -7.77f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2I0M2I0ODc0ZDg2M2FmYzcwNjY5NjJmOGNkNjY4MjQxYTVkN2MwMTJmMzRmMjAwYjFjNWUzODMyMzlmZmRjNSJ9fX0=",
+        "Hold your mug with both hands. That way the cocoa warms your mittens too.",
+        null,
+        new EntityDataEquipment().hand(Mytems.CHOCOLATE_MILK.createItemStack())
+    ),
+
+    SKATER_1(
         "Who Skater",
         EntityType.MANNEQUIN,
-        "See that wobbly figure eight? That one's mine."
+        371.55, 66.00, 314.58, 0.25f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjE2NTU0MWY1MzczMDI2YjgyYjBlYTUwNDU3OTVhM2FhYWE4ZDI2MDMxMGQyYmZlMzA1ZWQ3YjRhNWNiNzg0NiJ9fX0=",
+        "See that wobbly figure eight? That one's mine.",
+        null,
+        new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
+    ),
+
+    SKATER_2(
+        "Who Skater",
+        EntityType.MANNEQUIN,
+        365.11, 66.00, 316.90, -26.44f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGIyMDk3NTJlMTQ3YWY0MThhYTFhYjg1YTA2MWE5YjgzNDg3YzAwNGNhOTVlYjY0MWI0YTFlODkwM2Q5ODc0ZSJ9fX0=",
+        "See that wobbly figure eight? That one's mine.",
+        null,
+        new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
+    ),
+
+    SKATER_3(
+        "Who Skater",
+        EntityType.MANNEQUIN,
+        380.55, 66.00, 302.03, 13.98f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTRmOGRmN2IxOWFmMWFiMTYxYzZiNWE4ZjY5ZGFjZjdhMzdiOThmNGUwZmQ4NTYzNzc4YmY0NDgwZWNmNjJiZCJ9fX0=",
+        "See that wobbly figure eight? That one's mine.",
+        null,
+        new EntityDataEquipment().feet(Mytems.STOMPERS.createItemStack())
     ),
 
     GIFT_SHOPKEEPER(
         "Gift Shopkeeper",
         EntityType.MANNEQUIN,
-        "If it rattles, tuck a little tissue paper in the box. Keep them guessing!"
+        228.48, 122.00, 271.48, 46.38f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFjZDg2NTY0ZTMwOGJiOGZjOWJjNzY1MzA4ZTJmZTUxYjYxZTAyYmM0MDM4MDQ0ODYyMDk2ZGIxNDk1OTg5NSJ9fX0=",
+        "If it rattles, tuck a little tissue paper in the box. Keep them guessing!",
+        null
     ),
 
     STATIONERY_SHOPKEEPER(
         "Stationery Shopkeeper",
         EntityType.MANNEQUIN,
-        "Try the silver ink on blue paper. It looks like frost on a window."
+        228.51, 126.00, 244.52, 92.14f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNlZTE1YTc2ZWJjZDhiOTc1NmY2ZjE1NWVhMWNjMzVkMDlkNjhkMGYzMmMyYzUwMjkwMDY2ZTY3NDhjOGI4YiJ9fX0=",
+        "Try the silver ink on blue paper. It looks like frost on a window.",
+        null
     ),
 
     OLD_LADY_1(
-        "Old Lady 1",
+        "Old Who",
         EntityType.MANNEQUIN,
-        "Come sit by the fire, dear. Hold this skein while I wind it?"
+        233.39, 65.00, 195.47, 171.92f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzAyMTJjMDIzYTNlNmViMjAyOTRlOGFhMjhjOGRlOWM0Yjg2ODNhYzRkYTc1ZjEzY2I0Mzg3NTdjYTEzMTkxNyJ9fX0=",
+        "Come sit by the fire, dear. Hold this skein while I wind it?",
+        null
     ),
 
     OLD_LADY_2(
-        "Old Lady 2",
+        "Old Who",
         EntityType.MANNEQUIN,
-        "One red stitch, one green stitch... oh, bother, I've knit my sleeve into it again."
+        278.50, 64.00, 331.50, -22.55f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZlZDNiYWVhNGFhMjlmOTcyMzAwZjEzMmU2MmI2M2I5Y2NhZjFlMGM4OTAyNjcxYjA5ZWQyNTY5NWNlZGY0OSJ9fX0=",
+        "One red stitch, one green stitch... oh, bother, I've knit my sleeve into it again.",
+        null
     ),
 
     OLD_LADY_3(
         "Old Lady 3",
         EntityType.MANNEQUIN,
-        "Every snowflake on this scarf is different. You can check if you've got all afternoon."
+        240.59, 104.00, 224.57, 158.70f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjMxMTdkNWZmYzQ2ZDY5OTdkYTgyYWQyOWE1YTU2ZDljZWJiNGYyMTA1NGVkOTc3NDE0NzUwM2E4Njk5NjUyMiJ9fX0=",
+        "Every snowflake on this scarf is different. You can check if you've got all afternoon.",
+        null
     ),
 
     FISHERMAN(
