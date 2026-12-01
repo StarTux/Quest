@@ -63,6 +63,11 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
             .senderCaller(this::reload);
         rootNode.addChild("progress").arguments("<player> <quest> [amount]")
             .description("Progress the current objective")
+            .completers(
+                CommandArgCompleter.NULL,
+                CommandArgCompleter.supplyList(() -> List.copyOf(plugin.getQuests().getAllQuestIds())),
+                CommandArgCompleter.integer(i -> i > 0)
+            )
             .senderCaller(this::progress);
     }
 
@@ -171,12 +176,9 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
         final Player target = Bukkit.getPlayerExact(args[0]);
         if (target == null) throw new CommandWarn("Player not found: " + args[0]);
         final PlayerQuest run = requireRun(target, args[1]);
-        final int amount;
-        try {
-            amount = args.length == 3 ? Integer.parseInt(args[2]) : 1;
-        } catch (NumberFormatException exception) {
-            throw new CommandWarn("Expected a positive amount");
-        }
+        final int amount = args.length == 3
+            ? CommandArgCompleter.requireInt(args[2], i -> i > 0)
+            : 1;
         if (amount <= 0) throw new CommandWarn("Expected a positive amount");
         run.getCurrentObjective().addProgress(run, amount);
         return true;
