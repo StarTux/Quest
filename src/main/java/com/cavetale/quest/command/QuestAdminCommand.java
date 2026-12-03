@@ -56,7 +56,7 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
             .description("Cancel player quest")
             .completers(
                 CommandArgCompleter.NULL,
-                CommandArgCompleter.supplyList(() -> List.copyOf(plugin.getQuests().getAllQuestIds()))
+                CommandArgCompleter.produceList(this::completeActiveQuests)
             )
             .senderCaller(this::cancel);
         rootNode.addChild("reload").description("Reload quest objectives and player sessions")
@@ -65,10 +65,23 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
             .description("Progress the current objective")
             .completers(
                 CommandArgCompleter.NULL,
-                CommandArgCompleter.supplyList(() -> List.copyOf(plugin.getQuests().getAllQuestIds())),
+                CommandArgCompleter.produceList(this::completeActiveQuests),
                 CommandArgCompleter.integer(i -> i > 0)
             )
             .senderCaller(this::progress);
+    }
+
+    private List<String> completeActiveQuests(final String[] args) {
+        // Core includes the subcommand token before the player name.
+        if (args.length < 2) return List.of();
+        final Player player = Bukkit.getPlayerExact(args[1]);
+        if (player == null) return List.of();
+        final Session session = Session.of(player);
+        if (session == null || !session.isEnabled()) return List.of();
+        return session.getActiveQuests().stream()
+            .map(run -> run.getQuest().getQuestId())
+            .sorted()
+            .toList();
     }
 
     private boolean info(final CommandSender sender, final String[] args) {
