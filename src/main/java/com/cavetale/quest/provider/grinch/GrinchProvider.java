@@ -282,8 +282,7 @@ public final class GrinchProvider implements Listener {
                 if (run == null) continue;
                 final Objective objective = run.getCurrentObjective();
                 final GrinchObjective.ArrowTarget arrow = objective.getCustomData(GrinchObjective.ArrowTarget.class);
-                if (arrow == null) continue;
-                final Location target = arrow.resolve(run);
+                final Location target = arrow != null ? arrow.resolve(run) : null;
                 Component direction = Component.empty();
                 if (target != null && player.getWorld().equals(target.getWorld())) {
                     final Location here = player.getLocation();
@@ -298,6 +297,15 @@ public final class GrinchProvider implements Listener {
                 );
                 final float fraction = (float) run.getCurrentObjectiveProgress().getCount() / objective.getAmount();
                 event.bossbar(PlayerHudPriority.HIGH, title, BossBar.Color.GREEN, BossBar.Overlay.PROGRESS, fraction);
+                return;
+            }
+            for (final Map.Entry<Integer, Quest> day : days.descendingMap().entrySet()) {
+                if (!session.hasCompletedQuest(day.getValue())) continue;
+                final Component title = textOfChildren(
+                    text("Day " + day.getKey(), NamedTextColor.RED, TextDecoration.BOLD),
+                    text(" Complete!", NamedTextColor.WHITE)
+                );
+                event.bossbar(PlayerHudPriority.HIGH, title, BossBar.Color.GREEN, BossBar.Overlay.PROGRESS, 1f);
                 return;
             }
         });

@@ -17,6 +17,8 @@ import java.util.logging.Level;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.entity.Player;
 
 @RequiredArgsConstructor
@@ -167,6 +169,10 @@ public final class PlayerQuest {
             getCurrentObjective().deactivateForPlayer(this);
         } finally {
             if (outcome == QuestOutcome.COMPLETED) {
+                final Player player = getPlayer();
+                if (player != null) {
+                    player.playSound(player, Sound.ENTITY_PLAYER_LEVELUP, SoundCategory.PLAYERS, 0.6f, 1.25f);
+                }
                 new QuestCompleteEvent(this, firstCompletion).callEvent();
             }
         }
