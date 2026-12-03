@@ -29,6 +29,7 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
+import java.util.NavigableMap;
 import java.util.TreeMap;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.bossbar.BossBar;
@@ -66,7 +67,7 @@ public final class GrinchProvider implements Listener {
         Mytems.TURN_LEFT
     );
     private final QuestPlugin plugin;
-    private final Map<Integer, Quest> days = new TreeMap<>();
+    private final NavigableMap<Integer, Quest> days = new TreeMap<>();
 
     public void enable() {
         GrinchCalendar.create().forEach((day, objectives) -> {
@@ -171,7 +172,8 @@ public final class GrinchProvider implements Listener {
                     if (!objective.getTargets().contains(character)) return;
                     if (objective.getAction() == GrinchObjective.Action.TALK) {
                         final long visit = run.getObjectiveVisit();
-                        speak(player, npc, objective.getLines(), character.getDefaultDialogue(), () -> {
+                        final List<String> lines = objective.getLines().isEmpty() ? previousDialogue(run, character, input) : objective.getLines();
+                        speak(player, npc, lines, character.getDefaultDialogue(), () -> {
                             if (player.isOnline() && inWorld(player) && run.getObjectiveVisit() == visit) objective.credit(run, character);
                         });
                     }
@@ -196,8 +198,10 @@ public final class GrinchProvider implements Listener {
                         objective.credit(run, character);
                     }
                 });
-                if (character.getDefaultDialogue() != null) {
-                    speak(player, npc, List.of(), character.getDefaultDialogue(), null);
+                if (plugin.getScripts().getScriptOfPlayer(player) != null) return;
+                final List<String> lines = previousDialogue(player, character, input);
+                if (!lines.isEmpty() || character.getDefaultDialogue() != null) {
+                    speak(player, npc, lines, character.getDefaultDialogue(), null);
                 }
             }
         });
@@ -218,6 +222,32 @@ public final class GrinchProvider implements Listener {
         npc.setCustomData(character);
         character.setNpc(npc);
         return npc;
+    }
+
+    private List<String> previousDialogue(final Player player, final GrinchCharacter character, final QuestFilterInput input) {
+        final Session session = Session.of(player);
+        if (session == null || !session.isEnabled()) return List.of();
+        for (final Quest quest : days.descendingMap().values()) {
+            final PlayerQuest run = session.getPlayerQuest(quest);
+            if (run == null || !run.getQuest().accepts(input)) continue;
+            final List<String> lines = previousDialogue(run, character, input);
+            if (!lines.isEmpty()) return lines;
+        }
+        return List.of();
+    }
+
+    private List<String> previousDialogue(final PlayerQuest run, final GrinchCharacter character, final QuestFilterInput input) {
+        final List<Objective> objectives = run.getQuest().getObjectives();
+        for (int index = run.getProgress().getCurrentObjectiveIndex() - 1; index >= 0; index -= 1) {
+            if (objectives.get(index) instanceof GrinchObjective objective
+                && objective.getAction() == GrinchObjective.Action.TALK
+                && objective.getTargets().contains(character)
+                && !objective.getLines().isEmpty()
+                && objective.accepts(input)) {
+                return objective.getLines();
+            }
+        }
+        return List.of();
     }
 
     private void speak(final Player player, final EntityInstance npc, final List<String> questLines,
