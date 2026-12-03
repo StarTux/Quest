@@ -10,36 +10,38 @@ import org.bukkit.World;
 @Getter
 enum GrinchSite implements GrinchTarget {
 
-    // TODO Add the exact interactive blocks with Vec3i.of(x, y, z). List each intended target once.
-    // ICE points are clickable rink tiles, JUKEBOX is the carolers' record player, and SLED is the kids' pickup spot.
-    // MINIGAMES points identify the individual games and double as their HUD destinations.
-
     PUMPKINS(
         Vec3i.of(254, 71, 322),
         Vec3i.of(148, 67, 252),
         Vec3i.of(391, 67, 243),
         Vec3i.of(270, 114, 255)
     ),
-    STOCKINGS,
-    COCOA,
+    STOCKINGS_COAL(
+        Vec3i.of(246, 83, 204),
+        Vec3i.of(246, 83, 206)
+    ),
+    STOCKINGS_BANANA(295, 90, 266),
+    STOCKINGS_MOREL(296, 90, 266),
+    COCOA(218, 100, 264),
     DECORATIONS,
     ICE,
     GIFTS,
     TREE_LEVER,
     SNOW_LAYERS,
 
-    // TODO Set the air blocks where quest supplies should float. Players must collect the item at every listed point.
-
     SNOWBALL_PICKUP(
         Vec3i.of(179, 152, 423),
         Vec3i.of(180, 145, 445),
         Vec3i.of(168, 159, 435)
     ),
-    SHEARS_PICKUP(Vec3i.of(136, 155, 400)),
-    COAL_PICKUP,
-    BANANA_PICKUP,
-    MOREL_PICKUP,
-    WART_PICKUP,
+    SHEARS_PICKUP(136, 155, 400),
+    COAL_PICKUP(
+        Vec3i.of(138, 155, 406),
+        Vec3i.of(126, 156, 398)
+    ),
+    BANANA_PICKUP(232, 122, 276),
+    MOREL_PICKUP(265, 72, 196),
+    WART_PICKUP(309, 73, 227),
     MACE_PICKUP,
     PEBBLE_PICKUP,
     ROD_PICKUP,
@@ -60,6 +62,10 @@ enum GrinchSite implements GrinchTarget {
 
     GrinchSite(final Vec3i... points) {
         this.points = List.of(points);
+    }
+
+    GrinchSite(final int x, final int y, final int z) {
+        this.points = List.of(Vec3i.of(x, y, z));
     }
 
     @Override

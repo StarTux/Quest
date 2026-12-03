@@ -43,11 +43,11 @@ final class GrinchCalendar {
                  "So swap every sweet for a lump of coal, a banana peel, and a mushroom, that'll teach them how to feel!",
                  "They'll scratch their heads wondering what it could mean, the silliest stockings that Whoville has seen!"),
             pickup("Pick up coal", COAL_PICKUP, ItemStack.of(Material.COAL)),
-            action("Put coal in the stockings", BLOCK, STOCKINGS),
-            pickup("Pick up the Cavendish bananas", BANANA_PICKUP, Mytems.CAVENDISH_BANANA.createItemStack()),
-            action("Add a banana to the stockings", BLOCK, STOCKINGS),
-            pickup("Gather morel mushrooms", MOREL_PICKUP, Mytems.MOREL_MUSHROOM.createItemStack()),
-            action("Add a morel mushroom to the stockings", BLOCK, STOCKINGS)
+            action("Put coal in the stockings", BLOCK, STOCKINGS_COAL),
+            pickup("Pick up the bananas", BANANA_PICKUP, Mytems.CAVENDISH_BANANA.createItemStack()),
+            action("Add a banana to the stockings", BLOCK, STOCKINGS_BANANA),
+            pickup("Gather mushrooms", MOREL_PICKUP, Mytems.MOREL_MUSHROOM.createItemStack()),
+            action("Add a mushroom to the stockings", BLOCK, STOCKINGS_MOREL)
         ));
         days.put(5, List.of(
             talk("Talk to the Grinch", GRINCH,

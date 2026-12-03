@@ -15,6 +15,7 @@ import org.bukkit.SoundCategory;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
+import org.bukkit.entity.ItemFrame;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
 import org.bukkit.event.EventHandler;
@@ -23,6 +24,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import static com.cavetale.quest.provider.grinch.GrinchObjective.Action.*;
@@ -37,10 +39,26 @@ final class GrinchListener implements Listener {
         final Player player = event.getPlayer();
         if (!GrinchProvider.inWorld(player)) return;
         final Block block = event.getClickedBlock();
+        onSiteClick(new QuestFilterInput().player(player).block(block).itemStack(event.getItem()));
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
+    private void onFrameClick(final PlayerInteractEntityEvent event) {
+        if (event.getHand() != EquipmentSlot.HAND || !(event.getRightClicked() instanceof ItemFrame frame)) return;
+        final Player player = event.getPlayer();
+        if (!GrinchProvider.inWorld(player)) return;
+        onSiteClick(new QuestFilterInput().player(player)
+                    .block(frame.getLocation().getBlock())
+                    .entity(frame)
+                    .itemStack(player.getInventory().getItemInMainHand()));
+    }
+
+    private void onSiteClick(final QuestFilterInput input) {
+        final Player player = input.player();
+        final Block block = input.block();
         final Vec3i point = Vec3i.of(block);
-        final QuestFilterInput input = new QuestFilterInput().player(player).block(block).itemStack(event.getItem());
         Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() == FISH) {
+            if (objective.getAction() == FISH && input.entity() == null) {
                 fishAtPier(player, objective, run, block.getLocation());
                 return;
             }
@@ -56,7 +74,7 @@ final class GrinchListener implements Listener {
                         () -> player.sendBlockChange(block.getLocation(), Material.CARVED_PUMPKIN.createBlockData())
                     );
                 }
-                default -> { }
+                default -> player.playSound(block.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1f, 1f);
                 }
                 objective.credit(run, site, point);
                 return;
