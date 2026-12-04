@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
+import java.util.concurrent.ThreadLocalRandom;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
@@ -42,7 +43,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -84,6 +84,7 @@ public final class GrinchProvider implements Listener {
             plugin.getEntities().enableEntityInstance(course == null ? npc : new GrinchSled(course, npc).createBoat(character));
         }
         enableVisitor();
+        enableVillagers();
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getPluginManager().registerEvents(new GrinchListener(plugin), plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::serve, 1L, 20L);
@@ -144,6 +145,29 @@ public final class GrinchProvider implements Listener {
         plugin.getEntities().enableEntityInstance(new EntityInstance(config, spawn, Viewership.global()));
     }
 
+    private void enableVillagers() {
+        final ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (final Vec3i point : GrinchVillagers.SPAWN_POINTS) {
+            final EntityConfig config = new EntityConfig(EntityType.MANNEQUIN);
+            config.setDisplayName(text("Who Villager", NamedTextColor.GREEN));
+            config.protectFromDamage();
+            if (!GrinchVillagers.SKINS.isEmpty()) {
+                final String skin = GrinchVillagers.SKINS.get(random.nextInt(GrinchVillagers.SKINS.size()));
+                config.addEntityData(new EntityProfileData(skin, null));
+            }
+            final String line = GrinchVillagers.DIALOGUE.get(random.nextInt(GrinchVillagers.DIALOGUE.size()));
+            config.addEntityBehavior(new GrinchWanderBehavior(GrinchVillagers.WANDER_RANGE, GrinchVillagers.WANDER_SPEED, true));
+            config.addEntityTrigger(new EntityTrigger() {
+                @Override
+                public void onPlayerClick(final EntityInstance npc, final Player player) {
+                    speak(player, npc, List.of(line), null, null);
+                }
+            });
+            final SpawnLocationConfig spawn = new SpawnLocationConfig(null, WORLD, point.x + 0.5, point.y, point.z + 0.5);
+            plugin.getEntities().enableEntityInstance(new EntityInstance(config, spawn, Viewership.global()));
+        }
+    }
+
     private EntityInstance createNpc(final GrinchCharacter character) {
         final EntityConfig config = new EntityConfig(character.getEntityType());
         config.setDisplayName(character.getDisplayName());
@@ -153,12 +177,7 @@ public final class GrinchProvider implements Listener {
             return true;
         });
         if (character == GrinchCharacter.SKATER_1 || character == GrinchCharacter.SKATER_2 || character == GrinchCharacter.SKATER_3) {
-            config.addEntityData(entity -> {
-                if (!(entity instanceof Mannequin skater)) return false;
-                skater.setImmovable(false);
-                return true;
-            });
-            config.addEntityBehavior(new GrinchSkateBehavior());
+            config.addEntityBehavior(new GrinchWanderBehavior(6.0, 0.18, false));
         } else if (character.getCourse() == null) {
             config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
             config.addEntityBehavior(new EntityRevertBehavior(2));

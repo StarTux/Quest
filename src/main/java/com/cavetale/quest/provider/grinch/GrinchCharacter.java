@@ -307,6 +307,62 @@ enum GrinchCharacter implements GrinchTarget {
         new EntityDataScale(0.75)
     ),
 
+    COCOA_VENDOR(
+        text("Cocoa Vendor", NamedTextColor.RED),
+        EntityType.MANNEQUIN,
+        214.49, 99.19, 264.48, 90.97f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJkYzE2Nzc3ZjRiZDFjYzViMTUzMWNhYWI5NzUxMTA4MmU1ZDk5NDg0NjA0NWU3M2MyZWY4YWZjZDk3MmYifX19",
+        "Cocoa fresh off the stove! A pinch of cinnamon will keep you warm all the way home."
+    ),
+
+    KISSING_WHO_1(
+        text("Who in Love", NamedTextColor.LIGHT_PURPLE),
+        EntityType.MANNEQUIN,
+        252.47, 93.00, 292.48, 179.70f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTcyYTUxNzY0NDFmNzI2NzFiN2U4OWU1YzU1ODNlYjVjZmJkMWI3NTViOGI1YzE2Yjk1NWZjMGVjNDA3NjU3MSIsIm1ldGFkYXRhIjp7Im1vZGVsIjoic2xpbSJ9fX19",
+        "We meet under this mistletoe every Christmas. This year I got here first!"
+    ),
+
+    KISSING_WHO_2(
+        text("Who in Love", NamedTextColor.LIGHT_PURPLE),
+        EntityType.MANNEQUIN,
+        252.49, 93.00, 291.49, -0.79f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzQyMGIzM2M5NWU3YWE5YzQ1MzZjNjExZjE0Y2Q0M2U1ZGVkNDU5ZmM3NDNhN2RiZjM0Yjg5ZWYyOGM5NDFlNiIsIm1ldGFkYXRhIjp7Im1vZGVsIjoic2xpbSJ9fX19",
+        "I'd have got here first, but I stopped to make sure we had enough cocoa for two."
+    ),
+
+    PRODUCE_VENDOR(
+        text("Produce Shopkeeper", NamedTextColor.RED),
+        EntityType.MANNEQUIN,
+        241.43, 120.00, 282.30, 8.11f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTIwNWMxYTg1OTI5ODMyYjExOGI2MmEzNTJlZmEwOWRiNGZjMDM1YWE0NGFhYzY2MDA1OWMwZmRlNTc5ZmRlIn19fQ",
+        "Apples for the pie, carrots for the reindeer. Mind you keep the two baskets straight!"
+    ),
+
+    FLOWER_VENDOR(
+        text("Flower Shopkeeper", NamedTextColor.GREEN),
+        EntityType.MANNEQUIN,
+        234.73, 121.06, 277.45, 61.75f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTFlMmFmYTlkNmM1YTEwYTYxYWZkMzA4YTc3ZTI5N2ZhNDFlYTY0NDJmOTBjNjdlYTAxZmQzNGMxMGExYTBkOSIsIm1ldGFkYXRhIjp7Im1vZGVsIjoic2xpbSJ9fX19",
+        "A little bunch of winter roses will brighten the table clear through Christmas dinner."
+    ),
+
+    PASTRY_VENDOR(
+        text("Pastry Chef", NamedTextColor.RED),
+        EntityType.MANNEQUIN,
+        225.81, 124.06, 260.47, 92.48f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzhlMzdhMDU5OTYxZmIxNWE0ZTAyYjk3OGZiYmUxOTI5NWRjZDliNDVhM2MwNWJmY2Q2ZjEyMzhiZDIzIn19fQ",
+        "The gingerbread is still warm. I always bake the crooked stars first, so there's something to nibble."
+    ),
+
+    WREATH_VENDOR(
+        text("Wreath Shopkeeper", NamedTextColor.RED),
+        EntityType.MANNEQUIN,
+        225.87, 125.00, 252.01, 89.18f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjdjMzY4NWRhMmQ2NDZhZGU0Y2Y1YzcxZDk2ODdmMjI3M2U5Njg2ODQ4ZDZmZDUzMDc0YWY5YTM3M2MyZDRlNSIsIm1ldGFkYXRhIjp7Im1vZGVsIjoic2xpbSJ9fX19",
+        "Fresh pine and red ribbon. Give this wreath a sniff and tell me it smells like anything but Christmas."
+    ),
+
     ;
 
     private final Component displayName;
