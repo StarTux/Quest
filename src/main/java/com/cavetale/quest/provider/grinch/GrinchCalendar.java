@@ -1,10 +1,12 @@
 package com.cavetale.quest.provider.grinch;
 
+import com.cavetale.core.struct.Vec3i;
 import com.cavetale.mytems.Mytems;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import org.bukkit.Material;
+import org.bukkit.event.block.Action;
 import org.bukkit.inventory.ItemStack;
 import static com.cavetale.quest.provider.grinch.GrinchCharacter.*;
 import static com.cavetale.quest.provider.grinch.GrinchObjective.Action.*;
@@ -73,7 +75,7 @@ final class GrinchCalendar {
             pickup("Pick up the mace", MACE_PICKUP, ItemStack.of(Material.MACE)),
             new GrinchMaterialBlockObjective(
                 "Tangle the <sprite:\"minecraft:blocks\":block/red_glazed_terracotta> decorations with the mace",
-                10, Material.RED_GLAZED_TERRACOTTA
+                10, Action.LEFT_CLICK_BLOCK, Material.RED_GLAZED_TERRACOTTA
             ),
             talk("Return to Mount Crumpit", GRINCH,
                  "Ooh, what a blast, that was wonderful fun, the finest mean prank that I ever have done!",
@@ -84,7 +86,10 @@ final class GrinchCalendar {
                  "The <aqua>ice rink</aqua> is crowded with skaters in rows, gliding and giggling on their tippy-toes!",
                  "Go throw down some <gold>pebbles</gold> all over the ice, and wreck their smooth skating, it'll be awfully nice!"),
             pickup("Gather a handful of pebbles", PEBBLE_PICKUP, ItemStack.of(Material.FLINT)),
-            action("Click the rink to scatter the pebbles", BLOCK, ICE),
+            new GrinchMaterialBlockObjective(
+                "Right-click ice to scatter the pebbles",
+                1, Action.RIGHT_CLICK_BLOCK, Material.ICE, Material.BLUE_ICE, Material.PACKED_ICE
+            ).goal(Vec3i.of(372, 66, 313)),
             talk("Talk to the skaters", List.of(SKATER_1, SKATER_2, SKATER_3),
                  "<gold>Pebbles</gold> on the ice? Perfect, now we've got pucks!",
                  "Grab your sticks, everyone, it's <green>hockey time</green>!")

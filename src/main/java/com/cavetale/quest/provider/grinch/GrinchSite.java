@@ -23,7 +23,6 @@ enum GrinchSite implements GrinchTarget {
     STOCKINGS_BANANA(295, 90, 266),
     STOCKINGS_MOREL(296, 90, 266),
     COCOA(218, 100, 264),
-    ICE,
     GIFTS,
     TREE_LEVER,
     SNOW_LAYERS,
@@ -42,7 +41,13 @@ enum GrinchSite implements GrinchTarget {
     MOREL_PICKUP(265, 72, 196),
     WART_PICKUP(309, 73, 227),
     MACE_PICKUP(132, 160, 406),
-    PEBBLE_PICKUP,
+    PEBBLE_PICKUP(
+        Vec3i.of(287, 64, 332),
+        Vec3i.of(320, 64, 362),
+        Vec3i.of(344, 64, 353),
+        Vec3i.of(356, 63, 301),
+        Vec3i.of(378, 64, 288)
+    ),
     ROD_PICKUP,
     RECORD_PICKUP,
     NOTICE_PICKUP,

@@ -41,13 +41,15 @@ final class GrinchListener implements Listener {
         final Block block = event.getClickedBlock();
         if (block == null) return;
         final QuestFilterInput input = new QuestFilterInput().player(player).block(block).itemStack(event.getItem());
-        if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
+        final Action action = event.getAction();
+        if (action == Action.LEFT_CLICK_BLOCK || action == Action.RIGHT_CLICK_BLOCK) {
             Session.forEachMatchingObjective(player, GrinchMaterialBlockObjective.class, input, (objective, run) -> {
-                if (objective.creditBlock(run, block)) {
+                if (objective.creditBlock(run, action, block)) {
                     player.playSound(block.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1f, 1f);
                 }
             });
-        } else if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
+        }
+        if (action == Action.RIGHT_CLICK_BLOCK) {
             onSiteClick(input);
         }
     }
