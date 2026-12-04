@@ -125,8 +125,8 @@ public final class GrinchProvider implements Listener {
         final String texture = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzRmNGIzYjQ4NzkwNWEwZjA5NjYzMmQxODM1MmNmNGNkNjc3MGI4ZWExMmMwMWZiYTdiMGE2NzQ2MjI0YTE2NCJ9fX0=";
         final double scale = 1.25;
         final List<String> dialogue = List.of(
-            "Ho ho ho. Merry Christmas!",
-            "Enter this portal to enter Whoville and find one new adventure every day until Christmas!"
+            "Ho ho ho. <red>Merry Christmas</red>!",
+            "Enter this <green>portal</green> to enter <gold>Whoville</gold> and find <red>one new adventure every day</red> until Christmas!"
         );
         final EntityConfig config = new EntityConfig(EntityType.MANNEQUIN);
         config.setDisplayName(text("Santa", NamedTextColor.RED));
@@ -146,7 +146,7 @@ public final class GrinchProvider implements Listener {
 
     private EntityInstance createNpc(final GrinchCharacter character) {
         final EntityConfig config = new EntityConfig(character.getEntityType());
-        config.setDisplayName(text(character.getDisplayName()));
+        config.setDisplayName(character.getDisplayName());
         config.protectFromDamage();
         config.addEntityData(entity -> {
             if (entity instanceof Mob mob) mob.setAware(false);

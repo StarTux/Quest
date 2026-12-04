@@ -10,17 +10,20 @@ import com.cavetale.quest.entity.data.EntityDataScale;
 import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Wolf;
+import static net.kyori.adventure.text.Component.text;
 
 /** Each character has one spawn point. Supply the missing placements as the map is built. */
 @Getter
 enum GrinchCharacter implements GrinchTarget {
     GRINCH(
-        "Grinch",
+        text("Grinch", NamedTextColor.GREEN),
         EntityType.MANNEQUIN,
         152.5, 161, 396.5, 116f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzJhYzdjMjhiZDBkMDQyMjM4MzlhN2Q3YzM4MzQ0Y2Y1YTU0NGZhMTY0M2M1YTUxZjllODQ2MDQ2NThjNjcifX19",
@@ -29,7 +32,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     MAX(
-        "Max",
+        text("Max", NamedTextColor.GOLD),
         EntityType.WOLF,
         151.5, 161.5, 398.5, 143f,
         null,
@@ -44,7 +47,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     CINDY(
-        "Cindy Lou Who",
+        text("Cindy Lou Who", NamedTextColor.LIGHT_PURPLE),
         EntityType.MANNEQUIN,
         332.5, 64, 338.5, 180f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGU1MGVjMTdhYjg0MTZmODEyMjEyMDk1ZjY4M2JiMzkwZDY5MmIyNTE2OGQ1OTIwYWVkM2Y5MWFkYjgwNGM3YiJ9fX0=",
@@ -53,7 +56,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     KID_1(
-        "Sledding Who-kid",
+        text("Sledding Who-kid", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         199.5, 139, 445.5, -75f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjVjNTU1NWYwMzRiOWJkMzA5ZDcyOTAzYmU4ODU4YzgwMDM2NmFhZmJjZTg1ODU1MmRlNTQzNWI4ZTk2NjdjNCJ9fX0=",
@@ -62,7 +65,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     KID_2(
-        "Sledding Who-kid",
+        text("Sledding Who-kid", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         196.5, 141, 436.5, -120f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjA2ZTJhMjcwMmZiMzM1OWY4YTZiYjA3YmE3Yzk5MzFiOTU2Y2ZjODc1MWUyYzc1ODFhZjhkMmE1MmNiZTY3OSJ9fX0=",
@@ -71,7 +74,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     KID_3(
-        "Sledding Who-kid",
+        text("Sledding Who-kid", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         197.5, 140, 440.5, -88f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzI5NDAxMTdjN2EzNWNhZWMyNGVlZjAwZGE3NjFiNWMxMTQ4MWQxNzZkZjU3MTgwMjAzZmI0NGI0ZDMyMWFiMSJ9fX0=",
@@ -80,7 +83,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     COCOA_DRINKER_1(
-        "Who Cocoa Drinker",
+        text("Who Cocoa Drinker", NamedTextColor.GOLD),
         EntityType.MANNEQUIN,
         211.5, 99, 267.5, -118f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2MxZDZkMjU5NmZmZjEyMDYxOTAwNzVjMTJmMTQ1NDhlMTVmMjVkNjU1YmYwMjRkZTE3N2RiZmM1NDhiNzkzOCJ9fX0=",
@@ -89,7 +92,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     COCOA_DRINKER_2(
-        "Who Cocoa Drinker",
+        text("Who Cocoa Drinker", NamedTextColor.GOLD),
         EntityType.MANNEQUIN,
         208.52, 99.00, 264.07, -85.81f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzUwZDliYWVhN2VlYjJmYTY2OGQ1NmJmNWQ4ODY0MTQ1ODg5YjgxODJiOGI5OGIyZjA2NGUxNDk1ZDg1YmFhNiJ9fX0=",
@@ -98,7 +101,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     COCOA_DRINKER_3(
-        "Who Cocoa Drinker",
+        text("Who Cocoa Drinker", NamedTextColor.GOLD),
         EntityType.MANNEQUIN,
         211.46, 99.00, 260.98, -7.77f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2I0M2I0ODc0ZDg2M2FmYzcwNjY5NjJmOGNkNjY4MjQxYTVkN2MwMTJmMzRmMjAwYjFjNWUzODMyMzlmZmRjNSJ9fX0=",
@@ -107,7 +110,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     SKATER_1(
-        "Who Skater",
+        text("Who Skater", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         371.55, 66.00, 314.58, 0.25f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjE2NTU0MWY1MzczMDI2YjgyYjBlYTUwNDU3OTVhM2FhYWE4ZDI2MDMxMGQyYmZlMzA1ZWQ3YjRhNWNiNzg0NiJ9fX0=",
@@ -116,7 +119,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     SKATER_2(
-        "Who Skater",
+        text("Who Skater", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         365.11, 66.00, 316.90, -26.44f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGIyMDk3NTJlMTQ3YWY0MThhYTFhYjg1YTA2MWE5YjgzNDg3YzAwNGNhOTVlYjY0MWI0YTFlODkwM2Q5ODc0ZSJ9fX0=",
@@ -125,7 +128,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     SKATER_3(
-        "Who Skater",
+        text("Who Skater", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         380.55, 66.00, 302.03, 13.98f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTRmOGRmN2IxOWFmMWFiMTYxYzZiNWE4ZjY5ZGFjZjdhMzdiOThmNGUwZmQ4NTYzNzc4YmY0NDgwZWNmNjJiZCJ9fX0=",
@@ -134,7 +137,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     GIFT_SHOPKEEPER(
-        "Gift Shopkeeper",
+        text("Gift Shopkeeper", NamedTextColor.RED),
         EntityType.MANNEQUIN,
         228.48, 122.00, 271.48, 46.38f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFjZDg2NTY0ZTMwOGJiOGZjOWJjNzY1MzA4ZTJmZTUxYjYxZTAyYmM0MDM4MDQ0ODYyMDk2ZGIxNDk1OTg5NSJ9fX0=",
@@ -142,7 +145,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     STATIONERY_SHOPKEEPER(
-        "Stationery Shopkeeper",
+        text("Stationery Shopkeeper", NamedTextColor.GREEN),
         EntityType.MANNEQUIN,
         228.51, 126.00, 244.52, 92.14f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzNlZTE1YTc2ZWJjZDhiOTc1NmY2ZjE1NWVhMWNjMzVkMDlkNjhkMGYzMmMyYzUwMjkwMDY2ZTY3NDhjOGI4YiJ9fX0=",
@@ -150,7 +153,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     OLD_LADY_1(
-        "Old Who",
+        text("Old Who", NamedTextColor.LIGHT_PURPLE),
         EntityType.MANNEQUIN,
         233.39, 65.00, 195.47, 171.92f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzAyMTJjMDIzYTNlNmViMjAyOTRlOGFhMjhjOGRlOWM0Yjg2ODNhYzRkYTc1ZjEzY2I0Mzg3NTdjYTEzMTkxNyJ9fX0=",
@@ -158,7 +161,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     OLD_LADY_2(
-        "Old Who",
+        text("Old Who", NamedTextColor.LIGHT_PURPLE),
         EntityType.MANNEQUIN,
         278.50, 64.00, 331.50, -22.55f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGZlZDNiYWVhNGFhMjlmOTcyMzAwZjEzMmU2MmI2M2I5Y2NhZjFlMGM4OTAyNjcxYjA5ZWQyNTY5NWNlZGY0OSJ9fX0=",
@@ -166,7 +169,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     OLD_LADY_3(
-        "Old Lady 3",
+        text("Old Lady 3", NamedTextColor.LIGHT_PURPLE),
         EntityType.MANNEQUIN,
         240.59, 104.00, 224.57, 158.70f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjMxMTdkNWZmYzQ2ZDY5OTdkYTgyYWQyOWE1YTU2ZDljZWJiNGYyMTA1NGVkOTc3NDE0NzUwM2E4Njk5NjUyMiJ9fX0=",
@@ -174,7 +177,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     FISHERMAN(
-        "Who Fisherman",
+        text("Who Fisherman", NamedTextColor.AQUA),
         EntityType.MANNEQUIN,
         358.54, 64.00, 265.17, 90.54f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjFiZWVjNjMwNjJmNzI1MDU1ZWEyZmZmYThlZjUwYjE1Y2Q1ZDYwMzg5ZWJmYzBiNTU2NzkzYjMyMDk3OTAwZiJ9fX0=",
@@ -182,7 +185,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     MOUNTAIN_GOAT_1(
-        "Mountain Goat",
+        text("Mountain Goat", NamedTextColor.YELLOW),
         EntityType.GOAT,
         164.93, 177.50, 416.48, -62.28f,
         null,
@@ -190,7 +193,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     MOUNTAIN_GOAT_2(
-        "Mountain Goat",
+        text("Mountain Goat", NamedTextColor.YELLOW),
         EntityType.GOAT,
         102.83, 227.50, 394.98, -93.80f,
         null,
@@ -198,7 +201,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     MOUNTAIN_GOAT_3(
-        "Mountain Goat",
+        text("Mountain Goat", NamedTextColor.YELLOW),
         EntityType.GOAT,
         81.87, 254.50, 428.28, -130.91f,
         null,
@@ -206,7 +209,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     NEIGHBOUR(
-        "Who Neighbour",
+        text("Who Neighbour", NamedTextColor.GREEN),
         EntityType.MANNEQUIN,
         189.57, 64.00, 288.44, -86.43f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjQxYjhmMzA5Nzc0MGFiNmIzMTU4MjUzNDc5Njk2MDAzMTA1NzNlZWUzODEwOWZlZmUzMDUwNDUxMDc4Zjk4OSJ9fX0=",
@@ -214,7 +217,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     MAYOR(
-        "Mayor",
+        text("Mayor", NamedTextColor.GOLD),
         EntityType.MANNEQUIN,
         251.50, 139.00, 253.50, 0f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM1MWE0N2NlZTEwOTJiYmUwN2M5NDViMmU0NzkyODRkMGI1OTI0NDUwOGNjYjI5YjRiOTc5ZTIzZGQ2NmMxMyJ9fX0=",
@@ -222,7 +225,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     CAROLER_1(
-        "Who Caroler",
+        text("Who Caroler", NamedTextColor.RED),
         EntityType.MANNEQUIN,
         345.47, 64.00, 281.44, 0f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
@@ -231,7 +234,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     CAROLER_2(
-        "Who Caroler",
+        text("Who Caroler", NamedTextColor.RED),
         EntityType.MANNEQUIN,
         348.42, 66.00, 280.45, 0f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
@@ -240,7 +243,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     CAROLER_3(
-        "Who Caroler",
+        text("Who Caroler", NamedTextColor.RED),
         EntityType.MANNEQUIN,
         341.49, 64.00, 284.44, 132.74f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
@@ -249,7 +252,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     CAROLER_4(
-        "Who Caroler",
+        text("Who Caroler", NamedTextColor.RED),
         EntityType.MANNEQUIN,
         338.50, 67.00, 294.50, -178.45f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
@@ -258,7 +261,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     CAROLER_5(
-        "Who Caroler",
+        text("Who Caroler", NamedTextColor.RED),
         EntityType.MANNEQUIN,
         341.50, 66.00, 293.50, -179.72f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzFjOTFkOTk0N2U2YWMwMmQ4YWU4Y2JlNjQzMTExZjM3ZDQzYjlhYmM2YmMyMDM4ODQyODRjZjUwYmY1ZDg5MiJ9fX0=",
@@ -267,7 +270,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     POSTMASTER(
-        "Postmaster",
+        text("Postmaster", NamedTextColor.GREEN),
         EntityType.MANNEQUIN,
         309.55, 64.00, 275.49, -90f,
         "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTJhNWU5NDJjNjFiNjI0Nzk3MmMwOGY2ZDU1MjYxNGIxOGVlZWE3OWM4MjMwNTBiNWQ4YTNmMGUxMWFiMDNlMyJ9fX0",
@@ -275,7 +278,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     REINDEER_1(
-        "Reindeer",
+        text("Reindeer", NamedTextColor.GOLD),
         EntityType.HORSE,
         450.61, 76.00, 363.01, 141.31f,
         null,
@@ -285,7 +288,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     REINDEER_2(
-        "Reindeer",
+        text("Reindeer", NamedTextColor.GOLD),
         EntityType.HORSE,
         440.66, 70.13, 153.60, 67.59f,
         null,
@@ -295,7 +298,7 @@ enum GrinchCharacter implements GrinchTarget {
     ),
 
     REINDEER_3(
-        "Reindeer",
+        text("Reindeer", NamedTextColor.GOLD),
         EntityType.HORSE,
         297.53, 69.37, 458.57, 158.60f,
         null,
@@ -306,7 +309,7 @@ enum GrinchCharacter implements GrinchTarget {
 
     ;
 
-    private final String displayName;
+    private final Component displayName;
     private final EntityType entityType;
     private final double x;
     private final double y;
@@ -319,11 +322,11 @@ enum GrinchCharacter implements GrinchTarget {
     @Setter private EntityInstance npc;
 
     /** Unplaced character, pending map coordinates. */
-    GrinchCharacter(final String name, final EntityType type, final String dialogue) {
+    GrinchCharacter(final Component name, final EntityType type, final String dialogue) {
         this(name, type, Double.NaN, Double.NaN, Double.NaN, 0f, null, dialogue);
     }
 
-    GrinchCharacter(final String name, final EntityType type,
+    GrinchCharacter(final Component name, final EntityType type,
                     final double x, final double y, final double z, final float yaw,
                     final String texture, final String dialogue,
                     final EntityData... entityData) {
