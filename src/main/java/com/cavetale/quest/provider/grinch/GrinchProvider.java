@@ -156,7 +156,8 @@ public final class GrinchProvider implements Listener {
                 config.addEntityData(new EntityProfileData(skin, null));
             }
             final String line = GrinchVillagers.DIALOGUE.get(random.nextInt(GrinchVillagers.DIALOGUE.size()));
-            config.addEntityBehavior(new GrinchWanderBehavior(GrinchVillagers.WANDER_RANGE, GrinchVillagers.WANDER_SPEED, true));
+            final GrinchWanderBehavior wandering = new GrinchWanderBehavior(GrinchVillagers.WANDER_RANGE, GrinchVillagers.WANDER_SPEED, true);
+            config.addEntityBehavior(wandering);
             config.addEntityTrigger(new EntityTrigger() {
                 @Override
                 public void onPlayerClick(final EntityInstance npc, final Player player) {
@@ -164,7 +165,9 @@ public final class GrinchProvider implements Listener {
                 }
             });
             final SpawnLocationConfig spawn = new SpawnLocationConfig(null, WORLD, point.x + 0.5, point.y, point.z + 0.5);
-            plugin.getEntities().enableEntityInstance(new EntityInstance(config, spawn, Viewership.global()));
+            final EntityInstance npc = new EntityInstance(config, spawn, Viewership.global());
+            npc.setCustomData(wandering);
+            plugin.getEntities().enableEntityInstance(npc);
         }
     }
 
@@ -176,9 +179,14 @@ public final class GrinchProvider implements Listener {
             if (entity instanceof Mob mob) mob.setAware(false);
             return true;
         });
+        final GrinchWanderBehavior skating;
         if (character == GrinchCharacter.SKATER_1 || character == GrinchCharacter.SKATER_2 || character == GrinchCharacter.SKATER_3) {
-            config.addEntityBehavior(new GrinchWanderBehavior(6.0, 0.18, false));
-        } else if (character.getCourse() == null) {
+            skating = new GrinchWanderBehavior(6.0, 0.18, false);
+            config.addEntityBehavior(skating);
+        } else {
+            skating = null;
+        }
+        if (skating == null && character.getCourse() == null) {
             config.addEntityBehavior(new EntityLookAtPlayerBehavior(1));
             config.addEntityBehavior(new EntityRevertBehavior(2));
         }
@@ -239,6 +247,7 @@ public final class GrinchProvider implements Listener {
         );
         final EntityInstance npc = new EntityInstance(config, spawn, Viewership.global());
         npc.setCustomData(character);
+        if (skating != null) npc.setCustomData(skating);
         character.setNpc(npc);
         return npc;
     }
@@ -280,7 +289,10 @@ public final class GrinchProvider implements Listener {
             script.addEntry(new ScriptConfig.SpeakEntry(true, bubble, npc.getSpeaker()));
         }
         if (onFinish != null) script.addEntry(new ScriptConfig.RunnableEntry(onFinish));
-        plugin.getScripts().enableScript(new Script(script, Viewership.single(player)));
+        final Script dialogue = new Script(script, Viewership.single(player));
+        plugin.getScripts().enableScript(dialogue);
+        final GrinchWanderBehavior movement = npc.getCustomData(GrinchWanderBehavior.class);
+        if (movement != null && !dialogue.isDisabled()) movement.pauseForDialogue(dialogue);
     }
 
     /** Call on the server thread when the player wins the day 24 game at this map point. */

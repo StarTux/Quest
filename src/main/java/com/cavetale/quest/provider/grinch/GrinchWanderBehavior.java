@@ -3,6 +3,9 @@ package com.cavetale.quest.provider.grinch;
 import com.cavetale.quest.config.SpawnLocationConfig;
 import com.cavetale.quest.entity.EntityInstance;
 import com.cavetale.quest.entity.behavior.EntityBehavior;
+import com.cavetale.quest.script.Script;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
@@ -15,6 +18,7 @@ final class GrinchWanderBehavior implements EntityBehavior {
     private final double range;
     private final double speed;
     private final boolean pauseBetweenWalks;
+    private final List<Script> dialogues = new ArrayList<>();
     private double targetX;
     private double targetZ;
     private double moveX;
@@ -23,6 +27,10 @@ final class GrinchWanderBehavior implements EntityBehavior {
     private int pauseTicks;
     private float pauseYaw;
     private float glanceYaw;
+
+    void pauseForDialogue(final Script dialogue) {
+        dialogues.add(dialogue);
+    }
 
     @Override
     public int getPriority() {
@@ -43,6 +51,14 @@ final class GrinchWanderBehavior implements EntityBehavior {
             moveX = 0.0;
             moveZ = 0.0;
             instance.despawn();
+            return true;
+        }
+
+        dialogues.removeIf(Script::isDisabled);
+        if (!dialogues.isEmpty()) {
+            moveX = 0.0;
+            moveZ = 0.0;
+            mannequin.setVelocity(mannequin.getVelocity().setX(0).setZ(0));
             return true;
         }
 
