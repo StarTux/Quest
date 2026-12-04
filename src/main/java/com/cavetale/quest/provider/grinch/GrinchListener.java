@@ -35,11 +35,21 @@ final class GrinchListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
     private void onClick(final PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND || event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getHand() != EquipmentSlot.HAND) return;
         final Player player = event.getPlayer();
         if (!GrinchProvider.inWorld(player)) return;
         final Block block = event.getClickedBlock();
-        onSiteClick(new QuestFilterInput().player(player).block(block).itemStack(event.getItem()));
+        if (block == null) return;
+        final QuestFilterInput input = new QuestFilterInput().player(player).block(block).itemStack(event.getItem());
+        if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
+            Session.forEachMatchingObjective(player, GrinchMaterialBlockObjective.class, input, (objective, run) -> {
+                if (objective.creditBlock(run, block)) {
+                    player.playSound(block.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1f, 1f);
+                }
+            });
+        } else if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
+            onSiteClick(input);
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)

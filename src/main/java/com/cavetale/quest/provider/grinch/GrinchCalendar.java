@@ -71,7 +71,10 @@ final class GrinchCalendar {
                  "Go down into <gold>Whoville</gold>? Now that's not half-bad, a wickedly wonderful plan to be had!",
                  "We'll <green>tangle their tinsel</green> in terrible knots, and smear all their shiny <red>red baubles</red> with spots!"),
             pickup("Pick up the mace", MACE_PICKUP, ItemStack.of(Material.MACE)),
-            action("Tangle the decorations with the mace", BLOCK, DECORATIONS),
+            new GrinchMaterialBlockObjective(
+                "Tangle the <sprite:\"minecraft:blocks\":block/red_glazed_terracotta> decorations with the mace",
+                10, Material.RED_GLAZED_TERRACOTTA
+            ),
             talk("Return to Mount Crumpit", GRINCH,
                  "Ooh, what a blast, that was wonderful fun, the finest mean prank that I ever have done!",
                  "Though knowing those Whos, they'll just bag it and dump it, right onto my doorstep atop of <aqua>Mount Crumpit</aqua>!")

@@ -24,17 +24,22 @@ class GrinchObjective extends Objective {
 
     GrinchObjective(final String title, final Action action, final List<String> lines,
                     final GrinchTarget... targets) {
-        super(switch (action) {
+        this(title, action, lines, switch (action) {
         case TALK -> 1;
         case FISH -> 2;
         default -> Math.max(1, Arrays.stream(targets).mapToInt(GrinchTarget::targetCount).sum());
-        });
-        this.descriptionTemplate = title;
+        }, targets);
         if (targets.length == 0) throw new IllegalArgumentException("Objective needs a target");
+        setCustomData(ArrowTarget.class, this::nextLocation);
+    }
+
+    GrinchObjective(final String title, final Action action, final List<String> lines, final int amount,
+                    final GrinchTarget... targets) {
+        super(amount);
+        this.descriptionTemplate = title;
         this.targets = List.of(targets);
         this.action = action;
         this.lines = lines;
-        setCustomData(ArrowTarget.class, this::nextLocation);
     }
 
     private Location nextLocation(final PlayerQuest run) {
@@ -73,11 +78,15 @@ class GrinchObjective extends Objective {
     }
 
     private void credit(final PlayerQuest run, final GrinchTarget target, final int index) {
-        if (!run.isActive() || run.getCurrentObjective() != this || !GrinchProvider.inWorld(run.getPlayer())) return;
         if (!targets.contains(target) || index < 0 || index >= target.targetCount()) return;
-        final String progressKey = target.progressKey(index);
-        if (visited(run, progressKey)) return;
+        credit(run, target.progressKey(index));
+    }
+
+    final boolean credit(final PlayerQuest run, final String progressKey) {
+        if (!run.isActive() || run.getCurrentObjective() != this || !GrinchProvider.inWorld(run.getPlayer())) return false;
+        if (visited(run, progressKey)) return false;
         run.getCurrentObjectiveProgress().setInteger(progressKey, 1);
         addProgress(run, 1);
+        return true;
     }
 }
