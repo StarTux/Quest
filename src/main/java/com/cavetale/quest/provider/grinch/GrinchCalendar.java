@@ -153,7 +153,9 @@ final class GrinchCalendar {
                  "<gold>Max</gold> won't touch his dinner, he's pouting, it's true, but he's fine, it's all drama, just something to do!",
                  "Go <green>rummage my cupboards</green>, my cellar, my shelf, and <red>find him some food</red>, so I don't have to myself!"),
             action("Search the lair for food Max will eat", BLOCK, LAIR_FOOD),
-            action("Feed Max the food from the lair", NPC, MAX),
+            talk("Feed Max the food", MAX,
+                 "Arf-arf woof!",
+                 "Om nom nom..."),
             talk("Return to the Grinch", GRINCH,
                  "Well, would you look at that, he's cleaned out his bowl, I'll admit that it warms an old Grinch's cold soul!")
         ));

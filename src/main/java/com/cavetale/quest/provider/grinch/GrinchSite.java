@@ -51,7 +51,11 @@ enum GrinchSite implements GrinchTarget {
     ROD_PICKUP(131, 159, 403),
     RECORD_PICKUP,
     NOTICE_PICKUP,
-    LAIR_FOOD,
+    LAIR_FOOD(
+        Vec3i.of(142, 160, 403),
+        Vec3i.of(129, 160, 406),
+        Vec3i.of(135, 156, 408)
+    ),
     DOORSTEP,
     JUKEBOX,
     MAIL,
