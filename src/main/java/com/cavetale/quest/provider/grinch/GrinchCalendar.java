@@ -164,7 +164,7 @@ final class GrinchCalendar {
                  "I'm making a very special <gold>Christmas card</gold> for someone who lives way up in the cold, and I need your help!.",
                  "I think about him every Christmas, and I hope he has the best holiday ever.",
                  "Can you collect some <aqua>snowflakes</aqua> and maybe some <green>fur</green> for me to glue on?"),
-            action("Collect snowflakes for Cindy's card", BLOCK, SNOW_LAYERS),
+            pickup("Collect snowflakes for Cindy's card", SNOWFLAKES, Mytems.SNOWFLAKE.createItemStack()),
             talk("Ask Max for a tuft of fur", MAX, "Wroof!")
         ));
         days.put(16, List.of(

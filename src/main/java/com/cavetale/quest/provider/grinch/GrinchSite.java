@@ -25,7 +25,13 @@ enum GrinchSite implements GrinchTarget {
     COCOA(218, 100, 264),
     GIFTS,
     TREE_LEVER(252, 137, 299),
-    SNOW_LAYERS,
+    SNOWFLAKES(
+        Vec3i.of(367, 66, 328),
+        Vec3i.of(351, 71, 332),
+        Vec3i.of(327, 66, 312),
+        Vec3i.of(292, 64, 333),
+        Vec3i.of(278, 71, 380)
+    ),
 
     SNOWBALL_PICKUP(
         Vec3i.of(179, 152, 423),
