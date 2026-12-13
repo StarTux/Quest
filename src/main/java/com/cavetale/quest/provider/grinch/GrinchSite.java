@@ -62,7 +62,7 @@ enum GrinchSite implements GrinchTarget {
         Vec3i.of(129, 160, 406),
         Vec3i.of(135, 156, 408)
     ),
-    DOORSTEP,
+    DOORSTEP(143, 159, 399),
     JUKEBOX,
     MAIL,
     SACK,
