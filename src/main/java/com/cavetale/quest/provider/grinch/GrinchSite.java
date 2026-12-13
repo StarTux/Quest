@@ -24,7 +24,7 @@ enum GrinchSite implements GrinchTarget {
     STOCKINGS_MOREL(296, 90, 266),
     COCOA(218, 100, 264),
     GIFTS,
-    TREE_LEVER,
+    TREE_LEVER(252, 137, 299),
     SNOW_LAYERS,
 
     SNOWBALL_PICKUP(
