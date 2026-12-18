@@ -216,6 +216,14 @@ enum GrinchCharacter implements GrinchTarget {
         "We take turns shovelling the path. Whichever of us wakes up first gets the easy half."
     ),
 
+    NEIGHBOUR_2(
+        text("Who Neighbour", NamedTextColor.GREEN),
+        EntityType.MANNEQUIN,
+        346.46, 63.00, 250.53, 0f,
+        "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTRmOGRmN2IxOWFmMWFiMTYxYzZiNWE4ZjY5ZGFjZjdhMzdiOThmNGUwZmQ4NTYzNzc4YmY0NDgwZWNmNjJiZCJ9fX0=",
+        "We always celebrate Christmas together. This one over there is from my neighbour."
+    ),
+
     MAYOR(
         text("Mayor", NamedTextColor.GOLD),
         EntityType.MANNEQUIN,

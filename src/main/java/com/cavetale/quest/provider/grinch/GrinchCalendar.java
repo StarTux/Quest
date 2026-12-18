@@ -2,6 +2,7 @@ package com.cavetale.quest.provider.grinch;
 
 import com.cavetale.core.struct.Vec3i;
 import com.cavetale.mytems.Mytems;
+import com.cavetale.mytems.util.Skull;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -182,14 +183,13 @@ final class GrinchCalendar {
             pickup("Pick up the shears", SHEARS_PICKUP, ItemStack.of(Material.SHEARS)),
             action("Shear the Mayor", NPC, MAYOR)
         ));
-        // TODO Pair the neighbours' gift locations if the final map requires specific exchanges.
         days.put(18, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Whos love their presents, they're greedy and vain, so let's <red>swap them all round</red> and cause them some pain!",
                  "Swap all the <gold>gift tags</gold> from <green>house unto house</green>, then watch how they squabble like cat and like mouse!"),
-            action("Gather the gift tags from the neighbours' houses", BLOCK, GIFTS),
-            action("Swap the gift tags between neighbouring houses", BLOCK, GIFTS),
-            talk("Talk to the Whos", NEIGHBOUR,
+            action("Gather the gift tags", BLOCK, GIFTS),
+            action("Swap the gift tags", BLOCK, GIFTS),
+            talk("Talk to the Whos", List.of(NEIGHBOUR, NEIGHBOUR_2),
                  "Wow, whoever got me this knows me so well!",
                  "This new one is so much better than what I asked for!")
         ));

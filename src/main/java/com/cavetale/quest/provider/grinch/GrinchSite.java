@@ -23,7 +23,10 @@ enum GrinchSite implements GrinchTarget {
     STOCKINGS_BANANA(295, 90, 266),
     STOCKINGS_MOREL(296, 90, 266),
     COCOA(218, 100, 264),
-    GIFTS,
+    GIFTS(
+        Vec3i.of(345, 63, 250),
+        Vec3i.of(192, 64, 286)
+    ),
     TREE_LEVER(252, 137, 299),
     SNOWFLAKES(
         Vec3i.of(367, 66, 328),
