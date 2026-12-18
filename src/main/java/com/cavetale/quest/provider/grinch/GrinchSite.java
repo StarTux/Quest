@@ -58,7 +58,7 @@ enum GrinchSite implements GrinchTarget {
         Vec3i.of(378, 64, 288)
     ),
     ROD_PICKUP(131, 159, 403),
-    RECORD_PICKUP,
+    RECORD_PICKUP(137, 160, 400),
     NOTICE_PICKUP,
     LAIR_FOOD(
         Vec3i.of(142, 160, 403),
@@ -66,7 +66,7 @@ enum GrinchSite implements GrinchTarget {
         Vec3i.of(135, 156, 408)
     ),
     DOORSTEP(143, 159, 399),
-    JUKEBOX,
+    JUKEBOX(337, 65, 288),
     MAIL,
     SACK,
     SLED,

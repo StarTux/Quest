@@ -2,7 +2,6 @@ package com.cavetale.quest.provider.grinch;
 
 import com.cavetale.core.struct.Vec3i;
 import com.cavetale.mytems.Mytems;
-import com.cavetale.mytems.util.Skull;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
