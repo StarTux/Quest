@@ -207,7 +207,7 @@ final class GrinchCalendar {
                  "The <green>post office</green> sorts all the Whos' holiday mail, so let's fill it with dread and make their cheer fail!",
                  "Stuff in <red>jury duty summons</red>, <red>divorce papers</red> too, and <red>custody battles</red>, what a how-do-you-do!",
                  "With courtrooms to visit and papers to sign, they'll have no time for Christmas, and that suits me fine!"),
-            pickup("Pick up the fake legal notices", NOTICE_PICKUP, Mytems.LOVE_LETTER.createItemStack()),
+            pickup("Pick up the fake legal notices", NOTICE_PICKUP, ItemStack.of(Material.PAPER)),
             action("Slip the notices into the mail", BLOCK, MAIL)
         ));
         days.put(21, List.of(
