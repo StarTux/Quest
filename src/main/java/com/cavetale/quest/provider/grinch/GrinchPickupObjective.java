@@ -1,6 +1,7 @@
 package com.cavetale.quest.provider.grinch;
 
 import com.cavetale.core.event.item.PlayerReceiveItemsEvent;
+import com.cavetale.core.struct.Cuboid;
 import com.cavetale.core.struct.Vec3i;
 import com.cavetale.quest.config.EntityConfig;
 import com.cavetale.quest.config.SpawnLocationConfig;
@@ -46,7 +47,8 @@ final class GrinchPickupObjective extends GrinchObjective {
     @Override
     public void activateForPlayer(final PlayerQuest run) {
         final Displays displays = run.getCustomData(Displays.class, Displays::new);
-        for (final Vec3i point : site.getPoints()) {
+        for (final Cuboid area : site.getAreas()) {
+            final Vec3i point = area.getCenter();
             if (visited(run, site, point) || displays.byPoint.containsKey(point)) continue;
             final EntityConfig config = new EntityConfig(EntityType.ITEM_DISPLAY);
             config.addEntityData(new EntityDataItemDisplay(item));

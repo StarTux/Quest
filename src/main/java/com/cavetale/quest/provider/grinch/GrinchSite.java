@@ -1,7 +1,10 @@
 package com.cavetale.quest.provider.grinch;
 
+import com.cavetale.core.struct.Cuboid;
 import com.cavetale.core.struct.Vec3i;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 import lombok.Getter;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -71,7 +74,7 @@ enum GrinchSite implements GrinchTarget {
     ),
     DOORSTEP(143, 159, 399),
     JUKEBOX(337, 65, 288),
-    MAIL(313, 64, 279),
+    MAIL(new Cuboid(314, 64, 279, 308, 66, 279)),
     SACK,
     SLED,
     TWINE,
@@ -79,29 +82,45 @@ enum GrinchSite implements GrinchTarget {
 
     ;
 
-    private final List<Vec3i> points;
+    /** Each area is one target. A click on any block within it counts. */
+    private final List<Cuboid> areas;
 
     GrinchSite(final Vec3i... points) {
-        this.points = List.of(points);
+        this.areas = Arrays.stream(points).map(Cuboid::of).toList();
     }
 
     GrinchSite(final int x, final int y, final int z) {
-        this.points = List.of(Vec3i.of(x, y, z));
+        this.areas = List.of(Cuboid.of(x, y, z));
+    }
+
+    /** The corners of each area are inclusive and may be given in any order. */
+    GrinchSite(final Cuboid first, final Cuboid... more) {
+        this.areas = Stream.concat(Stream.of(first), Arrays.stream(more))
+            .map(area -> Cuboid.containing(area.getMin(), area.getMax()))
+            .toList();
+    }
+
+    /** Find the area containing this block position, or -1. */
+    int indexOf(final Vec3i point) {
+        for (int i = 0; i < areas.size(); i += 1) {
+            if (areas.get(i).contains(point)) return i;
+        }
+        return -1;
     }
 
     @Override
     public int targetCount() {
-        return points.size();
+        return areas.size();
     }
 
     @Override
     public Location location(final World world, final int index) {
-        return points.get(index).toCenterLocation(world);
+        return areas.get(index).getCenterExact().toLocation(world);
     }
 
     @Override
     public String progressKey(final int index) {
-        final Vec3i point = points.get(index);
+        final Vec3i point = areas.get(index).getMin();
         return point.x + "," + point.y + "," + point.z;
     }
 }

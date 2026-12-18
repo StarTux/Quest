@@ -65,7 +65,7 @@ class GrinchObjective extends Objective {
     }
 
     boolean visited(final PlayerQuest run, final GrinchSite site, final Vec3i point) {
-        final int index = site.getPoints().indexOf(point);
+        final int index = site.indexOf(point);
         return index >= 0 && visited(run, site.progressKey(index));
     }
 
@@ -74,7 +74,7 @@ class GrinchObjective extends Objective {
     }
 
     void credit(final PlayerQuest run, final GrinchSite site, final Vec3i point) {
-        credit(run, site, site.getPoints().indexOf(point));
+        credit(run, site, site.indexOf(point));
     }
 
     private void credit(final PlayerQuest run, final GrinchTarget target, final int index) {

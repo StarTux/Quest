@@ -76,7 +76,7 @@ final class GrinchListener implements Listener {
             }
             if (objective.getAction() != BLOCK) return;
             for (final GrinchTarget target : objective.getTargets()) {
-                if (!(target instanceof GrinchSite site) || !site.getPoints().contains(point) || objective.visited(run, site, point)) continue;
+                if (!(target instanceof GrinchSite site) || site.indexOf(point) < 0 || objective.visited(run, site, point)) continue;
                 switch (site) {
                 case JUKEBOX -> player.playSound(block.getLocation(), Sound.MUSIC_DISC_LAVA_CHICKEN, 1f, 1f);
                 case PUMPKINS -> {
