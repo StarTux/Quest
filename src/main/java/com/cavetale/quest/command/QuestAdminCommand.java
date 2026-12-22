@@ -61,6 +61,9 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
             .senderCaller(this::cancel);
         rootNode.addChild("reload").description("Reload quest objectives and player sessions")
             .senderCaller(this::reload);
+        rootNode.addChild("reloadnpcs").denyTabCompletion()
+            .description("Reload npcs.yml")
+            .senderCaller(this::reloadNpcs);
         rootNode.addChild("progress").arguments("<player> <quest> [amount]")
             .description("Progress the current objective")
             .completers(
@@ -174,6 +177,13 @@ public final class QuestAdminCommand extends AbstractCommand<QuestPlugin> {
         if (args.length != 0) return false;
         plugin.reloadQuests();
         sender.sendMessage(text("Reloaded quests", YELLOW));
+        return true;
+    }
+
+    private boolean reloadNpcs(final CommandSender sender, final String[] args) {
+        if (args.length != 0) return false;
+        if (!plugin.getNpcs().reload()) throw new CommandWarn("npcs.yml has errors, see console");
+        sender.sendMessage(text("Reloaded " + plugin.getNpcs().count() + " NPCs", YELLOW));
         return true;
     }
 

@@ -1,0 +1,26 @@
+# Stationary NPCs. Apply changes with: /questadmin reloadnpcs
+#
+# Each key is a unique name of your choice. Only the Location is
+# required.
+#
+# Santa:
+#   EntityType: MANNEQUIN             # Any living entity. Default: MANNEQUIN
+#   Texture: eyJ0ZXh0dXJlcyI6...      # Base64 skin texture, MANNEQUIN only
+#   DisplayName: <red>Santa           # MiniMessage
+#   Scale: 1.25                       # Default: 1
+#   Location:
+#     World: spawn
+#     X: 256.5
+#     Y: 62
+#     Z: 272.5
+#     Yaw: 90                         # Default: 0
+#     Pitch: 0                        # Default: 0
+#   Dialogue:                         # MiniMessage, one speech bubble each
+#   - Ho ho ho. <red>Merry Christmas</red>!
+#   - |-
+#     This message has
+#     <green>two lines</green>.
+#   # Console command without the slash. Runs once the dialogue is
+#   # finished, or right away if there is none.
+#   # Placeholders: {player} {uuid}
+#   Command: give {player} minecraft:cookie

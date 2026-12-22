@@ -5,6 +5,7 @@ import com.cavetale.quest.command.QuestAdminCommand;
 import com.cavetale.quest.command.QuestCommand;
 import com.cavetale.quest.database.Database;
 import com.cavetale.quest.entity.Entities;
+import com.cavetale.quest.npc.Npcs;
 import com.cavetale.quest.objective.BreakBlockObjective;
 import com.cavetale.quest.objective.CatchFishObjective;
 import com.cavetale.quest.objective.ClickBlockObjective;
@@ -30,6 +31,7 @@ public final class QuestPlugin extends JavaPlugin {
     private final Sessions sessions = new Sessions(this);
     private final Entities entities = new Entities(this);
     private final Scripts scripts = new Scripts(this);
+    private final Npcs npcs = new Npcs(this);
 
     public QuestPlugin() {
         instance = this;
@@ -42,6 +44,7 @@ public final class QuestPlugin extends JavaPlugin {
         database.enable();
         entities.enable();
         scripts.enable();
+        npcs.enable();
         quests.enableQuest(new Quest(
             "dummy",
             new BreakBlockObjective(1),

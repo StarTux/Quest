@@ -25,3 +25,7 @@ Extend `Objective` and use the `PlayerQuest` passed to its hooks. Objective inst
 A Bukkit listener can call `Session.forEachMatchingObjective(player, MyObjective.class, input, callback)` to receive each matching objective and active run. If you already have the session, call `session.forEachMatchingObjective(MyObjective.class, input, callback)`. Both quest and objective predicates must match the event. Supply event facts explicitly, for example `new QuestFilterInput().player(player).block(block)`. Combine predicates with `QuestFilter.and(...)`, `QuestFilter.or(...)`, and `QuestFilter.not(...)`. To look up a specific active run directly, use `session.getPlayerQuest(quest)`.
 
 Use `/quest info` to show active objectives and `/questadmin progress <player> <quest> [amount]` to exercise the current objective. `/questadmin reload` restarts registered objectives and reloads online players' saved runs. Quest definitions are registered in Java. Unknown saved IDs are skipped and retained in storage.
+
+## Configured NPCs
+
+`npcs.yml` in the plugin data folder defines NPCs which stand in a fixed spot. Clicking one shows its dialogue, runs a console command, or both. The default file documents every option. Apply changes with `/questadmin reloadnpcs`.
