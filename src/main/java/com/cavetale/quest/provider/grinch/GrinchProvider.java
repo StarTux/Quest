@@ -295,14 +295,6 @@ public final class GrinchProvider implements Listener {
         if (movement != null && !dialogue.isDisabled()) movement.pauseForDialogue(dialogue);
     }
 
-    /** Call on the server thread when the player wins the day 24 game at this map point. */
-    public static void onMinigameWon(final Player player, final Vec3i gamePoint) {
-        final QuestFilterInput input = new QuestFilterInput().player(player);
-        Session.forEachMatchingObjective(player, GrinchObjective.class, input, (objective, run) -> {
-            if (objective.getAction() == GrinchObjective.Action.MINIGAME) objective.credit(run, GrinchSite.MINIGAMES, gamePoint);
-        });
-    }
-
     @EventHandler
     private void onHud(final PlayerHudEvent event) {
         final Player player = event.getPlayer();

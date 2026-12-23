@@ -26,17 +26,21 @@ import static com.cavetale.quest.QuestPlugin.questPlugin;
 
 final class GrinchPickupObjective extends GrinchObjective {
     private final GrinchSite site;
-    private final ItemStack item;
+    private final List<ItemStack> items;
     private boolean giveItem;
 
     private static final class Displays {
         private final Map<Vec3i, EntityInstance> byPoint = new HashMap<>();
     }
 
-    GrinchPickupObjective(final String title, final GrinchSite site, final ItemStack item) {
+    GrinchPickupObjective(final String title, final GrinchSite site, final ItemStack... items) {
         super(title, Action.PICKUP, List.of(), site);
         this.site = site;
-        this.item = item;
+        this.items = List.of(items);
+    }
+
+    private ItemStack itemAt(final Vec3i point) {
+        return items.get(site.indexOf(point) % items.size());
     }
 
     GrinchPickupObjective giveItemOnPickup() {
@@ -51,7 +55,7 @@ final class GrinchPickupObjective extends GrinchObjective {
             final Vec3i point = area.getCenter();
             if (visited(run, site, point) || displays.byPoint.containsKey(point)) continue;
             final EntityConfig config = new EntityConfig(EntityType.ITEM_DISPLAY);
-            config.addEntityData(new EntityDataItemDisplay(item));
+            config.addEntityData(new EntityDataItemDisplay(itemAt(point)));
             config.addEntityData(new EntityDataScale(0.5));
             config.addEntityBehavior(new EntityBehaviorSpin(1, 4f));
             final SpawnLocationConfig spawn = new SpawnLocationConfig(null, GrinchProvider.WORLD, point.x + 0.5, point.y + 0.5, point.z + 0.5);
@@ -85,6 +89,7 @@ final class GrinchPickupObjective extends GrinchObjective {
             final EntityInstance display = entry.getValue();
             iterator.remove();
             questPlugin().getEntities().disableEntityInstance(display);
+            final ItemStack item = itemAt(point);
             final Location location = point.toCenterLocation(player.getWorld());
             player.spawnParticle(Particle.ITEM, location, 12, 0.15, 0.15, 0.15, 0.04, item);
             player.playSound(location, Sound.ENTITY_ITEM_PICKUP, 1f, 1f);

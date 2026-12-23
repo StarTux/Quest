@@ -76,9 +76,25 @@ enum GrinchSite implements GrinchTarget {
     JUKEBOX(337, 65, 288),
     MAIL(new Cuboid(314, 64, 279, 308, 66, 279)),
     SACK_PICKUP(334, 63, 281),
-    SLED_PICKUP(194, 141, 440),
-    TWINE_PICKUP(194, 141, 440),
-    MINIGAMES,
+    SLED_PICKUP(194, 142, 440),
+    TWINE_PICKUP(211, 101, 250),
+    PRESENT_PICKUP(
+        Vec3i.of(265, 137, 263),
+        Vec3i.of(237, 120, 279),
+        Vec3i.of(272, 109, 236),
+        Vec3i.of(216, 99, 263),
+        Vec3i.of(252, 93, 289),
+        Vec3i.of(219, 79, 208),
+        Vec3i.of(216, 71, 304)
+    ),
+    ORNAMENT_PICKUP(
+        Vec3i.of(244, 148, 280),
+        Vec3i.of(238, 146, 286),
+        Vec3i.of(240, 147, 301),
+        Vec3i.of(245, 149, 306),
+        Vec3i.of(260, 158, 298),
+        Vec3i.of(252, 190, 292)
+    ),
 
     ;
 

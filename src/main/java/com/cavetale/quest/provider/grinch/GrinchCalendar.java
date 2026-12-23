@@ -236,13 +236,23 @@ final class GrinchCalendar {
             pickup("Take a sled from the sledding kids", SLED_PICKUP, Mytems.SANTA_SLED.createItemStack()),
             pickup("Gather pine needle twine for Max", TWINE_PICKUP, ItemStack.of(Material.STRING))
         ));
-        // TODO Wire the finished minigames to GrinchProvider.onMinigameWon(player, gamePoint).
         days.put(24, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "All my previous plots have all come to naught, but now for a plan that's most wicked I've thought!",
                  "I will <red>steal their Christmas</red>, once and for all, <green>every present and tree</green>, every ornament, all!",
                  "Come on, Max, <gold>grab the sack</gold>, we're off to Whoville tonight, and by morning not a Who will have one thing in sight!"),
-            action("Steal the decorations and presents", MINIGAME, MINIGAMES)
+            // The client draws chests as wrapped presents from December 24 to 26.
+            pickup("Steal the presents", PRESENT_PICKUP, ItemStack.of(Material.CHEST)),
+            pickup(
+                "Steal the ornaments",
+                ORNAMENT_PICKUP,
+                Mytems.BLUE_CHRISTMAS_BALL.createItemStack(),
+                Mytems.GREEN_CHRISTMAS_BALL.createItemStack(),
+                Mytems.ORANGE_CHRISTMAS_BALL.createItemStack(),
+                Mytems.PINK_CHRISTMAS_BALL.createItemStack(),
+                Mytems.PURPLE_CHRISTMAS_BALL.createItemStack(),
+                Mytems.YELLOW_CHRISTMAS_BALL.createItemStack()
+            )
         ));
         days.put(25, List.of(
             talk("Talk to the Grinch", GRINCH,
@@ -267,8 +277,8 @@ final class GrinchCalendar {
         return new GrinchObjective(title, action, List.of(), targets);
     }
 
-    /** Completing the pickup saves possession in this run's ordered progress. */
-    private static GrinchPickupObjective pickup(final String title, final GrinchSite site, final ItemStack item) {
-        return new GrinchPickupObjective(title, site, item);
+    /** Completing the pickup saves possession in this run's ordered progress. Several items take turns across the site's points. */
+    private static GrinchPickupObjective pickup(final String title, final GrinchSite site, final ItemStack... items) {
+        return new GrinchPickupObjective(title, site, items);
     }
 }
