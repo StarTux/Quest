@@ -75,9 +75,9 @@ enum GrinchSite implements GrinchTarget {
     DOORSTEP(143, 159, 399),
     JUKEBOX(337, 65, 288),
     MAIL(new Cuboid(314, 64, 279, 308, 66, 279)),
-    SACK,
-    SLED,
-    TWINE,
+    SACK_PICKUP(334, 63, 281),
+    SLED_PICKUP(194, 141, 440),
+    TWINE_PICKUP(194, 141, 440),
     MINIGAMES,
 
     ;

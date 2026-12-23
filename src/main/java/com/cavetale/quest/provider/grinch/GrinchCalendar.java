@@ -217,10 +217,8 @@ final class GrinchCalendar {
             talk("Talk to the Grinch", GRINCH,
                  "A feast with those Whos? Not a chance, not a bit, I'd rather sit here, and not budge, not an inch!",
                  "Though it's been quite a while since I've eaten the best, a plateful of warm, juicy <gold>Who roast beast</gold>..."),
-            // TODO Add Cindy's return dialogue when written. A click acknowledges delivery meanwhile.
             talk("Return to Whoville and tell Cindy", CINDY)
         ));
-        // TODO Add the personal scare-away animation once the reindeer models are ready.
         days.put(22, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Saint Nick's trusty steeds are out grazing the wood, a whole <gold>herd of reindeer</gold>, and they look far too good!",
@@ -229,15 +227,14 @@ final class GrinchCalendar {
             action("Collect the goat horn from the Grinch", NPC, GRINCH),
             action("Click the reindeer to sound the goat horn", NPC, REINDEER_1, REINDEER_2, REINDEER_3)
         ));
-        // TODO Bind the sled pickup to the final boat prop once the sledding scene is built.
         days.put(23, List.of(
             talk("Talk to the Grinch", GRINCH,
                  "Tomorrow's the night, my last solution is theft, so <green>gather up supplies</green>, there's not much time left!",
                  "We need a <red>big sack</red> and a <gold>sled</gold> built for speed, and for Max a <green>reindeer costume</green>, indeed!",
                  "Though his antlers keep sliding right off of his head, so sew them on tight with a good <gold>sturdy thread</gold>!"),
-            action("Gather the giant sack in town", BLOCK, SACK),
-            action("Take a sled from the sledding kids", BLOCK, SLED),
-            action("Gather pine needle twine for Max", BLOCK, TWINE)
+            pickup("Pick up the giant sack in town", SACK_PICKUP, ItemStack.of(Material.RED_BUNDLE)),
+            pickup("Take a sled from the sledding kids", SLED_PICKUP, Mytems.SANTA_SLED.createItemStack()),
+            pickup("Gather pine needle twine for Max", TWINE_PICKUP, ItemStack.of(Material.STRING))
         ));
         // TODO Wire the finished minigames to GrinchProvider.onMinigameWon(player, gamePoint).
         days.put(24, List.of(
