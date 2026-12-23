@@ -17,6 +17,7 @@ import com.cavetale.quest.entity.behavior.EntityLookAtPlayerBehavior;
 import com.cavetale.quest.entity.behavior.EntityRevertBehavior;
 import com.cavetale.quest.entity.data.EntityDataScale;
 import com.cavetale.quest.entity.data.EntityProfileData;
+import com.cavetale.quest.event.QuestCompleteEvent;
 import com.cavetale.quest.filter.QuestFilterInput;
 import com.cavetale.quest.objective.Objective;
 import com.cavetale.quest.quest.Quest;
@@ -54,6 +55,9 @@ import static net.kyori.adventure.text.Component.textOfChildren;
 @RequiredArgsConstructor
 public final class GrinchProvider implements Listener {
     static final String WORLD = "christmas2026";
+    private static final int FINAL_DAY = 25;
+    /** Console command for finishing the final day, without the slash. %player% is the player name. Blank runs nothing. */
+    private static final String FINAL_COMMAND = "kite member AdventCalendar2026 %player%";
     private static final LocalDate FIRST_DAY = LocalDate.of(2026, 12, 1);
     private static final ZoneOffset SERVER_OFFSET = ZoneOffset.ofHours(-11);
     private static final List<Mytems> ARROWS = List.of(
@@ -95,13 +99,13 @@ public final class GrinchProvider implements Listener {
     }
 
     static int unlockedDay(final LocalDate date) {
-        return (int) Math.clamp(ChronoUnit.DAYS.between(FIRST_DAY, date) + 1L, 0L, 25L);
+        return (int) Math.clamp(ChronoUnit.DAYS.between(FIRST_DAY, date) + 1L, 0L, FINAL_DAY);
     }
 
     private void serve() {
         final World world = Bukkit.getWorld(WORLD);
         if (world == null || days.isEmpty()) return;
-        final int unlocked = NetworkServer.BETA.isThisServer() ? 25 : unlockedDay(LocalDate.now(SERVER_OFFSET));
+        final int unlocked = NetworkServer.BETA.isThisServer() ? FINAL_DAY : unlockedDay(LocalDate.now(SERVER_OFFSET));
         for (final Player player : world.getPlayers()) {
             Session.applyIfEnabled(player, session -> {
                 if (days.values().stream().anyMatch(session::hasActiveQuest)) return;
@@ -292,6 +296,16 @@ public final class GrinchProvider implements Listener {
         plugin.getScripts().enableScript(dialogue);
         final GrinchWanderBehavior movement = npc.getCustomData(GrinchWanderBehavior.class);
         if (movement != null && !dialogue.isDisabled()) movement.pauseForDialogue(dialogue);
+    }
+
+    @EventHandler
+    private void onQuestComplete(final QuestCompleteEvent event) {
+        if (event.getQuest() == days.get(FINAL_DAY)) {
+            if (FINAL_COMMAND.isBlank()) return;
+            final String command = FINAL_COMMAND.replace("%player%", event.getPlayerQuest().getSession().getName());
+            plugin.getLogger().info("Final Grinch quest complete: " + command);
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+        }
     }
 
     @EventHandler
