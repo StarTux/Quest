@@ -116,7 +116,6 @@ public final class GrinchProvider implements Listener {
     }
 
     private void enableVisitor() {
-        // TODO Fill in the visitor's details. An empty world name disables this NPC.
         final SpawnLocationConfig spawn = new SpawnLocationConfig(
             NetworkServer.HUB,
             "spawn",
