@@ -9,6 +9,7 @@ import com.cavetale.quest.entity.EntityTrigger;
 import com.cavetale.quest.entity.behavior.EntityLookAtPlayerBehavior;
 import com.cavetale.quest.entity.behavior.EntityRevertBehavior;
 import com.cavetale.quest.entity.data.EntityDataScale;
+import com.cavetale.quest.entity.data.EntityDataStationary;
 import com.cavetale.quest.entity.data.EntityProfileData;
 import com.cavetale.quest.script.Script;
 import com.cavetale.quest.viewer.Viewership;
@@ -21,15 +22,11 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
 import lombok.RequiredArgsConstructor;
-import net.kyori.adventure.util.TriState;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Mannequin;
-import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 
 /**
@@ -92,7 +89,7 @@ public final class Npcs {
         final EntityConfig config = new EntityConfig(npc.entityType());
         config.setDisplayName(npc.displayName());
         config.protectFromDamage();
-        config.addEntityData(Npcs::makeStationary);
+        config.addEntityData(new EntityDataStationary());
         if (npc.entityType() == EntityType.MANNEQUIN && npc.texture() != null) {
             config.addEntityData(new EntityProfileData(npc.texture(), null));
         }
@@ -106,18 +103,6 @@ public final class Npcs {
             }
         });
         return new EntityInstance(config, npc.location(), Viewership.global());
-    }
-
-    private static boolean makeStationary(final Entity entity) {
-        if (entity instanceof Mob mob) {
-            mob.setAware(false);
-            mob.setRemoveWhenFarAway(false);
-            mob.setDespawnInPeacefulOverride(TriState.FALSE);
-        } else if (entity instanceof Mannequin mannequin) {
-            mannequin.setImmovable(true);
-            mannequin.setDescription(null);
-        }
-        return true;
     }
 
     private void click(final NpcConfig npc, final EntityInstance instance, final Player player) {
